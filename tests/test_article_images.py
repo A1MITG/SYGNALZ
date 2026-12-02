@@ -64,3 +64,45 @@ def test_a_feed_thumbnail_is_replaced_by_the_page_picture():
 def test_disabled_by_env_never_touches_the_network(monkeypatch):
     monkeypatch.setenv('FETCH_ARTICLE_IMAGES', '0')
     assert ai.fill_missing_images([{'url': 'https://p/1'}]) == 0
+
+
+# People Movers / Reinsurance News (Amit, 2026-12-02): the story's own picture,
+# never the publisher's card, an ad, or a picture of something else.
+GALLAGHER = "Gallagher Re appoints Peter O'Donnell as Head of Facultative for Canada"
+
+
+def test_a_company_logo_named_in_the_headline_is_the_story_picture():
+    img = 'https://www.reinsurancene.ws/wp-content/uploads/2023/05/gallagher-re-logo.jpg'
+    assert ai.rejection(img, GALLAGHER, 'reinsurancene.ws') is None
+    # The same file under an unrelated headline is not this story's picture.
+    assert ai.rejection(img, 'Crawford hires Peter Farrelly as COO, UK & Ireland',
+                        'reinsurancene.ws') is not None
+
+
+def test_the_publisher_own_logo_and_ads_never_pass():
+    assert ai.rejection('https://www.reinsurancene.ws/wp-content/uploads/rn-logo.png',
+                        GALLAGHER, 'reinsurancene.ws')
+    assert ai.rejection('https://www.reinsurancene.ws/wp-content/uploads/reinsurance-news-logo.png',
+                        'Reinsurance News names new editor', 'reinsurancene.ws')
+    assert ai.rejection('https://securepubads.g.doubleclick.net/gallagher.jpg', GALLAGHER)
+    assert ai.rejection('https://x.com/wp-content/uploads/cropped-gallagher-icon.png', GALLAGHER)
+    assert ai.rejection('https://x.com/img/default-share.png', GALLAGHER)
+
+
+def test_featured_picture_is_used_when_the_share_tag_is_a_masthead():
+    html = ('<meta property="og:image" content="https://rn.ws/uploads/rn-default-logo.png">'
+            '<script type="application/ld+json">{"@graph":['
+            '{"@type":"Organization","image":{"url":"https://rn.ws/uploads/rn-square.png"}},'
+            '{"@type":"ImageObject","@id":"https://rn.ws/story/#primaryimage",'
+            '"url":"https://rn.ws/uploads/2026/12/Crawford-and-Company.jpg"}]}</script>'
+            '<img src="https://ads.example/ads/banner.gif">')
+    image, why = ai.story_image(html, 'Crawford hires Peter Farrelly as COO', 'rn.ws')
+    assert image == 'https://rn.ws/uploads/2026/12/Crawford-and-Company.jpg' and why is None
+
+
+def test_wordpress_featured_image_and_no_other_body_images():
+    html = ('<img src="https://ads.example/ads/a.jpg" class="ad">'
+            '<img class="attachment-large wp-post-image" src="https://rn.ws/u/peter-odonnell.jpg">')
+    assert ai.story_image(html, GALLAGHER)[0] == 'https://rn.ws/u/peter-odonnell.jpg'
+    image, why = ai.story_image('<img src="https://rn.ws/u/other.jpg">', GALLAGHER)
+    assert image is None and why == 'page has no image'
