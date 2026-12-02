@@ -32,6 +32,7 @@ none (every tile, Featured Analysis, People Movers). Code: `app/scraper/article_
 | T-StoryPhotos-1 | `staging` PR #41 (`9c9acda`) | Logo-named picture kept only if its file name names the headline's company; ads and site icons never; JSON-LD primary image / `wp-post-image` fallback. People Movers first. | Fastest, no code change: set the Actions variable `STORY_PHOTO_RULES=0`; the next build uses the old check exactly. Code: `git revert` the two StoryPhotos commits. |
 | T-StoryPhotos-2 | `staging` PR #42 | Same rules on all tiles in the test build; the on/off switch; this section. | As above. |
 | T-StoryPhotos-3 | `staging` PR #43 | Last resort for pages with no share/featured tag (Crawford): a body picture the publisher hosts itself whose file name names the headline's subject, or two of its names. | As above. |
+| T-StoryPhotos-4 | `staging` PR #45 | A page served with no image tags at all is re-read once after 2 s (Reinsurance News served Gallagher's page stripped in one build, whole in the next). | As above. |
 | Before | `rollback/2026-12-02-before-story-photos-test` = staging `e2311d5` | Staging just before StoryPhotos. | `git revert` (as above); never reset shared branches. |
 
 Upstream/downstream: the rules only change the `image` field of story dicts
