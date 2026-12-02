@@ -20,8 +20,9 @@ from the headline ("gallagher-re-logo.jpg" for "Gallagher Re appoints ..."):
 that is the story's own company picture, not the publisher's masthead. Ad
 and tracking images are never used. When the share tags carry nothing usable,
 the page's own featured picture is tried next (the JSON-LD primary image, then
-WordPress's wp-post-image), under the same checks; the body's other images,
-which include ads, are never read.
+WordPress's wp-post-image), and last a picture in the page that the publisher
+hosts itself and whose file name names the headline's company or person.
+Other body images, which include ads, are never used.
 
 Set FETCH_ARTICLE_IMAGES=0 to skip the network entirely (tests, CI).
 
@@ -175,10 +176,38 @@ def _featured_img(html):
     return None
 
 
+def _named_body_imgs(html, title, publisher):
+    """Pictures in the page whose file name names the headline's company or
+    person and which the publisher hosts itself. Ads are served from ad
+    networks, not from the publisher's own uploads, and are never named after
+    the story, so both conditions together keep them out."""
+    names = names_in(title, publisher)
+    if not names or not publisher:
+        return []
+    lead = next((w for w in _WORD.findall((title or '').lower()) if w in names), None)
+    found = []
+    for tag in _IMG_TAG.findall(html):
+        attrs = {k.lower(): v for k, v in _ATTR.findall(tag)}
+        src = (attrs.get('src') or attrs.get('data-src') or '').strip()
+        if not src.startswith('http'):
+            continue
+        host = src.split('/')[2].lower().removeprefix('www.')
+        if not (host == publisher or host.endswith('.' + publisher)):
+            continue
+        hits = _file_words(src) & names
+        # The headline's subject (its first name-word, usually the company)
+        # or two of its names (a person's first and last): one shared first
+        # name alone ("peter") could be anyone's picture.
+        if (lead and lead in hits) or len(hits) >= 2:
+            found.append(src)
+    return found
+
+
 def story_image(html, title='', publisher=''):
     """(image, note): the first of the page's own pictures for this story that
     passes ``rejection``, or (None, why each candidate was turned down)."""
-    candidates = [share_image(html)] + _jsonld_images(html) + [_featured_img(html)]
+    candidates = ([share_image(html)] + _jsonld_images(html) + [_featured_img(html)]
+                  + _named_body_imgs(html, title, publisher))
     notes = []
     for image in dict.fromkeys(c for c in candidates if c):
         why = rejection(image, title, publisher)
