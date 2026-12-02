@@ -79,7 +79,10 @@ def test_placeholder_only_on_test_site():
     assert run(entry(placeholder=True), allow_placeholder=True)["placeholder"] is True
 
 
-def test_checked_in_config_loads():
+def test_checked_in_entries_meet_the_gate():
     cfg = memorial.load()
     for e in cfg["entries"]:
-        assert e.get("placeholder") is True, "only placeholder entries may be committed"
+        if e.get("placeholder"):
+            continue
+        start = memorial._day(e["start"])
+        assert memorial.check(e, int(cfg.get("min_sources") or 2), start) == "", e["name"]
