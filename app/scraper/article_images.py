@@ -45,6 +45,7 @@ _HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit
 _MAX_BYTES = 256 * 1024
 _CONCURRENCY = 8
 _TIMEOUT = aiohttp.ClientTimeout(total=10)
+_RETRY_PAUSE = 2.0
 
 _META_TAG = re.compile(r'<meta\b[^>]*>', re.I)
 _ATTR = re.compile(r'([\w:-]+)\s*=\s*["\']([^"\']*)["\']')
@@ -222,22 +223,34 @@ def is_thumbnail(image):
     return bool(_THUMBNAIL.search(image or ''))
 
 
-async def _fetch_one(session, sem, url, title=''):
+async def _read(session, sem, url):
     async with sem:
-        try:
-            async with session.get(url) as response:
-                response.raise_for_status()
-                raw = await response.content.read(_MAX_BYTES)
-        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
-            logger.info("No share image for %s: %s", url, e)
-            return url, None
-    from urllib.parse import urlparse
-    host = urlparse(url).netloc.lower().removeprefix('www.')
-    html = raw.decode('utf-8', errors='replace')
+        async with session.get(url) as response:
+            response.raise_for_status()
+            return (await response.content.read(_MAX_BYTES)).decode('utf-8', errors='replace')
+
+
+async def _fetch_one(session, sem, url, title=''):
+    try:
+        html = await _read(session, sem, url)
+    except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
+        logger.info("No share image for %s: %s", url, e)
+        return url, None
     if not story_rules_on():
         image = share_image(html)
         return url, None if is_generic(image) else image
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc.lower().removeprefix('www.')
     image, why = story_image(html, title, host)
+    if why == 'page has no image':
+        # Some publishers (Reinsurance News, 2026-12-02) now and then serve a
+        # stripped page with no image tags at all; the same article had its
+        # picture in the next build. One more read after a pause.
+        await asyncio.sleep(_RETRY_PAUSE)
+        try:
+            image, why = story_image(await _read(session, sem, url), title, host)
+        except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as e:
+            why = f'retry failed: {e}'
     if why:
         logger.info("No story picture for %s: %s", url, why)
     return url, image

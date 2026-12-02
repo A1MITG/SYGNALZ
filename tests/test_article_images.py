@@ -147,3 +147,20 @@ def test_a_body_picture_counts_only_if_self_hosted_and_named_for_the_story():
     own = '<img src="https://www.reinsurancene.ws/wp-content/uploads/peter-farrelly.jpg">'
     assert ai.story_image(other, title, 'reinsurancene.ws')[0] is None
     assert ai.story_image(own, title, 'reinsurancene.ws')[0].endswith('peter-farrelly.jpg')
+
+
+def test_a_stripped_page_is_read_once_more(monkeypatch):
+    """Reinsurance News served Gallagher's page without image tags in one build
+    and with them in the next: a page with no image at all is re-read once."""
+    import asyncio
+    monkeypatch.setattr(ai, '_RETRY_PAUSE', 0)
+    pages = ['<html></html>',
+             '<meta property="og:image" content="https://rn.ws/u/gallagher-re-logo.png">']
+    calls = []
+
+    async def read(session, sem, url):
+        calls.append(url)
+        return pages[len(calls) - 1]
+    monkeypatch.setattr(ai, '_read', read)
+    got = asyncio.run(ai._fetch_one(None, None, 'https://rn.ws/s', GALLAGHER))
+    assert got == ('https://rn.ws/s', 'https://rn.ws/u/gallagher-re-logo.png') and len(calls) == 2
