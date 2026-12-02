@@ -214,8 +214,11 @@ class TestManifestoSection(unittest.TestCase):
 
     def test_sits_just_before_about_the_builder(self):
         start = self.body.index('<section class="manifesto" id="manifesto">')
-        between = self.body[start + 1:self.body.index('<section class="founder" id="founder">')]
+        # The manifesto's own section ends before About the Builder's page starts.
+        end = self.body.index('</section>', start)
+        between = self.body[start + 1:end]
         self.assertNotIn('<section', between)
+        self.assertLess(end, self.body.index('<section class="founder" id="founder">'))
         # Split into pages (2 Dec 2026): the main page keeps the intro and an
         # index of the four chapters, each linking to its own page.
         self.assertEqual(between.count('class="mf-chapter"'), 0)
@@ -311,3 +314,37 @@ class TestManifestoPages(unittest.TestCase):
         self.assertIn('scripts/manifesto_pages.py', workflow)
         self.assertIn('manifesto.html', workflow)
         self.assertIn('manifesto', workflow.split('git add index.html')[1].split('\n')[0])
+
+
+class TestPagedHome(unittest.TestCase):
+    """The paged home page (2 Dec 2026): hero stays, each section below is a page."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+    TITLES = ['Intelligence engines', 'Featured Analysis', 'People Movers', 'Executive Pulse',
+              'Leaders on Record', 'The Real Intelligence Engine', "The Builder's Manifesto", 'About the Builder']
+
+    @classmethod
+    def setUpClass(cls):
+        cls.src = (cls.ROOT / 'app' / 'static' / 'command_center_source.html').read_text(encoding='utf-8')
+
+    def test_eight_pages_in_order(self):
+        import re
+        titles = re.findall(r'<section class="pg[^"]*" data-title="([^"]*)">', self.src)
+        self.assertEqual([t.replace('&#39;', "'") for t in titles], self.TITLES)
+
+    def test_hero_and_nav_sit_outside_the_pager(self):
+        pager = self.src.index('<main class="pager"')
+        for needle in ('class="hero"', 'id="navWrap"', 'id="archiveStrip"'):
+            self.assertLess(self.src.index(needle), pager)
+
+    def test_every_band_anchor_is_inside_a_page(self):
+        pager = self.src[self.src.index('<main class="pager"'):self.src.index('</main>')]
+        for anchor in ('id="engines"', 'id="featured"', 'id="movers"', 'id="pulseSection"',
+                       'id="leaders"', 'id="manifesto"', 'id="founder"'):
+            self.assertIn(anchor, pager)
+
+    def test_buttons_step_pages_and_small_screens_scroll_normally(self):
+        self.assertIn('class="to-top"', self.src)
+        self.assertIn('class="to-bottom"', self.src)
+        self.assertIn('(min-width: 861px) and (min-height: 600px)', self.src)
+        self.assertIn('body.paged', self.src)

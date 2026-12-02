@@ -740,6 +740,64 @@ a { color: inherit; }
     .nav-right a.link:not([href="/brief"]) { font-size: 11.5px; }
 }
 
+/* ---------- Paged layout (2 Dec 2026) ----------
+   Only when the pager script adds body.paged (a screen at least 861 x 600):
+   the nav, clocks, archive strip and hero stay put and each .pg below them is
+   one screen. A page taller than its screen scrolls inside itself, so nothing
+   is ever cut off. Smaller screens keep the long scrolling page. */
+body.paged { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.paged .nav-wrap, body.paged .wc-line, body.paged .arc-strip, body.paged .arc-bar, body.paged .hero-wrap { flex: none; }
+body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
+body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; }
+/* margin-block: auto centres a short page without clipping the top of a tall one. */
+body.paged .pg > .wrap { width: 100%; margin-block: auto; }
+body.paged .pg > section { flex: none; }
+body.paged .pg > section:first-child { margin-top: auto; }
+body.paged .pg > section:last-child { margin-bottom: auto; }
+body.paged .featured-deck { margin-bottom: 6px; }
+body.paged .featured { max-height: clamp(250px, 50vh, 420px); }
+body.paged .featured-media { aspect-ratio: auto; height: 100%; }
+body.paged .featured-dots { margin: 10px 0 0; }
+body.paged .pg-manifesto, body.paged .pg-founder { background: var(--navy); }
+body.paged .pipeline, body.paged .why { padding: 30px 0; }
+body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 24px; }
+body.paged .mf-hero { min-height: 0; }
+body.paged .mf-hero .wrap { padding-top: 28px; padding-bottom: 20px; }
+body.paged .mf-title { font-size: clamp(34px, 6.2vh, 52px); }
+body.paged .mf-eyebrow { margin-bottom: 14px; }
+body.paged .mf-index-item { padding: 15px 4px; }
+body.paged .mf-body { padding-bottom: 16px; }
+body.paged .founder { padding: 28px 0; }
+body.paged .founder-portrait { width: fit-content; }
+body.paged .founder-portrait img { max-height: 34vh; width: auto; }
+body.paged .closer { padding: 28px 0 32px; }
+body.paged .closer h2 { margin-bottom: 4px; }
+body.paged .closer p { margin-bottom: 16px; }
+/* The round buttons step one page; hidden on the first and last page. */
+body.paged .to-top, body.paged .to-bottom { animation: none; opacity: 1; visibility: visible; translate: none; scale: 1; }
+body.paged .to-top[hidden], body.paged .to-bottom[hidden] { display: none; }
+.pg-rail { display: none; }
+body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 4px; z-index: 70; }
+.pg-rail button { position: relative; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.pg-rail button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--slate-light); background: transparent; transition: transform .2s, background-color .2s; }
+.pg-rail button[aria-current="true"]::before { background: var(--blue); border-color: var(--blue); transform: scale(1.3); }
+.pg-rail button span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 11px; background: var(--navy); color: #fff; padding: 4px 9px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.pg-rail button:hover span, .pg-rail button:focus-visible span { opacity: 1; }
+.pg-rail button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 50%; }
+@media (max-height: 740px) {
+    body.paged .pipeline, body.paged .why { padding: 14px 0; }
+    body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 12px; }
+    body.paged .founder { padding: 14px 0; }
+    body.paged .founder-portrait img { max-height: 30vh; }
+    body.paged .closer { padding: 14px 0 18px; }
+    body.paged .closer p { margin-bottom: 10px; }
+    body.paged .mf-index-item { padding: 10px 4px; }
+    body.paged .mf-hero .wrap { padding-top: 14px; padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { body.paged .pager-track { transition: none; } }
+@media print { .pg-rail { display: none; } }
+
 /* ---------- About the Builder ---------- */
 .founder { background: var(--navy); color: #fff; padding: 88px 0; }
 .founder .wrap { max-width: 980px; }
@@ -868,7 +926,7 @@ a { color: inherit; }
 </div>
 <div class="flyout" id="flyout"></div>
 
-<div class="wrap">
+<div class="wrap hero-wrap">
     <!-- ===== Band 1: Hero (~30% viewport) ===== -->
     <section class="hero">
         <div class="hero-bg">
@@ -894,6 +952,14 @@ a { color: inherit; }
         </div>
     </section>
 
+</div>
+
+<!-- The pages below the frozen hero (2 Dec 2026): on a big enough screen each
+     .pg is one screen and the wheel, arrow keys and the round buttons move
+     one page at a time (the pager script at the end). Smaller screens scroll
+     as before. -->
+<main class="pager" id="pager"><div class="pager-track" id="pagerTrack">
+<section class="pg" data-title="Intelligence engines"><div class="wrap">
     <!-- ===== Band 2: Explore Intelligence Engines + Personalization Bar =====
          First after the hero so the engine tiles are on screen at load.
          They used to open at ~1330px on a 800px-tall viewport, which meant
@@ -1115,12 +1181,16 @@ a { color: inherit; }
          row below answers one question, and a person appears in only one of
          them: People Movers > Leaders on Record > Executive Pulse. -->
 
+</div></section>
+<section class="pg" data-title="Featured Analysis"><div class="wrap">
     <!-- ===== Band 3: Featured Analysis — GCC, then Insurance, else the top global story ===== -->
     <div id="featured" class="band-head">
         <span class="eyebrow" style="font-size:13px;">Featured Analysis</span>
     </div>
     <div id="featuredSlot"><!-- populated from _featured --></div>
 
+</div></section>
+<section class="pg" data-title="People Movers"><div class="wrap">
     <!-- ===== Band 4: People Movers — who moved ===== -->
     <div id="movers" class="band-head">
         <span class="eyebrow" style="font-size:13px;">People Movers</span>
@@ -1133,6 +1203,8 @@ a { color: inherit; }
         <button type="button" class="row-arrow next" aria-label="Scroll People Movers right" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
+</div></section>
+<section class="pg" data-title="Executive Pulse"><div class="wrap">
     <!-- ===== Band 5: Executive Pulse — business leaders making news (auto-scroll) ===== -->
     <div id="pulseSection">
     <div class="band-head">
@@ -1149,6 +1221,8 @@ a { color: inherit; }
     </div>
     </div>
 
+</div></section>
+<section class="pg" data-title="Leaders on Record"><div class="wrap">
     <!-- ===== Band 6: Leaders on Record — in their own words ===== -->
     <div id="leaders" class="band-head">
         <span class="eyebrow" style="font-size:13px;">Leaders on Record</span>
@@ -1163,8 +1237,8 @@ a { color: inherit; }
     <!-- The "Listening to" watchlist strip is parked (hidden) since 2026-09-24.
          renderRecord still fills it; remove "parked" to bring it back. -->
     <div class="listening parked" id="recordListening"></div>
-</div>
-
+</div></section>
+<section class="pg" data-title="The Real Intelligence Engine">
 <section class="pipeline">
     <div class="wrap">
         <h2>The Real Intelligence Engine</h2>
@@ -1205,6 +1279,8 @@ a { color: inherit; }
     </div>
 </section>
 
+</section>
+<section class="pg pg-manifesto" data-title="The Builder's Manifesto">
 <!-- ===== The Builder's Manifesto (nav: Manifesto): the intro and an index; each chapter is its own page (scripts/manifesto_pages.py) ===== -->
 <section class="manifesto" id="manifesto">
     <div class="mf-hero">
@@ -1224,6 +1300,8 @@ a { color: inherit; }
     </div>
 </section>
 
+</section>
+<section class="pg pg-founder" data-title="About the Builder">
 <section class="founder" id="founder">
     <div class="wrap">
         <p class="founder-eyebrow">About the Builder</p>
@@ -1253,6 +1331,8 @@ a { color: inherit; }
         </div>
     </div>
 </section>
+</section>
+</div></main>
 
 <div class="panel-backdrop" id="panelBackdrop" onclick="if(event.target===this) closeEnginePanel()">
     <div class="panel-box">
@@ -2299,5 +2379,108 @@ a { color: inherit; }
 <a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <a class="to-bottom" href="#page-end" aria-label="Down to the bottom" title="Down to the bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
 <span id="page-end"></span>
+<script>
+// Pager (2 Dec 2026): on a screen at least 861 x 600 the sections below the hero
+// become pages. One wheel notch, arrow key or button press moves one page; a
+// page taller than the screen scrolls inside itself first. Smaller screens
+// are left alone (the normal long page).
+(function () {
+    var pager = document.getElementById('pager'), track = document.getElementById('pagerTrack');
+    if (!pager || !track) return;
+    var pages = [].slice.call(track.children), idx = 0, on = false, lockUntil = 0;
+    var up = document.querySelector('.to-top'), down = document.querySelector('.to-bottom');
+    var rail = document.createElement('nav');
+    rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Pages');
+    pages.forEach(function (pg, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', pg.dataset.title);
+        b.innerHTML = '<span>' + pg.dataset.title + '</span>';
+        b.addEventListener('click', function () { go(i); });
+        rail.appendChild(b);
+    });
+    document.body.appendChild(rail);
+    var mq = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+
+    function show() {
+        track.style.transform = on ? 'translateY(-' + (idx * 100) + '%)' : '';
+        [].forEach.call(rail.children, function (b, i) { b.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+        if (on) {
+            if (up) up.hidden = idx === 0;
+            if (down) down.hidden = idx === pages.length - 1;
+            pages.forEach(function (pg, i) { pg.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); if (i === idx) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
+        }
+    }
+    function go(i) {
+        idx = Math.max(0, Math.min(pages.length - 1, i));
+        if (on) pages[idx].scrollTop = 0;
+        show();
+    }
+    function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    function sync() {
+        if (mq.matches === on) return;
+        on = mq.matches;
+        document.body.classList.toggle('paged', on);
+        if (!on) {
+            if (up) up.hidden = false;
+            if (down) down.hidden = false;
+            pages.forEach(function (pg) { pg.removeAttribute('aria-hidden'); pg.removeAttribute('inert'); });
+        }
+        show();
+    }
+    function overlayOpen() { return !!document.querySelector('.panel-backdrop.open'); }
+
+    window.addEventListener('wheel', function (e) {
+        if (!on || e.ctrlKey || overlayOpen()) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways: the row scrolls itself
+        var pg = pages[idx];
+        if (pg.scrollHeight > pg.clientHeight + 2) {                // a tall page scrolls first
+            var top = pg.scrollTop <= 0, bottom = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+            if ((e.deltaY < 0 && !top) || (e.deltaY > 0 && !bottom)) return;
+        }
+        e.preventDefault();
+        var now = Date.now();
+        if (now < lockUntil) { lockUntil = now + 140; return; }      // swallow a trackpad's tail
+        if (Math.abs(e.deltaY) < 4) return;
+        step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+        if (!on || e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+        var t = e.target, tag = t && t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        var k = e.key, pg = pages[idx];
+        var scrolls = pg.scrollHeight > pg.clientHeight + 2;
+        if (k === 'ArrowDown' || k === 'PageDown') {
+            if (scrolls && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(1);
+        } else if (k === 'ArrowUp' || k === 'PageUp') {
+            if (scrolls && pg.scrollTop > 0) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(-1);
+        } else if (k === 'Home') { e.preventDefault(); go(0); }
+        else if (k === 'End') { e.preventDefault(); go(pages.length - 1); }
+    });
+
+    if (up) up.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(-1); } });
+    if (down) down.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(1); } });
+
+    // Links to something on a page (#founder, #featured, ...) open that page.
+    function toHash(h) {
+        if (!on || !h || h.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(h.slice(1)));
+        var pg = el && el.closest('.pg');
+        if (!pg) return false;
+        go(pages.indexOf(pg)); return true;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && toHash(a.getAttribute('href'))) e.preventDefault();
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash); });
+
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    sync();
+    toHash(location.hash);
+})();
+</script>
 </body>
 </html>
