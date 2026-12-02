@@ -162,8 +162,7 @@ class TestFounderSection(unittest.TestCase):
         """Renamed from "About the Founder" on 2026-09-24: the nav link and
         the section's eyebrow."""
         self.assertIn('href="#founder">About the Builder</a>', self.body)
-        self.assertIn('About the Builder</p>', self.body)
-        self.assertIn('<p class="founder-eyebrow">', self.body)
+        self.assertIn('<span class="eyebrow" style="font-size:13px;">About the Builder</span>', self.body)
         self.assertNotIn('About the Founder', self.body)
 
     def test_shows_name_roles_and_statement(self):
@@ -209,21 +208,20 @@ class TestManifestoSection(unittest.TestCase):
         cls.body = cls.client.get('/').get_data(as_text=True)
 
     def test_nav_link_lands_on_the_section(self):
-        self.assertIn('<a class="link" href="/manifesto">Manifesto</a>', self.body)
+        """The nav link scrolls the home page's pager, like every other link (2 Dec 2026)."""
+        self.assertIn('<a class="link" href="#manifesto">Manifesto</a>', self.body)
         self.assertIn('id="manifesto"', self.body)
         self.assertNotIn('href="#">About</a>', self.body)
 
-    def test_sits_just_before_about_the_builder(self):
-        start = self.body.index('<section class="manifesto" id="manifesto">')
-        # The manifesto's own section ends before About the Builder's page starts.
-        end = self.body.index('</section>', start)
-        between = self.body[start + 1:end]
-        self.assertNotIn('<section', between)
-        self.assertLess(end, self.body.index('<section class="founder" id="founder">'))
-        # Split into pages (2 Dec 2026): the main page keeps the intro and an
-        # index of the four chapters, each linking to its own page.
-        self.assertEqual(between.count('class="mf-chapter"'), 0)
+    def test_five_pages_just_before_about_the_builder(self):
+        start = self.body.index('id="manifesto"')
+        end = self.body.index('<section class="pg pg-founder"')
+        between = self.body[start:end]
+        self.assertEqual(between.count('class="pg pg-mf"') + 1, 5, 'intro plus four chapters')
         self.assertEqual(between.count('class="mf-index-item"'), 4)
+        for slug in ('who-i-am', 'what-im-building', 'where-i-am', 'whats-next'):
+            self.assertIn('href="#%s"' % slug, between)
+            self.assertIn('id="%s"' % slug, between)
 
     def test_background_is_served_by_flask(self):
         self.assertIn('src="/static/img/manifesto-bg.jpg"', self.body)
@@ -273,7 +271,7 @@ if __name__ == '__main__':
 
 
 class TestManifestoPages(unittest.TestCase):
-    """/manifesto and /manifesto/<chapter> (scripts/manifesto_pages.py)."""
+    """The Manifesto's five pages sit in the home page (scripts/manifesto_pages.py)."""
 
     ROOT = Path(__file__).resolve().parents[1]
 
@@ -285,36 +283,33 @@ class TestManifestoPages(unittest.TestCase):
         from app.manifesto import CHAPTERS
         cls.mp, cls.chapters = manifesto_pages, CHAPTERS
         cls.source = manifesto_pages.SOURCE.read_text(encoding='utf-8')
-        cls.pages = manifesto_pages.render_pages(cls.source)
 
-    def test_five_identical_pages_at_every_address(self):
-        self.assertEqual(set(self.pages), {'manifesto.html'} | {f"manifesto/{c['slug']}.html" for c in self.chapters})
-        self.assertEqual(len(self.chapters), 4)
-        for page in self.pages.values():
-            self.assertEqual(page.count('class="pg mfp"'), 5)
-            self.assertEqual(page.count('class="mfp-grid"'), 5)
-
-    def test_main_page_section_matches_the_generator(self):
-        self.assertIn(self.mp.intro_section('./img/'), self.source)
+    def test_source_matches_the_generator(self):
+        self.assertIn(self.mp.region(), self.source,
+                      'run python scripts/manifesto_pages.py --write')
 
     def test_every_chapter_keeps_its_text(self):
-        page = self.pages['manifesto.html']
-        for i, c in enumerate(self.chapters):
+        page = self.mp.pages_html()
+        self.assertEqual(len(self.chapters), 4)
+        for c in self.chapters:
             self.assertIn(c['lead'], page)
             self.assertIn(c['body'].strip(), page)
             self.assertIn('<b>%s</b>' % c['num'], page)
         self.assertEqual(page.count('class="mf-mantra"'), 1, 'the closing line sits once, on the last page')
         self.assertIn('Hands-on again.', page)
 
-    def test_published_pages_are_current(self):
-        for rel, html in self.pages.items():
+    def test_old_addresses_redirect_into_the_home_page(self):
+        pages = self.mp.redirect_pages()
+        self.assertEqual(set(pages), {'manifesto.html'} | {f"manifesto/{c['slug']}.html" for c in self.chapters})
+        self.assertIn('location.replace("/#manifesto")', pages['manifesto.html'])
+        self.assertIn('location.replace("/#who-i-am")', pages['manifesto/who-i-am.html'])
+        for rel, html in pages.items():
             self.assertEqual((self.ROOT / 'public' / rel).read_text(encoding='utf-8'), html,
                              f'{rel} is stale: run python scripts/manifesto_pages.py')
 
-    def test_workflow_publishes_the_pages(self):
+    def test_workflow_publishes_the_redirects(self):
         workflow = (self.ROOT / '.github' / 'workflows' / 'build-signals.yml').read_text(encoding='utf-8')
         self.assertIn('scripts/manifesto_pages.py', workflow)
-        self.assertIn('manifesto.html', workflow)
         self.assertIn('manifesto', workflow.split('git add index.html')[1].split('\n')[0])
 
 
@@ -323,16 +318,19 @@ class TestPagedHome(unittest.TestCase):
 
     ROOT = Path(__file__).resolve().parents[1]
     TITLES = ['Intelligence engines', 'Featured Analysis', 'People Movers', 'Executive Pulse',
-              'Leaders on Record', 'The Real Intelligence Engine', "The Builder's Manifesto", 'About the Builder']
+              'Leaders on Record', 'The Real Intelligence Engine', "The Builder's Manifesto",
+              '01 \u00b7 Who I am', '02 \u00b7 What I\u2019m building', '03 \u00b7 Where I am',
+              '04 \u00b7 What\u2019s next', 'About the Builder']
 
     @classmethod
     def setUpClass(cls):
         cls.src = (cls.ROOT / 'app' / 'static' / 'command_center_source.html').read_text(encoding='utf-8')
 
-    def test_eight_pages_in_order(self):
+    def test_pages_in_order(self):
+        import html
         import re
-        titles = re.findall(r'<section class="pg[^"]*" data-title="([^"]*)">', self.src)
-        self.assertEqual([t.replace('&#39;', "'") for t in titles], self.TITLES)
+        titles = re.findall(r'<section class="pg[^"]*" [^>]*?data-title="([^"]*)"', self.src)
+        self.assertEqual([html.unescape(t) for t in titles], self.TITLES)
 
     def test_hero_and_nav_sit_outside_the_pager(self):
         pager = self.src.index('<main class="pager"')
