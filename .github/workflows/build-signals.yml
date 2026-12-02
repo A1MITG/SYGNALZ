@@ -119,6 +119,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SIGNAL_LLM_PROVIDER: ${{ vars.SIGNAL_LLM_PROVIDER }}
           SIGNAL_LLM_MODEL: ${{ vars.SIGNAL_LLM_MODEL }}
+          # 0 turns the story-photo rules off (app/scraper/article_images.py).
+          STORY_PHOTO_RULES: ${{ vars.STORY_PHOTO_RULES }}
 
       - name: Build Command Center live data
         if: env.LIGHT_BUILD != 'true'
@@ -129,6 +131,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SIGNAL_LLM_PROVIDER: ${{ vars.SIGNAL_LLM_PROVIDER }}
           SIGNAL_LLM_MODEL: ${{ vars.SIGNAL_LLM_MODEL }}
+          # 0 turns the story-photo rules off (app/scraper/article_images.py).
+          STORY_PHOTO_RULES: ${{ vars.STORY_PHOTO_RULES }}
 
       # Is public/ fit to go live? An error stops the run here: the site keeps
       # the last good build, and GitHub emails the repo owner.
@@ -151,13 +155,16 @@ jobs:
           cp app/static/command_center_source.html public/command_center.html
           python -c "from pathlib import Path; from scripts.archive_snapshot import archived_dates, render_archive_page; Path('public/archive.html').write_text(render_archive_page(Path('app/static/command_center_source.html').read_text(encoding='utf-8'), archived_dates()), encoding='utf-8')"
 
-      # The live data's People Movers pictures were picked by the live code;
-      # re-pick the missing ones with this branch's code so a picture fix can
-      # be seen on the test site. A few page fetches, no news fetch, no LLM.
-      - name: Re-pick People Movers pictures (test site)
+      # The live data's pictures were picked by the live code; re-pick the
+      # missing ones (tiles, Featured, People Movers) with this branch's code
+      # so a picture fix can be seen on the test site. A few page fetches, no
+      # news fetch, no LLM.
+      - name: Re-pick missing story pictures (test site)
         if: env.LIGHT_BUILD == 'true'
         continue-on-error: true
-        run: python scripts/refill_mover_images.py public/command_center_data.json
+        run: python scripts/refill_story_images.py public/command_center_data.json
+        env:
+          STORY_PHOTO_RULES: ${{ vars.STORY_PHOTO_RULES }}
 
       # Signal Civils (/civils): today's stories placed by the UPSC syllabus,
       # plus ~8 public feeds of its own (config/civils.yaml). Keyword rules,
