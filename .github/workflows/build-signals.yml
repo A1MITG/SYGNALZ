@@ -198,6 +198,12 @@ jobs:
           # /snapshots/YYYY-MM-DD.json. The snapshots live in the working
           # branch, since this branch is replaced on every build.
           cp public/archive.html /tmp/signals-deploy/archive.html
+          # The Builder's Manifesto pages: /manifesto and /manifesto/<chapter>
+          # (page work only; scripts/manifesto_pages.py writes them).
+          python scripts/manifesto_pages.py
+          cp public/manifesto.html /tmp/signals-deploy/manifesto.html
+          mkdir -p /tmp/signals-deploy/manifesto
+          cp public/manifesto/*.html /tmp/signals-deploy/manifesto/
           mkdir -p /tmp/signals-deploy/snapshots /tmp/signals-deploy/search
           cp -r public/snapshots/. /tmp/signals-deploy/snapshots/
           cp -r public/search/. /tmp/signals-deploy/search/
@@ -246,7 +252,7 @@ jobs:
           git checkout -q -b "$DEPLOY_BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html snapshots search vercel.json api
+          git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html manifesto.html manifesto snapshots search vercel.json api
           git commit -q -m "Signals rebuild: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$DEPLOY_BRANCH"
 
