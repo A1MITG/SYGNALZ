@@ -89,6 +89,28 @@ def _head(source_html, title, path, description):
                         f'<meta name="description" content="{description}">')
 
 
+def _chrome_top(source_html):
+    """The in-memoriam banner, world clocks and archive strip, exactly as the main page has them."""
+    a = source_html.index('<div class="memorial"')
+    b = source_html.index('\n', a)
+    memorial = source_html[a:b]
+    c = source_html.index('<div class="wc-line"')
+    d = source_html.index('<div class="flyout"')
+    return memorial, source_html[c:d] + '<div id="lastUpdate" hidden></div>\n'
+
+
+def _chrome_script(source_html):
+    """The main page's own code for the banner, clocks and archive strip, plus the data they read."""
+    a = source_html.index("    // ---------- World-time line")
+    b = source_html.index("    // ---------- Live data load")
+    return ('<script>\n(function () {\n' + source_html[a:b]
+            + """    fetch('/command_center_data.json').then(r => r.ok ? r.json() : null).then(d => {
+        if (d && d._meta) { worldTime.setMeta(d._meta); showArchiveStrip(d._meta); }
+    }).catch(() => {});
+})();
+</script>""")
+
+
 def _arrows(source_html):
     """The floating up / down buttons, exactly as the main page has them."""
     a = source_html.index('<a class="to-top"')
@@ -124,6 +146,7 @@ body { background: var(--navy); }
 .mfp .mf-close { margin-top: 28px; padding-top: 28px; }
 .mfp-count { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font: 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.55); }
 body.paged { background: var(--navy); }
+body.paged .memorial { flex: none; }
 body.paged .pager { background: var(--navy); }
 /* Same top offset and same column on every page; the content starts at one height whatever its length. */
 body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
@@ -266,10 +289,11 @@ def render_pages(source_html):
             (f"manifesto/{c['slug']}.html", chapter_url(c),
              f"{c['num']} {c['label'].replace('&rsquo;', chr(8217))} \u2014 The Builder's Manifesto \u2014 SIGNAL") for c in CHAPTERS]:
         head = _head(source_html, title, path, desc).replace('</head>', EXTRA_CSS + '</head>', 1)
-        body = ('\n<body>\n<span id="top"></span>\n' + NAV + '\n'
+        memorial, strips = _chrome_top(source_html)
+        body = ('\n<body>\n' + memorial + '\n<span id="top"></span>\n' + NAV + '\n' + strips
                 + '<main class="pager mfp-stage" id="pager"><div class="mfp-bg" aria-hidden="true"><img src="/img/manifesto-bg.jpg" alt="" decoding="async"></div>'
                 + '<div class="pager-track" id="pagerTrack">\n' + _pages_html() + '</div></main>\n'
-                + _arrows(source_html) + '\n' + _pager_script(source_html) + '\n' + PAGE_SCRIPT % (json.dumps(SLUGS), json.dumps(NAMES)) + '\n</body>\n</html>\n')
+                + _arrows(source_html) + '\n' + _pager_script(source_html) + '\n' + _chrome_script(source_html) + '\n' + PAGE_SCRIPT % (json.dumps(SLUGS), json.dumps(NAMES)) + '\n</body>\n</html>\n')
         pages[rel] = head + body
     return pages
 
