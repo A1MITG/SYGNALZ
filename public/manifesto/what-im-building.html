@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 What I’m building — The Builder's Manifesto — SIGNAL</title>
+<meta name="description" content="The Builder's Manifesto: Hands-on. Hands-off. Hands-on again.">
+<link rel="canonical" href="https://news-letter-cxo.vercel.app/manifesto/what-im-building">
+<!-- Social preview (LinkedIn, X, Slack, WhatsApp). Static in the page on
+     purpose: link crawlers read the first HTML response and run no scripts.
+     The card is public/img/signal-og.png (2400 x 1254: 1.91:1 at twice
+     LinkedIn's 1200 x 627, so it is only ever scaled down), which the Build Signals
+     workflow publishes to /img/ with the rest of public/img. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SIGNAL">
+<meta property="og:title" content="02 What I’m building — The Builder's Manifesto — SIGNAL">
+<meta property="og:description" content="Signals from everywhere. Multiple lenses. One intelligent brief.">
+<meta property="og:url" content="https://news-letter-cxo.vercel.app/manifesto/what-im-building">
+<meta property="og:image" content="https://news-letter-cxo.vercel.app/img/signal-og.png?v=3">
+<meta property="og:image:secure_url" content="https://news-letter-cxo.vercel.app/img/signal-og.png?v=3">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="SIGNAL — Know What Matters. Information is everywhere. Attention isn’t.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIGNAL — Know What Matters">
+<meta name="twitter:description" content="Signals from everywhere. Multiple lenses. One intelligent brief.">
+<meta name="twitter:image" content="https://news-letter-cxo.vercel.app/img/signal-og.png?v=3">
+<meta name="twitter:image:alt" content="SIGNAL — Know What Matters. Information is everywhere. Attention isn’t.">
+<!-- Author and first publication (27 Sep 2026, 9:00 IST): LinkedIn reads
+     name="author" and og:publish_date; article:* for everyone else. The
+     card URL carries ?v=N so a new card is fetched past caches: bump N
+     whenever signal-og.png changes. -->
+<meta name="author" content="Amit Gupta">
+<meta property="article:author" content="Amit Gupta">
+<meta name="publish_date" property="og:publish_date" content="2026-09-27T09:00:00+05:30">
+<meta property="article:published_time" content="2026-09-27T09:00:00+05:30">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --navy: #0b1524; --navy-2: #14243a; --ink: #0a0a0a;
+    --slate: #5a6472; --slate-light: #8a94a2; --slate-100: #eef0f2; --slate-50: #f7f8f9;
+    --paper: #ffffff;
+    --blue: #2f6fed; --blue-soft: rgba(47,111,237,.14);
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: Consolas, "SF Mono", monospace;
+}
+@media (prefers-reduced-motion: reduce) { *,*::before,*::after{ animation-duration:.001ms!important; transition-duration:.001ms!important; } }
+
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); overflow-x: hidden; }
+
+/* ---------- Thick, high-visibility page scrollbar (motor/mouse-accessibility aid) ---------- */
+html { scrollbar-width: auto; scrollbar-color: var(--navy) var(--slate-100); }
+html::-webkit-scrollbar { width: 26px; }
+html::-webkit-scrollbar-track { background: var(--slate-100); }
+html::-webkit-scrollbar-thumb { background: var(--navy); border-radius: 13px; border: 6px solid var(--slate-100); }
+html::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+html::-webkit-scrollbar-button { display: none; }
+.wrap { max-width: 1560px; margin: 0 auto; padding-left: 44px; padding-right: 44px; }
+.fade-up { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.fade-up.in { opacity: 1; transform: translateY(0); }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); }
+.eyebrow.dark { color: rgba(255,255,255,.55); }
+.band-head { display: flex; align-items: flex-end; gap: 14px; padding: 30px 0 16px; }
+.band-head .sub { font-size: 12px; color: var(--slate-light); margin-left: auto; }
+a { color: inherit; }
+
+/* ---------- Sticky nav: top bar + Fox-style scrolling engine ticker ---------- */
+.nav-wrap { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 3px solid #e11d2e; transition: box-shadow .2s ease; }
+.nav-wrap.scrolled { box-shadow: 0 4px 14px -6px rgba(0,0,0,.35); }
+.nav { display: flex; align-items: center; height: 56px; padding: 0 20px; gap: 20px; }
+.nav-left { display: flex; align-items: center; gap: 10px; flex: none; }
+.nav-center { flex: 1; min-width: 0; }
+.nav-right { display: flex; align-items: center; gap: 18px; flex: none; }
+.nav svg { width: 26px; height: 26px; }
+.nav .word { font-weight: 800; letter-spacing: .18em; font-size: 14px; color: #fff; }
+.nav a.link { font-size: 12.5px; color: rgba(255,255,255,.65); text-decoration: none; }
+.nav a.link:hover { color: #fff; }
+/* Today's Brief: the one nav link with a soft outline and glow, so it reads as the way in. */
+.nav-right a.link[href="/brief"] { color: #fff; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(110,160,255,.45); background: rgba(47,111,237,.12); box-shadow: 0 0 10px rgba(47,111,237,.28); transition: box-shadow .25s, border-color .25s, background-color .25s; }
+.nav-right a.link[href="/brief"]:hover { border-color: rgba(140,180,255,.75); background: rgba(47,111,237,.2); box-shadow: 0 0 16px rgba(47,111,237,.45); }
+@media (prefers-reduced-motion: no-preference) { .nav-right a.link[href="/brief"] { animation: brief-glow 3.2s ease-in-out infinite; } .nav-right a.link[href="/brief"]:hover { animation: none; } }
+@keyframes brief-glow { 0%, 100% { box-shadow: 0 0 8px rgba(47,111,237,.22); } 50% { box-shadow: 0 0 14px rgba(47,111,237,.4); } }
+.nav .icon-btn { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.65); font-size: 13px; cursor: pointer; }
+.nav .icon-btn:hover { color: #fff; }
+
+/* ---------- Fox-style scrolling engine ticker (replaces the old static dropdown menubar) ---------- */
+.ticker-bar { background: transparent; position: relative; height: 56px; display: flex; align-items: center; }
+.ticker-viewport { overflow: hidden; white-space: nowrap; width: 100%; }
+.ticker-track { display: inline-flex; align-items: center; animation: ticker-scroll 52s linear infinite; }
+.ticker-track.paused { animation-play-state: paused; }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-item { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; color: rgba(255,255,255,.65); cursor: pointer; white-space: nowrap; background: none; border: none; font-family: var(--sans); }
+.ticker-item.soon-item { color: rgba(255,255,255,.35); }
+.ticker-item .ic { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; flex: none; transition: transform .25s cubic-bezier(.2,.8,.3,1); }
+.ticker-item .ic svg { width: 100%; height: 100%; overflow: visible; }
+/* The engine icons are drawn for white tiles; on the dark ticker, brighten their blues/greys and give the moving parts amber so the animation reads. */
+.ticker-item .ic { --blue: #4f8cff; --blue-bright: #8ab8ff; --amber: #f5a623; --slate: #9aa5b4; --slate-light: #b4bdc9; --navy: #f5a623; }
+.ticker-item .lbl-text { transition: color .25s ease; }
+.ticker-item::after { content: ''; position: absolute; left: 18px; right: 18px; bottom: 6px; height: 1.5px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.ticker-item:hover .ic, .ticker-item.pulse-awake .ic { transform: scale(1.18); }
+.ticker-item:hover .lbl-text, .ticker-item.pulse-awake .lbl-text { color: #fff; }
+.ticker-item:hover::after { transform: scaleX(1); }
+
+/* shared flyout: positioned fixed via JS so it escapes the ticker viewport's overflow:hidden */
+.flyout { position: fixed; min-width: 320px; max-width: 380px; background: #fff; border: 1px solid var(--slate-100); border-radius: 0 0 8px 8px; box-shadow: 0 20px 40px -16px rgba(11,21,36,.22); padding: 6px 0; z-index: 90; display: none; }
+.flyout.open { display: block; }
+.flyout a { display: block; padding: 9px 18px; font-size: 12.5px; color: var(--ink); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--slate-50); }
+.flyout a:last-child { border-bottom: none; }
+.flyout a:hover { background: var(--slate-50); color: var(--blue); }
+.flyout .dd-empty { padding: 12px 18px; font-size: 12px; color: var(--slate-light); font-style: italic; }
+
+/* ---------- World-time line: four cities' local time, then the last refresh ----------
+   One thin full-width line between the sticky nav and the hero, in the
+   slate-50 and hairline the page uses for quiet bands. Filled by WorldTime in the script. */
+.wc-line { background: var(--slate-50); border-bottom: 1px solid var(--slate-100); }
+.wc-line-inner { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+                 max-width: 1560px; margin: 0 auto; padding: 0 44px; }   /* the .wrap gutter */
+.wc-item { display: flex; align-items: center; justify-content: center; gap: 10px;
+           padding: 7px 12px; white-space: nowrap; }
+.wc-item + .wc-item { border-left: 1px solid #e3e7ec; }
+.wc-country { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700;
+              letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+.wc-country .short { display: none; }
+/* 22px wide, the ticker's icon box (.ticker-item .ic), at a flag's 3:2. The
+   hairline keeps Japan's white field visible on the slate band. */
+.wc-flag { width: 22px; height: 14.67px; flex: none; display: block; border-radius: 2px;
+           box-shadow: 0 0 0 1px rgba(11,21,36,.14); }
+.wc-dt { display: inline-flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
+.wc-dow, .wc-date { font-size: 12px; color: var(--slate-light); }
+.wc-time { font-size: 12.5px; font-weight: 700; color: var(--navy); margin-left: 3px; }
+/* The last refresh: a status, not a fifth clock, so it sits under the hero
+   headline and the line above keeps only the clocks. Green on schedule,
+   amber when a scheduled refresh is late. */
+.hero-upd { position: relative; z-index: 2; display: flex; justify-content: center; margin: 4px 0 2px; }
+.wc-upd { display: inline-flex; align-items: baseline; gap: 7px; flex-wrap: wrap; justify-content: center;
+          row-gap: 2px; font-variant-numeric: tabular-nums; }
+.wc-upd[hidden] { display: none; }
+.wc-upd::before { content: ''; align-self: center; width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
+.wc-upd.delayed::before { background: #d97706; }
+.wc-upd-label { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); }
+.wc-upd-time { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.wc-upd-next { font-size: 12px; color: var(--slate-light); }
+.wc-upd-next::before { content: '\00b7  '; }   /* two spaces: the escape eats the first */
+.wc-upd.delayed .wc-upd-next { color: #b45309; }
+/* The archive strip: a pale amber line under the clocks, the same band the
+   /archive page opens with, to open a past day or search past days by topic
+   (scripts/archive_snapshot.py). Shown once the build says which days the
+   archive holds. The label wears a red, blue and amber halo that keeps
+   running round it (still for readers who ask for reduced motion). */
+.arc-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px;
+             padding: 7px 16px; background: #fff7e0; border-bottom: 1px solid #ecd9a0; color: #4a3b0f; font-size: 13px; }
+.arc-strip[hidden] { display: none; }
+@property --arc-turn { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.arc-strip .arc-tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; border: 1.5px solid transparent;
+    font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9a6b00;
+    background: linear-gradient(#fff7e0, #fff7e0) padding-box, conic-gradient(from var(--arc-turn), #e11d2e, #2f6fed, #f59e0b, #e11d2e) border-box;
+    box-shadow: 0 0 8px rgba(47,111,237,.25); }
+.arc-strip .arc-tag svg { width: 12px; height: 12px; }
+@media (prefers-reduced-motion: no-preference) { .arc-strip .arc-tag { animation: arc-halo 3s linear infinite; } }
+@keyframes arc-halo { to { --arc-turn: 360deg; } }
+.arc-strip-pick { display: inline-flex; align-items: center; gap: 6px; }
+.arc-strip input { font: inherit; padding: 4px 10px; border: 1px solid #d9c27a; border-radius: 6px; background: #fff; color: #0b1524; }
+.arc-strip-search { display: inline-flex; flex: 0 1 300px; min-width: 200px; }
+.arc-strip-search input { flex: 1; min-width: 0; border-radius: 999px; }
+/* Narrower: each city above its date and time. */
+@media (max-width: 1120px) {
+    .wc-item { flex-direction: column; align-items: center; gap: 1px; padding: 6px 6px; }
+}
+@media (max-width: 640px) {
+    .wc-line-inner { padding: 0 8px; }
+    .wc-country { gap: 5px; font-size: 9.5px; letter-spacing: .08em; }
+    .wc-country .long, .wc-dow { display: none; }
+    .wc-country .short { display: inline; }
+    .wc-date { font-size: 11px; }
+    .wc-time { font-size: 11.5px; margin-left: 1px; }
+}
+
+/* ---------- Engine panel (top-5 with POV) ---------- */
+.panel-backdrop { position: fixed; inset: 0; background: rgba(11,21,36,.55); z-index: 100; display: none; align-items: flex-start; justify-content: center; padding: 60px 24px; overflow-y: auto; }
+.panel-backdrop.open { display: flex; }
+.panel-box { background: #fff; border-radius: 12px; max-width: 720px; width: 100%; padding: 30px 32px 26px; max-height: 82vh; overflow-y: auto; }
+.panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.panel-head .picon { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.panel-head .picon svg { width: 100%; height: 100%; overflow: visible; }
+.panel-head h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--navy); }
+.panel-close { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: var(--slate-50); border: none; font-size: 15px; color: var(--slate); cursor: pointer; }
+.panel-sub { font-size: 12px; color: var(--slate-light); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--slate-100); }
+.panel-item { padding: 16px 0; border-bottom: 1px solid var(--slate-100); }
+.panel-item:last-child { border-bottom: none; }
+.panel-item h4 { font-family: var(--serif); font-weight: 400; font-size: 15.5px; line-height: 1.4; margin-bottom: 8px; }
+.panel-item h4 a { color: var(--navy); text-decoration: none; }
+.panel-item h4 a:hover { color: var(--blue); text-decoration: underline; }
+.panel-where { font-size: 12px; color: var(--slate-500, #64748b); margin-top: -4px; }
+.panel-why { font-size: 12px; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 2px 6px; margin-top: 4px; display: inline-block; }
+.panel-regions { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 12px; border-bottom: 1px solid var(--slate-100); }
+.region-chip { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--slate-200, #e2e8f0); background: #fff; color: var(--navy); cursor: pointer; }
+.region-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.panel-empty { padding: 30px 0; text-align: center; color: var(--slate-light); font-style: italic; font-size: 13.5px; }
+
+/* ---------- Band 1: Hero (~30% viewport) ---------- */
+.hero { position: relative; padding: 10px 0 2px; text-align: center; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-wave { position: absolute; left: -10%; right: -10%; top: 30%; height: 160px; opacity: .04; }
+.hero-wave path { stroke: var(--blue); stroke-width: 1.4; fill: none; }
+.hero-node { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); opacity: .26; animation: drift 16s ease-in-out infinite; }
+@keyframes drift { 0%,100%{ transform: translate(0,0);} 50%{ transform: translate(20px,-16px);} }
+.hero-kicker { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 6px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); animation: pulse 2.2s ease-in-out infinite; }
+/* The hero kicker carries the tagline now, not a platform descriptor, so it
+   and its pulsing dot are scaled up together. Scoped to .hero-kicker: the
+   same .eyebrow class labels the band headings further down the page, which
+   stay at 11px. */
+.hero-kicker .eyebrow { font-size: 14px; letter-spacing: .18em; }
+.hero-kicker .live-dot { width: 14px; height: 14px; }
+.hero-kicker { gap: 12px; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+.hero-stage { position: relative; z-index: 2; max-width: 820px; margin: 0 auto 2px; min-height: 44px; }
+.hero-headline { display:none; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.18; letter-spacing: -.01em; color: var(--navy); opacity:0; transform: translateY(10px); transition: opacity .8s ease, transform .8s ease; }
+.hero-headline.showing { display: block; }
+.hero-headline.visible { opacity:1; transform: translateY(0); }
+
+/* Per-tile headline cycler — same sequential display-toggle pattern as .hero-headline, scoped to one tile at a time */
+.tile-headline-cycle { min-height: 38px; }
+.tile-headline { display:none; font-family: var(--serif); font-weight: 400; font-size: 14.5px; line-height: 1.3; margin-bottom: 8px; opacity:0; transform: translateY(8px); transition: opacity .6s ease, transform .6s ease; }
+.tile-headline.showing { display: block; }
+.tile-headline.visible { opacity:1; transform: translateY(0); }
+.tile.live .tile-headline, .tile.flat .tile-headline { color: #fff; }
+.hero-sub { position: relative; z-index: 2; font-size: 14.5px; line-height: 1.5; color: var(--slate); max-width: 500px; margin: 0 auto 20px; }
+.hero-cta { position: relative; z-index: 2; display: flex; gap: 12px; justify-content: center; }
+/* Parked, not removed. The Signals nav link and the hero's CTA pair were
+   spending vertical space above the first row of news without earning it,
+   so the news now starts higher. Nothing behind them changed: the markup,
+   the hrefs, and the /brief and /signals routes are all still live and
+   reachable directly. To bring them back, delete this one rule -- the
+   "parked" class on those elements then does nothing.
+   The Today's Brief nav link is back in the nav (not parked): it puts the
+   brief one click away from anywhere on the page.
+   The closer section's .hero-cta is deliberately NOT parked: it sits at
+   the foot of the page, where the space costs nothing. */
+/* !important is load-bearing: a responsive rule below re-shows these two
+   nav links under 780px (.nav-right a.link[href="/brief"] and [href="/signals"]
+   at specificity 0,2,1), so a plain .parked would be overridden on narrow
+   screens and the links would reappear there. */
+.parked { display: none !important; }
+.btn { padding: 12px 24px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-radius: 3px; display: inline-block; transition: transform .15s ease, box-shadow .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.pri { background: var(--navy); color: #fff; }
+.btn.pri:hover { box-shadow: 0 8px 20px -8px rgba(11,21,36,.4); }
+.btn.sec { border: 1.5px solid var(--navy); color: var(--navy); }
+
+/* ---------- Animated Intelligence Engine icon system (14 engines) ---------- */
+.sec-ic { font-size: 24px; margin-right: 10px; vertical-align: -3px; letter-spacing: 0; }
+.icon-widget { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.icon-widget svg { width: 100%; height: 100%; overflow: visible; }
+@keyframes pulse-glow { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+@keyframes ai-flow { to { stroke-dashoffset: -12; } }
+@keyframes ind-move { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes gl-radiate { 0% { transform: scale(.4); opacity: .7; } 70%,100% { transform: scale(1.7); opacity: 0; } }
+@keyframes cy-rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(-14px); opacity: 0; } }
+@keyframes orbit-travel { to { offset-distance: 100%; } }
+
+.gl-rot { transform-origin: 16px 16px; animation: spin-cw 13s linear infinite; }
+.gl-orbit { transform-origin: 16px 16px; animation: spin-ccw 7s linear infinite; opacity: .55; }
+.gl-event { animation: pulse-glow 2.6s ease-in-out infinite; }
+.gl-wave { transform-origin: 22px 12px; animation: gl-radiate 5s ease-out infinite; }
+
+.mk-orbit-grp { transform-origin: 0 0; animation: spin-cw 12s linear infinite; }
+.mk-counter-grp { transform-origin: 0 0; animation: spin-ccw 12s linear infinite; }
+.mk-trend { stroke-dasharray: 40; stroke-dashoffset: 40; animation: mk-draw 4s ease-in-out infinite; }
+@keyframes mk-draw { 0% { stroke-dashoffset: 40; } 45%,60% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -40; } }
+.mk-marker { offset-path: path("M4,20 L10,13 L15,17 L21,8 L28,12"); animation: mk-move 4s linear infinite; }
+@keyframes mk-move { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+
+.ai-node { animation: pulse-glow 3s ease-in-out infinite; }
+.ai-node.n1 { animation-delay: 0s; } .ai-node.n2 { animation-delay: .3s; }
+.ai-node.n3 { animation-delay: .6s; } .ai-node.n4 { animation-delay: .9s; } .ai-node.n5 { animation-delay: 1.2s; }
+.ai-core { animation: ai-core-pulse 2.2s ease-in-out infinite; transform-origin: 16px 16px; }
+@keyframes ai-core-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .7; } }
+.ai-link { stroke-dasharray: 3 3; animation: ai-flow 1.4s linear infinite; }
+
+.gcc-link { stroke-dasharray: 3 3; animation: ai-flow 1.2s linear infinite; }
+.gcc-node { animation: gl-radiate 4s ease-out infinite; }
+
+.bf-shield-pulse { stroke-dasharray: 10 64; animation: bf-perimeter 3.5s linear infinite; }
+@keyframes bf-perimeter { to { stroke-dashoffset: -74; } }
+.bf-graph { stroke-dasharray: 20; stroke-dashoffset: 20; animation: bf-graph-draw 3.5s ease-in-out infinite; }
+@keyframes bf-graph-draw { 0% { stroke-dashoffset: 20; } 50%,70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -20; } }
+.bf-lock { transform-origin: 16.5px 19px; animation: bf-lock-click 3.5s ease-in-out infinite; }
+@keyframes bf-lock-click { 0%,85%,100% { transform: scaleY(1); } 90% { transform: scaleY(.75); } 95% { transform: scaleY(1.05); } }
+
+.bk-col { animation: pulse-glow 3s ease-in-out infinite; }
+.bk-col.c2 { animation-delay: .3s; } .bk-col.c3 { animation-delay: .6s; } .bk-col.c4 { animation-delay: .9s; }
+
+.ind-gear { transform-origin: 0 0; animation: spin-cw 6s linear infinite; }
+.ind-belt { stroke-dasharray: 3 3; animation: ai-flow 1s linear infinite; }
+.ind-arm { transform-origin: 12px 10px; animation: ind-arm-swing 2.6s ease-in-out infinite; }
+@keyframes ind-arm-swing { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-18deg); } }
+
+.en-ring-pulse { stroke-dasharray: 16 84; animation: en-perimeter 3s linear infinite; }
+@keyframes en-perimeter { to { stroke-dashoffset: -100; } }
+.en-bolt { animation: pulse-glow 2.4s ease-in-out infinite; }
+
+.def-sweep { transform-origin: 0 0; animation: spin-cw 2.4s linear infinite; }
+.def-target { animation: def-lock 4s ease-in-out infinite; }
+@keyframes def-lock { 0%,60%,100% { opacity: 0; } 70%,90% { opacity: 1; } }
+
+.cy-particle { animation: cy-rise 3s linear infinite; }
+.cy-particle.p2 { animation-delay: .7s; } .cy-particle.p3 { animation-delay: 1.4s; } .cy-particle.p4 { animation-delay: 2.1s; }
+.cy-hex-pulse { animation: pulse-glow 2.8s ease-in-out infinite; }
+
+.hc-orbit { transform-origin: 0 0; animation: spin-cw 3s linear infinite; }
+
+.tc-ring { animation: gl-radiate 3s ease-out infinite; }
+.tc-ring.r2 { animation-delay: 1s; } .tc-ring.r3 { animation-delay: 2s; }
+
+.cl-leaf { transform-origin: 16px 16px; animation: cl-grow 3.4s ease-in-out infinite; }
+@keyframes cl-grow { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+.cl-wind { animation: ai-flow 1.6s linear infinite; }
+.cl-drop { animation: cl-fall 2.6s ease-in infinite; }
+@keyframes cl-fall { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+.cl-sun { animation: cl-rise 4s ease-in-out infinite; }
+@keyframes cl-rise { 0%,20% { opacity: 0; } 50%,80% { opacity: 1; } 100% { opacity: 0; } }
+.cl-co2 { animation: cy-rise 3.6s linear infinite; }
+.cl-co2.b { animation-delay: 1.8s; }
+
+/* Signal Pulse — ticker items briefly "wake up" as the pulse sweeps through */
+.ticker-item.pulse-awake .ic { transform: scale(1.22); }
+.ticker-item.pulse-awake { color: var(--blue); }
+.pulse-origin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); position: relative; display: inline-block; margin-right: 8px; }
+.pulse-origin-dot::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--blue); opacity: 0; animation: origin-ring 3.4s ease-out infinite; }
+@keyframes origin-ring { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+
+/* ---------- Band 2: Economy, Business & Markets dashboard ---------- */
+.econ-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding-bottom: 40px; }
+.econ-grid.three-col { grid-template-columns: repeat(3, 1fr); }
+.econ-grid.three-col .econ-card { min-height: 340px; }
+.econ-cat { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #9fc1ff; margin-bottom: 10px; }
+.econ-card { position: relative; border-radius: 10px; overflow: hidden; min-height: 300px; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+.econ-card:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(0,0,0,.28); }
+.econ-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.econ-card::after { content:''; position:absolute; inset:0; background: linear-gradient(0deg, rgba(11,21,36,.92) 0%, rgba(11,21,36,.4) 55%, rgba(11,21,36,.05) 100%); }
+.econ-body { position: relative; z-index: 2; padding: 18px; color: #fff; }
+.econ-body h3 { font-family: var(--serif); font-weight: 400; font-size: 16px; line-height: 1.32; margin-bottom: 8px; }
+.econ-impl { font-size: 11.5px; color: rgba(255,255,255,.72); line-height: 1.4; margin-bottom: 10px; }
+.econ-foot { display: flex; align-items: center; gap: 8px; }
+.risk-tag { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 7px; border-radius: 3px; }
+.risk-tag.elevated { background: rgba(245,166,35,.2); color: #f5a623; }
+.risk-tag.opportunity { background: rgba(47,111,237,.22); color: #9fc1ff; }
+.econ-read { margin-left: auto; font-size: 10.5px; font-weight: 700; color: #fff; }
+
+/* ---------- Band 3: Executive Pulse (auto-scroll) ---------- */
+.pulse-note { font-size: 12px; color: var(--slate); margin: -8px 0 16px; max-width: 640px; }
+/* Swipeable as well as self-scrolling. A phone shows one card, so the row
+   must move by hand too; the scrollbar stays hidden, as on the other rows. */
+.pulse-viewport { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 40px; }
+.pulse-viewport::-webkit-scrollbar { display: none; }
+.pulse-wrap .row-arrow { top: calc(50% - 20px); }
+/* Like People Movers: the track is the row's width, so few cards grow to fill
+   it, aligned with the rows above; many cards keep their 260px basis and
+   overflow, and startPulseScroller loops them. (width: max-content would size
+   growable cards to their unwrapped headlines instead.) */
+.pulse-track { display: flex; gap: 16px; }
+.pulse-card { flex: 1 0 260px; background: #fff; border: 1px solid var(--slate-100); border-radius: 10px; overflow: hidden; }
+/* The photo deepens as the card widens, so a stretched card shows a portrait
+   rather than a thin strip; the crop favours the upper part, where faces sit. */
+.pulse-photo { width: 100%; aspect-ratio: 16 / 7; min-height: 140px; max-height: 220px; position: relative; overflow: hidden; background: var(--navy); }
+/* The whole picture shows, never a cropped face: it sits on a blurred,
+   darkened copy of itself that fills whatever shape the panel takes (as on
+   Featured Analysis). width: 100% above keeps the box from inheriting a
+   width cap from max-height through its aspect ratio. */
+.pulse-photo img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+.pulse-photo img.fill, .move-photo img.fill { position: absolute; z-index: 0; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(20px) brightness(.55); }
+.pulse-photo::after { content:''; position:absolute; inset:0; z-index: 1; background: linear-gradient(0deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 45%); }
+.pulse-who { position: absolute; left: 14px; bottom: 10px; z-index: 2; color: #fff; }
+.pulse-who .name { font-weight: 700; font-size: 13px; }
+.pulse-who .co { font-size: 10.5px; color: rgba(255,255,255,.75); }
+.pulse-body { padding: 14px; }
+.pulse-view { font-size: 12px; color: var(--ink); line-height: 1.4; margin-bottom: 8px; text-decoration: none; display: block; }
+.pulse-view:hover { text-decoration: underline; }
+.pulse-insight { font-size: 11px; color: var(--slate); font-style: italic; border-left: 2px solid var(--blue); padding-left: 9px; margin-bottom: 8px; }
+.pulse-insight span { font-style: normal; font-weight: 700; color: var(--blue); }
+.pulse-impl { font-size: 10.5px; color: var(--slate-light); margin-bottom: 8px; }
+.pulse-meta { font-family: var(--mono); font-size: 9.5px; color: var(--slate-light); text-transform: uppercase; }
+/* A phone fits one card; the edge of the next one shows there is more. */
+@media (max-width: 640px) { .pulse-card { flex-basis: calc(100% - 48px); } }
+/* A lone card (a one-story day) lies on its side: the picture in a
+   portrait-friendly panel on the left, the story beside it, so a full-width
+   card shows a whole face and no empty stretch. Phones keep it stacked. */
+@media (min-width: 641px) {
+    .pulse-card:only-child { display: flex; }
+    .pulse-card:only-child .pulse-photo { flex: 0 0 360px; width: auto; aspect-ratio: 4 / 3; min-height: 0; max-height: none; }
+    .pulse-card:only-child .pulse-body { flex: 1; align-self: center; padding: 24px 28px; }
+    .pulse-card:only-child .pulse-view { font-family: var(--serif); font-size: 20px; line-height: 1.35; color: var(--navy); margin-bottom: 12px; }
+}
+/* On a phone the arrows sit mid-photo, clear of the name along its foot. */
+@media (max-width: 700px) { .pulse-wrap .row-arrow { top: 70px; } }
+
+/* ---------- Band 4: Intelligence Engines + Personalization Bar ---------- */
+/* The pin/hide/drag hint sits on the engines header line, and the note on
+   where a layout is saved is a tooltip, so the tiles are on screen at load. */
+#engines.band-head { padding: 12px 0; flex-wrap: wrap; row-gap: 6px; align-items: center; }
+.engine-tools { display: inline-flex; align-items: center; gap: 12px; margin-left: auto; font-size: 12px; color: var(--slate); }
+.engine-tools b { color: var(--navy); font-weight: 600; }
+.engine-tools .info { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--slate-light); color: var(--slate); font: 700 11px/16px var(--sans); text-align: center; cursor: help; position: relative; }
+.engine-tools .info .tip { display: none; position: absolute; right: 0; top: 24px; width: 280px; z-index: 20; background: var(--navy); color: #fff; font-weight: 400; font-size: 12px; line-height: 1.45; text-align: left; padding: 10px 12px; border-radius: 6px; box-shadow: 0 10px 24px -10px rgba(0,0,0,.5); }
+.engine-tools .info:hover .tip, .engine-tools .info:focus .tip { display: block; }
+.persona-reset { font-size: 11px; font-weight: 700; color: var(--blue); cursor: pointer; background: none; border: none; }
+@media (max-width: 700px) { .engine-tools { width: 100%; justify-content: space-between; } }
+
+/* No scroll-snap: the row drifts on its own (startRibbonDrift), and snapping
+   would pull every small step back to the nearest tile. */
+.ribbon { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 20px; -webkit-overflow-scrolling: touch; }
+/* Side arrows (.row-arrow) replace the scrollbars on the scrolling rows;
+   swipe, trackpad and keyboard scrolling still work. */
+.ribbon, .people-row { scrollbar-width: none; }
+.ribbon::-webkit-scrollbar, .people-row::-webkit-scrollbar { display: none; }
+.tile { flex: 0 0 250px; scroll-snap-align: start; border-radius: 10px; overflow: hidden; position: relative; min-height: 290px; display: flex; flex-direction: column; justify-content: flex-end; transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease; cursor: grab; }
+.tile.dragging { opacity: .4; }
+.tile:hover { transform: translateY(-3px); box-shadow: 0 18px 34px -18px rgba(0,0,0,.28); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile.live::after { content:''; position:absolute; inset:0; background: linear-gradient(0deg, rgba(11,21,36,.92) 0%, rgba(11,21,36,.35) 55%, rgba(11,21,36,.05) 100%); }
+.tile.live, .tile.flat { background: linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%); }
+/* Tile artwork. Each live tile carries its domain's vector as inline markup,
+   so it paints with the page instead of waiting on /api/command-center, and
+   it is what shows whenever the headline currently on screen has no
+   photograph of its own. It is also the landing place for a dead image url:
+   .tile-photo removes itself on error and the vector is simply revealed. */
+.tile-vector { position: absolute; left: 0; right: 0; top: 6px; width: 100%; height: 76%; opacity: .5; }
+.tile-vector .vln { fill: none; stroke: #9fc1ff; stroke-width: 1.1; opacity: .55; }
+.tile-vector .vln2 { fill: none; stroke: #9fc1ff; stroke-width: 1; opacity: .38; }
+.tile-vector .vbar { fill: #9fc1ff; fill-opacity: .15; stroke: #9fc1ff; stroke-width: .9; stroke-opacity: .5; }
+.tile-vector .vdot { fill: #9fc1ff; opacity: .75; }
+.tile-vector .vnode { fill: var(--navy); stroke: #9fc1ff; stroke-width: 1.2; opacity: .85; }
+.tile-vector .vwin { fill: #9fc1ff; opacity: .34; }
+.tile-vector .vtick { fill: none; stroke: #9fc1ff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+/* One photo per cycling headline that has one, cross-faded on the same
+   600ms curve as .tile-headline so picture and words change together. */
+.tile-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.tile-photo.on { opacity: 1; }
+.tile.soon { background: var(--slate-50); border: 1px dashed var(--slate-100); }
+.tile-body { position: relative; z-index: 2; padding: 16px; text-decoration: none; display: block; }
+.tile-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.tile-cat { font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 5px; }
+.tcat-ic { width: 15px; height: 15px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.tcat-ic svg { width: 100%; height: 100%; overflow: visible; }
+.tile.live .tile-cat, .tile.flat .tile-cat { color: #9fc1ff; }
+.tile.soon .tile-cat { color: var(--slate); }
+.tile-controls { display: flex; gap: 6px; }
+.tile-ctrl { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.14); display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer; color: #fff; border: none; }
+.tile.soon .tile-ctrl { background: rgba(11,21,36,.08); color: var(--slate); }
+.tile-ctrl.pinned { background: #f5a623; color: #0a0a0a; }
+.tile h4 { font-family: var(--serif); font-weight: 400; font-size: 14.5px; line-height: 1.3; margin-bottom: 8px; }
+.tile.live h4, .tile.flat h4 { color: #fff; }
+.tile.soon h4 { color: var(--navy); }
+.tile-impl { font-size: 10.5px; line-height: 1.4; margin-bottom: 10px; }
+.tile.live .tile-impl, .tile.flat .tile-impl { color: rgba(255,255,255,.7); }
+.tile.soon .tile-impl { color: var(--slate-light); font-style: italic; }
+.tile-foot { display: flex; align-items: center; gap: 8px; }
+.tile-read { margin-left: auto; font-size: 10px; font-weight: 700; color: #fff; }
+/* The nine unbuilt domains get the same vector system as the live tiles, in
+   slate rather than blue: #9fc1ff on the pale --slate-50 card is invisible.
+   Keeping them pale preserves the live/coming-soon distinction the dashed
+   border and the badge are also carrying -- matching the live palette would
+   have meant making these tiles dark, which erases it. The artwork is also
+   shorter and lower than on a live tile, because a live tile has the shade
+   gradient to protect its text and these do not. */
+/* Same geometry as a live tile now the body copy is gone -- nothing is
+   left at the bottom but the category label, so the artwork has room. */
+.tile.soon .tile-vector { opacity: .62; }
+.tile.soon .tile-vector .vln { stroke: var(--slate); stroke-width: 1.15; opacity: .85; }
+.tile.soon .tile-vector .vln2 { stroke: var(--slate); stroke-width: 1; opacity: .62; }
+.tile.soon .tile-vector .vbar { fill: var(--slate); fill-opacity: .16; stroke: var(--slate); stroke-width: .95; stroke-opacity: .72; }
+.tile.soon .tile-vector .vdot { fill: var(--slate); opacity: .9; }
+.tile.soon .tile-vector .vnode { fill: var(--slate-50); stroke: var(--slate); stroke-width: 1.2; opacity: .95; }
+.tile.soon .tile-vector .vtick { stroke: var(--slate); stroke-width: 2.3; opacity: .8; }
+/* Stamped across the artwork rather than tucked under the body text, so
+   "not built yet" reads at a glance instead of on inspection. */
+.soon-badge { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--slate); border: 1px solid #d8dce2; background: rgba(255,255,255,.92); padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+.tile.hidden-tile { display: none; }
+
+/* ---------- Featured Analysis ---------- */
+/* Featured Analysis rotates through the pinned story and the day's GCC
+   stories. Text sits on navy beside the picture; on a phone the picture goes
+   on top. The picture is never cropped (a wide strip filled edge to edge cut
+   off the top of every portrait): it sits whole in a 16:9 frame, the shape
+   most share images come in, over a blurred copy of itself. Every card is
+   stacked in one grid cell, so the section keeps its tallest card's height
+   and nothing below it moves as the cards change. */
+.featured-deck { position: relative; margin-bottom: 50px; }
+.featured-deck.cycling { margin-bottom: 0; }
+.featured-stack { display: grid; }
+.featured-stack > .featured { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.featured-stack > .featured.on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.featured { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); background: var(--navy); border-radius: 12px; overflow: hidden; text-decoration: none; }
+.featured-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1524; }
+.featured-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.featured-media .featured-fill { inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; filter: blur(20px) brightness(.5); }
+.featured-summary { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.featured-dots { display: flex; justify-content: center; gap: 8px; margin: 14px 0 42px; }
+.featured-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c9d0d9; cursor: pointer; }
+.featured-dots button.on { background: var(--navy); width: 22px; border-radius: 4px; }
+.featured-body { position: relative; z-index: 2; align-self: center; padding: 32px 38px; color: #fff; }
+.featured-body h2 { font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1.2; margin-bottom: 12px; }
+.featured-summary { font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.55; margin-bottom: 10px; }
+.featured-impl { font-size: 12.5px; color: rgba(255,255,255,.65); margin-bottom: 14px; }
+.featured-impl b { color: #9fc1ff; }
+.featured-read { font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.featured-pin { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9fc1ff; margin-bottom: 10px; }
+@media (max-width: 860px) { .featured { grid-template-columns: 1fr; align-content: start; } .featured-media { order: -1; } .featured-body { padding: 22px 22px 26px; } .featured-body h2 { font-size: 24px; } }
+/* On a phone the arrows sit mid-picture (a 16:9 picture the card's width,
+   the page's 44px gutters aside), clear of the headline. */
+@media (max-width: 860px) { .featured-deck .row-arrow { top: calc((100vw - 88px) * .28125); } }
+
+/* ---------- People rows: People Movers, Leaders on Record ----------
+   Cards grow to fill the row when there are few, so each row spans the same
+   width as the rows above it, and keep a minimum width (scrolling) when many. */
+.row-lede { font-size: 12px; color: var(--slate); margin: -8px 0 16px; max-width: 640px; }
+.people-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 30px; }
+.row-scroller { position: relative; }
+.row-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--slate-100); background: #fff; color: var(--navy); cursor: pointer; display: grid; place-items: center; box-shadow: 0 6px 18px -6px rgba(11,21,36,.35); transition: background .18s ease, color .18s ease; }
+.row-arrow:hover { background: var(--navy); color: #fff; }
+.row-arrow:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row-arrow[hidden] { display: none !important; }
+.row-arrow svg { width: 18px; height: 18px; }
+.row-arrow.prev { left: -21px; }
+.row-arrow.next { right: -21px; }
+.ribbon-wrap .row-arrow { top: calc(50% - 10px); }
+.people-wrap .row-arrow { top: calc(50% - 22px); }
+/* A soft fade marks the side where more cards wait (the white rows only;
+   on the dark tiles the arrow already stands out). */
+.people-wrap::before, .people-wrap::after { content: ''; position: absolute; top: 0; bottom: 44px; width: 64px; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .18s ease; }
+.people-wrap::before { left: 0; background: linear-gradient(90deg, var(--paper), rgba(255,255,255,0)); }
+.people-wrap::after { right: 0; background: linear-gradient(270deg, var(--paper), rgba(255,255,255,0)); }
+.people-wrap.more-left::before, .people-wrap.more-right::after { opacity: 1; }
+@media (max-width: 700px) { .row-arrow { width: 34px; height: 34px; } .row-arrow.prev { left: -6px; } .row-arrow.next { right: -6px; } }
+.move-card { flex: 1 0 300px; display: flex; flex-direction: column; gap: 0; background: #fff; border: 1px solid #e3e7ec; border-radius: 10px; padding: 0; overflow: hidden; text-decoration: none; color: inherit; transition: border-color .2s ease, transform .2s ease; }
+.move-card:hover, .quote-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.move-type { align-self: flex-start; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; background: var(--blue-soft); color: var(--blue); }
+.move-type.exit { background: var(--slate-100); color: var(--slate); }
+/* A move card leads with its story's own picture (the publisher's share
+   image). With none, a navy panel with the SIGNAL mark: never a stand-in
+   photo of someone else. */
+.move-photo { aspect-ratio: 16 / 8; max-height: 160px; min-height: 120px; background: var(--navy); position: relative; overflow: hidden; }
+/* Shown whole on a blurred copy of itself (img.fill, shared with the Pulse
+   rule), so a small portrait is never blown up into a strip of forehead. */
+.move-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+.move-photo.none img.fill { display: none; }
+.move-photo.none { display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
+.move-photo.none .mark { display: flex; gap: 6px; }
+.move-photo.none .mark i { width: 12px; height: 12px; border-radius: 3px; display: block; }
+.move-photo.none .src { position: absolute; left: 14px; bottom: 10px; font: 700 9.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.move-body { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; flex: 1; }
+.move-card h4 { font-family: var(--serif); font-weight: 400; font-size: 16px; line-height: 1.35; color: var(--navy); }
+.row-meta { margin-top: auto; font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--slate-light); }
+.quote-card { flex: 1 0 290px; display: flex; flex-direction: column; gap: 14px; background: #fff; border: 1px solid #e3e7ec; border-left: 2px solid var(--blue); border-radius: 4px 10px 10px 4px; padding: 20px 22px; text-decoration: none; color: inherit; transition: border-color .2s ease, transform .2s ease; }
+.quote-card blockquote { font-family: var(--serif); font-size: 16.5px; line-height: 1.45; color: var(--navy); max-width: 62ch; }
+.quote-who { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+.quote-who span { font-weight: 400; color: var(--slate); }
+.row-empty { flex: 1 0 300px; border: 1px dashed #d8dce2; background: var(--slate-50); border-radius: 10px; padding: 20px 24px; font-family: var(--serif); font-size: 16px; color: var(--navy); }
+.listening { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -14px 0 40px; }
+.listening-label { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--slate-light); margin-right: 4px; }
+.listening-chip { font-size: 11px; color: var(--navy); background: #fff; border: 1px solid #e3e7ec; border-radius: 20px; padding: 2px 9px; }
+.listening-chip i { font-style: normal; color: var(--slate-light); }
+@media (max-width: 640px) { .move-card, .row-empty { flex-basis: 260px; } .quote-card { flex-basis: 280px; } }
+/* A lone move lies on its side, as a lone Pulse card does: picture left,
+   story right, across the row's full width. Phones keep it stacked. */
+@media (min-width: 641px) {
+    .move-card:only-child { flex-direction: row; }
+    .move-card:only-child .move-photo { flex: 0 0 360px; aspect-ratio: 4 / 3; min-height: 0; max-height: none; }
+    .move-card:only-child .move-body { justify-content: center; padding: 24px 28px; }
+    .move-card:only-child h4 { font-size: 22px; }
+    .move-card:only-child .row-meta { margin-top: 0; }
+}
+
+/* ---------- Pipeline ---------- */
+.pipeline { background: var(--navy); color: #fff; padding: 52px 0; }
+.pipeline h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; text-align: center; margin-bottom: 40px; }
+.pipe-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pipe-step { display: flex; flex-direction: column; align-items: center; text-align: center; width: 155px; }
+.pipe-icon { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 10px; }
+.pipe-step p { font-size: 11.5px; font-weight: 700; letter-spacing: .03em; }
+.pipe-arrow { color: rgba(255,255,255,.3); font-size: 17px; }
+
+/* ---------- Why Signal ---------- */
+.why { padding: 52px 0; }
+.why h2 { font-family: var(--serif); font-weight: 400; font-size: 26px; text-align: center; margin-bottom: 36px; }
+.why-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; max-width: 760px; margin: 0 auto; }
+.why-col { text-align: center; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-light); padding-bottom: 14px; }
+.why-col.right { color: var(--blue); }
+.why-item { background: var(--slate-50); border-radius: 6px; padding: 13px 15px; font-size: 13px; color: var(--slate); text-align: center; }
+.why-item.right { background: var(--blue-soft); color: var(--navy); font-weight: 600; }
+.why-arrow { display: flex; align-items: center; justify-content: center; color: var(--slate-light); }
+
+/* ---------- Final CTA ---------- */
+.closer { background: var(--slate-50); padding: 56px 0 66px; text-align: center; }
+.closer h2 { font-family: var(--serif); font-size: 25px; font-weight: 400; margin-bottom: 8px; color: var(--navy); }
+.closer p { font-family: var(--serif); color: var(--blue); font-size: clamp(21px, 4.4vw, 25px); font-weight: 400; line-height: 1.3; margin: 0 auto 28px; }
+.closer .hero-cta { justify-content: center; }
+
+@media (max-width: 1100px) { .econ-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 780px) {
+    .econ-grid { grid-template-columns: 1fr; }
+    .why-row { grid-template-columns: 1fr; }
+    .why-arrow { transform: rotate(90deg); padding: 4px 0; }
+    .hero-headline { font-size: 24px; }
+    .nav-right a.link { display: none; }
+    .nav-right a.link[href="/brief"],
+    .nav-right a.link[href="/signals"] { display: inline; }
+}
+
+.econ-card.no-img { background: var(--navy); }
+.econ-card.no-img .econ-body { position: relative; }
+
+/* ---------- The Builder's Manifesto ----------
+   A title band over the generated background, then numbered chapters on
+   navy. Same column as About the Builder below it (980px), so the two
+   navy sections read as one chapter of the page. */
+.manifesto { background: var(--navy); color: #fff; }
+.manifesto .wrap { max-width: 980px; position: relative; z-index: 2; }
+.mf-hero { position: relative; overflow: hidden; min-height: 540px; display: flex; align-items: center; }
+.manifesto-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; }
+/* Legibility from the left, and a fade into the navy the chapters sit on. */
+.mf-hero::before { content: ''; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(11,21,36,0) 55%, var(--navy) 100%),
+                linear-gradient(90deg, rgba(11,21,36,.86) 0%, rgba(11,21,36,.5) 40%, rgba(11,21,36,0) 68%); }
+.mf-hero .wrap { width: 100%; padding-top: 96px; padding-bottom: 96px; }
+.mf-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+              color: #9fc1ff; margin: 0 0 26px; }
+.mf-title { font-family: var(--serif); font-weight: 400; font-size: 56px; line-height: 1.06; letter-spacing: -.015em; margin: 0; }
+.mf-title .away { color: rgba(255,255,255,.38); }      /* the years away from the keyboard */
+
+.mf-body { padding-bottom: 104px; }
+.mf-chapter { display: grid; grid-template-columns: 190px 1fr; gap: 40px; padding: 46px 0;
+              border-top: 1px solid rgba(255,255,255,.09); }
+.mf-num { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase;
+          color: rgba(255,255,255,.5); }
+.mf-num b { display: block; font-family: var(--serif); font-weight: 400; font-size: 44px; letter-spacing: 0;
+            line-height: 1; color: #9fc1ff; margin-bottom: 12px; }
+/* Body lines first; the classed lines below are scoped to .mf-text too, so
+   they outrank it. */
+.mf-text p { font-size: 17px; line-height: 1.65; color: #c9d4e3; margin: 0 0 12px; max-width: 36em; }
+.mf-text p.mf-strong { color: #fff; font-weight: 700; }
+.mf-text .mf-lead { font-family: var(--serif); font-size: 31px; line-height: 1.2; letter-spacing: -.01em;
+                    color: #fff; margin: 0 0 22px; }
+.mf-text .mf-quote { font-family: var(--serif); font-style: italic; font-size: 25px; line-height: 1.35; color: #fff;
+                     border-left: 2px solid var(--blue); padding: 2px 0 2px 18px; margin: 6px 0 22px; }
+/* Each arrow belongs to the step after it, so a wrapped line never ends on one. */
+.mf-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 6px 0 20px; }
+.mf-flow li { display: flex; align-items: center; gap: 8px; }
+.mf-flow .to { color: var(--blue); font-size: 14px; }
+.mf-flow .step { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+                 color: #dfe9ff; border: 1px solid rgba(159,193,255,.32); border-radius: 3px; padding: 7px 11px; }
+.mf-flow li:last-child .step { background: var(--blue); border-color: var(--blue); color: #fff; }
+.mf-text .mf-words { font-family: var(--serif); font-size: 27px; line-height: 1.35; color: #fff; margin: 0 0 20px; }
+.mf-words span { color: #9fc1ff; }
+.mf-plain { list-style: none; padding: 0; margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: #c9d4e3; }
+.mf-plain li:last-child { color: #fff; font-weight: 700; }
+.mf-close { padding-top: 60px; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-mantra { font-family: var(--serif); font-size: 50px; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 14px; }
+.mf-sign { font-family: var(--serif); font-style: italic; font-size: 21px; color: #9fc1ff; margin: 0; }
+
+/* Narrow screens: the words would cover the whole image, so the image gets
+   its own band at the top, fading into navy, and the title sits below it;
+   chapters stack. */
+@media (max-width: 860px) {
+    .manifesto .wrap { padding-left: 20px; padding-right: 20px; }
+    .mf-hero { display: block; min-height: 0; }
+    .mf-hero .wrap { padding-top: 240px; padding-bottom: 36px; }
+    .manifesto-bg { height: 300px; object-position: 70% 50%; }
+    .mf-hero::before { background: linear-gradient(180deg, rgba(11,21,36,0) 0, rgba(11,21,36,0) 150px, var(--navy) 300px); }
+    .mf-title { font-size: 38px; }
+    .mf-chapter { grid-template-columns: 1fr; gap: 14px; padding: 34px 0; }
+    .mf-num b { display: inline; font-size: 30px; margin: 0 12px 0 0; vertical-align: -4px; }
+    .mf-text .mf-lead { font-size: 25px; }
+    .mf-text .mf-quote { font-size: 21px; }
+    .mf-text .mf-words { font-size: 22px; }
+    .mf-mantra { font-size: 36px; }
+    .mf-body { padding-bottom: 76px; }
+}
+
+/* Split into pages (2 Dec 2026): the main page keeps the intro and an index;
+   /manifesto and /manifesto/<chapter> are built by scripts/manifesto_pages.py. */
+.mf-hero { min-height: 400px; }
+.mf-hero .wrap { padding-top: 72px; padding-bottom: 56px; }
+.mf-index { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-index-item { display: grid; grid-template-columns: 70px 190px 1fr 24px; gap: 8px 24px; align-items: baseline;
+                 padding: 26px 4px; border-bottom: 1px solid rgba(255,255,255,.09); text-decoration: none; color: #fff;
+                 transition: background-color .2s ease; }
+.mf-index-item:hover, .mf-index-item:focus-visible { background: rgba(159,193,255,.07); }
+.mf-index-num { font-family: var(--serif); font-size: 34px; line-height: 1; color: #9fc1ff; }
+.mf-index-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.mf-index-lead { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: #fff; }
+.mf-index-go { color: #9fc1ff; font-size: 18px; transition: transform .2s ease; }
+.mf-index-item:hover .mf-index-go { transform: translateX(4px); }
+.mf-body { padding-bottom: 72px; }
+/* Chapter pages */
+.mf-page { position: relative; overflow: hidden; min-height: calc(100vh - 59px); }
+.mf-page-bg { position: absolute; inset: 0 0 auto 0; height: 420px; opacity: .5; z-index: 0; }
+.mf-page-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,21,36,.35) 0%, var(--navy) 100%); }
+.mf-page-bg .manifesto-bg { object-position: 68% 50%; }
+.mf-page .mf-body { padding-top: 56px; }
+.mf-crumbs { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 0 0 8px; }
+.mf-crumbs a { color: #9fc1ff; text-decoration: none; }
+.mf-crumbs a:hover { text-decoration: underline; }
+.mf-page .mf-chapter { border-top: 0; padding-top: 28px; }
+.mf-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; min-width: 220px; border: 1px solid rgba(159,193,255,.28);
+                 border-radius: 6px; text-decoration: none; color: #fff; transition: background-color .2s ease, border-color .2s ease; }
+.mf-pager-link:hover, .mf-pager-link:focus-visible { background: rgba(159,193,255,.08); border-color: rgba(159,193,255,.6); }
+.mf-pager-link.next { text-align: right; margin-left: auto; }
+.mf-pager-dir { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #9fc1ff; }
+.mf-pager-name { font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+.mf-page .mf-close { margin-top: 24px; }
+@media (max-width: 860px) {
+    .mf-hero { min-height: 0; }
+    .mf-hero .wrap { padding-top: 240px; padding-bottom: 28px; }
+    .mf-index-item { grid-template-columns: 44px 1fr 20px; padding: 20px 2px; }
+    .mf-index-num { font-size: 28px; grid-row: span 2; }
+    .mf-index-lead { grid-column: 2; font-size: 19px; }
+    .mf-index-go { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+    .mf-page .mf-body { padding-top: 36px; }
+    .mf-pager { flex-direction: column; }
+    .mf-pager-link, .mf-pager-link.next { min-width: 0; text-align: left; margin-left: 0; }
+    .mf-body { padding-bottom: 56px; }
+    .nav-right a.link:not([href="/brief"]) { font-size: 11.5px; }
+}
+
+/* ---------- Paged layout (2 Dec 2026) ----------
+   Only when the pager script adds body.paged (a screen at least 861 x 600):
+   the nav, clocks, archive strip and hero stay put and each .pg below them is
+   one screen. A page taller than its screen scrolls inside itself, so nothing
+   is ever cut off. Smaller screens keep the long scrolling page. */
+body.paged { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.paged .nav-wrap, body.paged .wc-line, body.paged .arc-strip, body.paged .arc-bar, body.paged .hero-wrap { flex: none; }
+body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
+body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; }
+/* margin-block: auto centres a short page without clipping the top of a tall one. */
+body.paged .pg > .wrap { width: 100%; margin-block: auto; }
+body.paged .pg > section { flex: none; }
+body.paged .pg > section:first-child { margin-top: auto; }
+body.paged .pg > section:last-child { margin-bottom: auto; }
+/* Featured Analysis fills its page (the hero has gone by then): the card takes all the height there is. */
+body.paged .pg[data-title="Featured Analysis"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged #featuredSlot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.paged .featured-deck { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
+body.paged .featured-stack { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+body.paged .featured { height: 100%; }
+body.paged .featured-media { aspect-ratio: auto; height: 100%; }
+body.paged .featured-dots { margin: 10px 0 0; }
+body.paged .featured-body { padding: 4vh 3.2vw; }
+body.paged .featured-body h2 { font-size: clamp(30px, 5vh, 50px); margin-bottom: 18px; }
+body.paged .featured-summary { font-size: clamp(15px, 2.1vh, 19px); -webkit-line-clamp: 6; }
+body.paged .featured-impl { font-size: clamp(13px, 1.8vh, 16px); }
+body.paged .featured-read { font-size: 14px; }
+/* People Movers, Executive Pulse and Leaders on Record: tall tiles that fill the page, as Featured Analysis does. */
+body.paged .pg[data-title="People Movers"] > .wrap, body.paged .pg[data-title="Executive Pulse"] > .wrap, body.paged .pg[data-title="Leaders on Record"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged .pg > .wrap > .row-scroller, body.paged #pulseSection { flex: 1; min-height: 0; }
+body.paged #pulseSection { display: flex; flex-direction: column; }
+body.paged #pulseSection > .row-scroller { flex: 1; min-height: 0; }
+body.paged .people-row { height: 100%; margin-bottom: 0; padding-bottom: 6px; align-items: stretch; }
+body.paged .people-wrap::before, body.paged .people-wrap::after { bottom: 6px; }
+body.paged .move-card { flex-basis: 340px; }
+body.paged .move-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 120px; }
+body.paged .move-body { flex: none; padding: 16px 20px 18px; }
+body.paged .move-card h4 { font-size: clamp(17px, 2.3vh, 22px); }
+body.paged .pulse-viewport { height: 100%; padding-bottom: 6px; }
+body.paged .pulse-track { height: 100%; }
+body.paged .pulse-card { display: flex; flex-direction: column; flex-basis: 340px; }
+body.paged .pulse-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 140px; }
+body.paged .pulse-body { flex: none; padding: 16px 20px 18px; }
+body.paged .pulse-wrap .row-arrow, body.paged .people-wrap .row-arrow { top: 50%; }
+body.paged .quote-card { flex-basis: 340px; justify-content: space-between; padding: 4vh 26px; }
+body.paged .quote-card blockquote { font-size: clamp(18px, 3vh, 28px); line-height: 1.4; }
+body.paged .quote-who { font-size: 14px; }
+/* The hero is frozen on page 1 only: it slides away from page 2 on and returns on page 1. */
+body.paged .hero-wrap { max-height: 220px; overflow: hidden; transition: max-height .55s cubic-bezier(.65,.05,.25,1), opacity .35s ease; }
+body.paged.hero-off .hero-wrap { max-height: 0; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.paged .hero-wrap { transition: none; } }
+body.paged .pg-manifesto { background: var(--navy); }
+body.paged .pipeline, body.paged .why { padding: 30px 0; }
+body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 24px; }
+body.paged .mf-hero { min-height: 0; }
+body.paged .mf-hero .wrap { padding-top: 28px; padding-bottom: 20px; }
+body.paged .mf-title { font-size: clamp(34px, 6.2vh, 52px); }
+body.paged .mf-eyebrow { margin-bottom: 14px; }
+body.paged .mf-index-item { padding: 15px 4px; }
+body.paged .mf-body { padding-bottom: 16px; }
+/* The round buttons step one page; hidden on the first and last page. */
+body.paged .to-top, body.paged .to-bottom { animation: none; opacity: 1; visibility: visible; translate: none; scale: 1; }
+body.paged .to-top[hidden], body.paged .to-bottom[hidden] { display: none; }
+.pg-rail { display: none; }
+body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 4px; z-index: 70; }
+.pg-rail button { position: relative; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.pg-rail button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--slate-light); background: transparent; transition: transform .2s, background-color .2s; }
+.pg-rail button[aria-current="true"]::before { background: var(--blue); border-color: var(--blue); transform: scale(1.3); }
+.pg-rail button span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 11px; background: var(--navy); color: #fff; padding: 4px 9px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.pg-rail button:hover span, .pg-rail button:focus-visible span { opacity: 1; }
+.pg-rail button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 50%; }
+@media (max-height: 740px) {
+    body.paged .pipeline, body.paged .why { padding: 14px 0; }
+    body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 12px; }
+    body.paged .mf-index-item { padding: 10px 4px; }
+    body.paged .mf-hero .wrap { padding-top: 14px; padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { body.paged .pager-track { transition: none; } }
+@media print { .pg-rail { display: none; } }
+
+/* ---------- About the Builder ---------- */
+.founder { background: var(--navy); color: #fff; padding: 88px 0; }
+.founder .wrap { max-width: 980px; }
+.founder-eyebrow {
+    font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--blue); margin: 0 0 28px;
+}
+.founder-grid {
+    display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center;
+}
+.founder-portrait {
+    position: relative; border-radius: 4px; overflow: hidden;
+    /* The source photo is shot on a black backdrop, so it blends into the
+       navy panel rather than sitting on it. A hairline edge gives it a form. */
+    box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 60px rgba(0,0,0,.5);
+}
+.founder-portrait img {
+    display: block; width: 100%; height: auto;
+    aspect-ratio: 802 / 1200; object-fit: cover;
+}
+.founder-name {
+    font-family: var(--serif); font-size: 40px; line-height: 1.12;
+    margin: 0 0 14px; letter-spacing: -.01em;
+}
+.founder-roles {
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    line-height: 1.5; color: #c6d0de; margin: 0 0 26px; white-space: nowrap;
+}
+.founder-rule { width: 52px; height: 2px; background: var(--blue); margin: 0 0 26px; border: 0; }
+.founder-statement {
+    font-size: 23px; line-height: 1.6; color: #e8edf4; margin: 0;
+    max-width: min(54ch, 100%);
+}
+.founder-link {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+    font-family: var(--mono); font-size: 14px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: #9dbcff; text-decoration: none;
+    border-bottom: 1px solid rgba(157,188,255,.35); padding-bottom: 4px;
+}
+.founder-link span { color: #c9d6ee; text-transform: none; letter-spacing: .02em; }
+.founder-link:hover { border-bottom-color: #9dbcff; }
+.founder-link:focus-visible { outline: 2px solid #9dbcff; outline-offset: 4px; }
+.founder-link .arrow { display: inline-block; transition: transform .15s ease; }
+.founder-link:hover .arrow { transform: translate(2px, -2px); }
+@media (prefers-reduced-motion: reduce) { .founder-link .arrow { transition: none; } }
+
+@media (max-width: 860px) {
+    .founder { padding: 64px 0; }
+    /* .wrap keeps a fixed 44px gutter at every width; on a narrow phone that
+       leaves too little measure. Scoped so the rest of the page is untouched. */
+    .founder .wrap { padding-left: 20px; padding-right: 20px; }
+    .founder-grid { grid-template-columns: 1fr; gap: 32px; justify-items: start; }
+    .founder-portrait { max-width: 260px; }
+    .founder-body { width: 100%; }
+    .founder-name { font-size: 32px; }
+    .founder-roles { font-size: 17px; }
+    .founder-statement { font-size: 17px; }
+}
+
+/* Scroll-to-top: shared by the Command Center and Today's Brief. CSS only:
+   #top scrolls to the start of the page, the scroll timeline fades it in. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.to-top, .to-bottom { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 80; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #0b1524; color: #fff; border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 8px 22px rgba(0,0,0,.3); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
+.to-top svg, .to-bottom svg { width: 20px; height: 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.to-top:hover, .to-bottom:hover { background: #14243a; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,21,36,.34); }
+.to-top:hover svg, .to-bottom:hover svg { transform: translateY(-2px); }
+.to-top:active, .to-bottom:active { transform: translateY(0) scale(.94); transition-duration: .08s; }
+.to-top:focus-visible, .to-bottom:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
+@supports (animation-timeline: scroll()) {
+    .to-top, .to-bottom { animation: to-top-in linear both; animation-timeline: scroll(); animation-range: 240px 420px; }
+    @keyframes to-top-in { from { opacity: 0; scale: .6; translate: 0 16px; visibility: hidden; } to { opacity: 1; scale: 1; translate: 0 0; visibility: visible; } }
+}
+@media (max-width: 1023px) { .to-top { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) { .to-top { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
+/* Down arrow below the up arrow (2 Dec 2026): the pair sits a little higher,
+   up button on top, down button under it, one button-height plus a gap apart. */
+.to-top { bottom: max(88px, calc(env(safe-area-inset-bottom) + 64px)); }
+.to-bottom { bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) { .to-top { bottom: max(80px, calc(env(safe-area-inset-bottom) + 60px)); } .to-bottom { bottom: max(20px, env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) { .to-top { bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); } .to-bottom { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
+@media print { .to-top, .to-bottom { display: none; } }
+</style>
+<!-- Vercel Web Analytics: anonymous page views (no cookies). Enabled in the
+     Vercel project's Analytics tab; the script is served by Vercel itself. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* The Manifesto as five identical pages (2 Dec 2026): the same frame on every page, so
+   number, label and text sit at the same place and width as you move through. */
+body { background: var(--navy); }
+.mfp-stage { position: relative; background: var(--navy); }
+.mfp-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.mfp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; opacity: .55; }
+.mfp-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,21,36,.88) 0%, rgba(11,21,36,.55) 45%, rgba(11,21,36,.25) 100%); }
+.pager-track { position: relative; z-index: 1; }
+.mfp { color: #fff; }
+.mfp > .wrap { max-width: 1240px; padding-top: 56px; padding-bottom: 56px; }
+.mfp-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; align-items: start; }
+.mfp .mf-num b { font-size: 44px; }
+.mfp .mf-title { font-size: clamp(36px, 7vh, 60px); }
+.mfp .mf-text p { max-width: 44em; font-size: clamp(17px, 2.5vh, 22px); }
+.mfp .mf-text .mf-lead { font-size: clamp(28px, 4.8vh, 42px); }
+.mfp .mf-text .mf-quote { font-size: clamp(22px, 3.4vh, 30px); }
+.mfp .mf-text .mf-words { font-size: clamp(24px, 3.6vh, 32px); }
+.mfp .mf-flow { flex-wrap: nowrap; gap: 8px; }
+.mfp .mf-flow li { flex: none; }
+.mfp .mf-flow .step { font-size: 11.5px; padding: 8px 12px; white-space: nowrap; }
+.mfp .mf-close { margin-top: 28px; padding-top: 28px; }
+.mfp-count { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font: 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.55); }
+body.paged { background: var(--navy); }
+body.paged .pager { background: var(--navy); }
+/* Same top offset and same column on every page; the content starts at one height whatever its length. */
+body.paged .mfp > .wrap { margin-block: 0; padding-top: clamp(32px, 15vh, 140px); padding-bottom: 40px; }
+body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
+body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; border-color: #9fc1ff; }
+@media (max-width: 860px) {
+    .mfp-grid { grid-template-columns: 1fr; gap: 14px; }
+    .mfp > .wrap { padding: 32px 20px; }
+    .mfp .mf-title { font-size: 38px; }
+    .mfp .mf-flow { flex-wrap: wrap; }
+    .mfp-count { display: none; }
+}
+@media print { .mfp-count { display: none; } }
+</style>
+</head>
+<body>
+<span id="top"></span>
+<div class="nav-wrap" id="navWrap">
+    <nav class="nav">
+        <a class="nav-left" href="/" aria-label="SIGNAL home" style="text-decoration:none">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M 82 42 A 22 22 0 1 0 60 64" fill="none" stroke="#f5a623" stroke-width="13"/>
+                <path d="M 60 56 A 22 22 0 1 1 38 78" fill="none" stroke="#f5a623" stroke-width="13"/>
+                <rect x="54" y="54" width="12" height="12" fill="#2f6fed"/>
+            </svg>
+            <span class="word">SIGNAL</span>
+        </a>
+        <div class="nav-center"></div>
+        <div class="nav-right">
+            <a class="link" href="/brief">Today's Brief</a>
+            <a class="link" href="/manifesto">Manifesto</a>
+            <a class="link" href="/#founder">About the Builder</a>
+        </div>
+    </nav>
+</div>
+
+<main class="pager mfp-stage" id="pager"><div class="mfp-bg" aria-hidden="true"><img src="/img/manifesto-bg.jpg" alt="" decoding="async"></div><div class="pager-track" id="pagerTrack">
+<section class="pg mfp" id="manifesto" data-title="Hands-on. Hands-off. Hands-on again.">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>00</b>The Builder&rsquo;s Manifesto</div>
+            <h1 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h1>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="who-i-am" data-title="01 &middot; Who I am">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>01</b>Who I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">The itch to build never went away.</p>
+<p>I started as a developer, solving problems in code.</p>
+<p>Then I led people: bigger teams, bigger problems, outcomes at scale. Every step took me further from the keyboard and closer to strategy and execution.</p>
+<p>That was the job.</p>
+<p>But I wasn&rsquo;t going to spend my weekends writing Excel macros and VBA. &#128516;</p>
+<p>Then came AI. Then came Claude. And suddenly I could build again, without becoming a full-time developer again.</p>
+<p class="mf-strong">So I&rsquo;m back.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="what-im-building" data-title="02 &middot; What I&rsquo;m building">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>02</b>What I&rsquo;m building</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Signal is my first experiment.</p>
+<p>It started with one question:</p>
+<p class="mf-quote">What do I actually want to read?</p>
+<p>Today, Signal gathers news from many sources and shows it through different lenses. <strong>That&rsquo;s Phase One.</strong></p>
+<p>The goal is to turn that information, step by step, into intelligence:</p>
+<ul class="mf-flow" aria-label="What happened to Why it matters to Who it affects to What to watch to What to do"><li><span class="step">What happened</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Why it matters</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Who it affects</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to watch</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to do</span></li></ul>
+<p>Read, above all, for what it means for the people and businesses it touches, wherever they are.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="where-i-am" data-title="03 &middot; Where I am">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>03</b>Where I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Laying the foundations. Deliberately unfinished.</p>
+<p class="mf-words">Sources<span>.</span> Signals<span>.</span> Themes<span>.</span> Lenses<span>.</span> AI<span>.</span> Code<span>.</span></p>
+<p>Testing ideas, breaking things, fixing them, and learning by building.</p>
+<ul class="mf-plain">
+    <li>No grand business plan.</li>
+    <li>No startup pitch.</li>
+    <li>Just a builder, building.</li>
+</ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="whats-next" data-title="04 &middot; What&rsquo;s next">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>04</b>What&rsquo;s next</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">You decide what matters to you. Signal finds the signals.</p>
+<p>The next version moves beyond aggregation:</p>
+<ul class="mf-flow" aria-label="News to Context to Intelligence to Action"><li><span class="step">News</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Context</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Intelligence</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Action</span></li></ul>
+<p>And Signal won&rsquo;t be the last experiment.</p>
+                </div>
+            <div class="mf-close">
+            <p class="mf-mantra">Build. Learn. Iterate. Repeat.</p>
+            <p class="mf-sign">Let&rsquo;s see where it goes.</p>
+        </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div></main>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<a class="to-bottom" href="#page-end" aria-label="Down to the bottom" title="Down to the bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<span id="page-end"></span>
+<script>
+// Pager (2 Dec 2026): on a screen at least 861 x 600 the sections below the hero
+// become pages. One wheel notch, arrow key or button press moves one page; a
+// page taller than the screen scrolls inside itself first. Smaller screens
+// are left alone (the normal long page).
+(function () {
+    var pager = document.getElementById('pager'), track = document.getElementById('pagerTrack');
+    if (!pager || !track) return;
+    var pages = [].slice.call(track.children), idx = 0, on = false, lockUntil = 0;
+    var up = document.querySelector('.to-top'), down = document.querySelector('.to-bottom');
+    var rail = document.createElement('nav');
+    rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Pages');
+    pages.forEach(function (pg, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', pg.dataset.title);
+        b.innerHTML = '<span>' + pg.dataset.title + '</span>';
+        b.addEventListener('click', function () { go(i); });
+        rail.appendChild(b);
+    });
+    document.body.appendChild(rail);
+    var mq = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+
+    function show() {
+        track.style.transform = on ? 'translateY(-' + (idx * 100) + '%)' : '';
+        document.body.classList.toggle('hero-off', on && idx > 0 && !!document.querySelector('.hero-wrap'));
+        [].forEach.call(rail.children, function (b, i) { b.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+        if (on) {
+            if (up) up.hidden = idx === 0;
+            if (down) down.hidden = idx === pages.length - 1;
+            pages.forEach(function (pg, i) { pg.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); if (i === idx) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
+        }
+    }
+    function go(i) {
+        idx = Math.max(0, Math.min(pages.length - 1, i));
+        if (on) pages[idx].scrollTop = 0;
+        show();
+        document.dispatchEvent(new CustomEvent('pagechange', { detail: idx }));
+    }
+    window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
+    function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    function sync() {
+        if (mq.matches === on) return;
+        on = mq.matches;
+        document.body.classList.toggle('paged', on);
+        if (!on) {
+            document.body.classList.remove('hero-off');
+            if (up) up.hidden = false;
+            if (down) down.hidden = false;
+            pages.forEach(function (pg) { pg.removeAttribute('aria-hidden'); pg.removeAttribute('inert'); });
+        }
+        show();
+    }
+    function overlayOpen() { return !!document.querySelector('.panel-backdrop.open'); }
+
+    window.addEventListener('wheel', function (e) {
+        if (!on || e.ctrlKey || overlayOpen()) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways: the row scrolls itself
+        var pg = pages[idx];
+        if (pg.scrollHeight > pg.clientHeight + 2) {                // a tall page scrolls first
+            var top = pg.scrollTop <= 0, bottom = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+            if ((e.deltaY < 0 && !top) || (e.deltaY > 0 && !bottom)) return;
+        }
+        e.preventDefault();
+        var now = Date.now();
+        if (now < lockUntil) { lockUntil = now + 140; return; }      // swallow a trackpad's tail
+        if (Math.abs(e.deltaY) < 4) return;
+        step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+        if (!on || e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+        var t = e.target, tag = t && t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        var k = e.key, pg = pages[idx];
+        var scrolls = pg.scrollHeight > pg.clientHeight + 2;
+        if (k === 'ArrowDown' || k === 'PageDown') {
+            if (scrolls && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(1);
+        } else if (k === 'ArrowUp' || k === 'PageUp') {
+            if (scrolls && pg.scrollTop > 0) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(-1);
+        } else if (k === 'Home') { e.preventDefault(); go(0); }
+        else if (k === 'End') { e.preventDefault(); go(pages.length - 1); }
+    });
+
+    if (up) up.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(-1); } });
+    if (down) down.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(1); } });
+
+    // Links to something on a page (#founder, #featured, ...) open that page.
+    function toHash(h) {
+        if (!on || !h || h.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(h.slice(1)));
+        var pg = el && el.closest('.pg');
+        if (!pg) return false;
+        go(pages.indexOf(pg)); return true;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && toHash(a.getAttribute('href'))) e.preventDefault();
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash); });
+
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    sync();
+    toHash(location.hash);
+})();
+</script>
+<script>
+// Five pages, one address each: /manifesto and /manifesto/<chapter>. Opening a chapter's
+// address starts on its page, and moving between pages keeps the address in step.
+(function () {
+    var slugs = ["/manifesto", "/manifesto/who-i-am", "/manifesto/what-im-building", "/manifesto/where-i-am", "/manifesto/whats-next"], titles = document.querySelectorAll('.pg');
+    var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
+    var start = Math.max(0, slugs.indexOf(path));
+    var count = document.createElement('div');
+    count.className = 'mfp-count';
+    document.body.appendChild(count);
+    document.addEventListener('pagechange', function (e) {
+        count.textContent = String(e.detail + 1).padStart(2, '0') + ' / ' + String(titles.length).padStart(2, '0');
+        try { history.replaceState(null, '', slugs[e.detail]); } catch (err) {}
+    });
+    var P = window.signalPager;
+    if (P) {
+        if (P.paged) P.go(start);
+        else { P.go(start); if (start) titles[start].scrollIntoView(); }
+    }
+})();
+</script>
+</body>
+</html>
