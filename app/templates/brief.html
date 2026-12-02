@@ -112,7 +112,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
             {%- if sections %}{% if updated %} · {% endif %}{{ total }} {{ "story" if total == 1 else "stories" }} across {{ sections|length }} {{ "area" if sections|length == 1 else "areas" }} · headlines link to the original reporting{% endif -%}
         </p>
     </header>
-{% set icons = {"Global Affairs": "🌍", "Economy, Business & Markets": "📈", "AI, Technology & Innovation": "🤖", "GCC & Enterprise Technology": "🏢", "Insurance & Financial Services": "🛡️", "Banking": "🏦", "Manufacturing": "🏭", "Energy": "⚡", "Defence": "🎖️", "Cyber Intelligence": "🔒", "Supply Chain": "🚢", "Healthcare": "🩺", "Telecom & Digital Infrastructure": "📡", "Climate & Sustainability": "🌱"} %}
+{% set icons = {"Global Affairs": "🌍", "Economy, Business & Markets": "📈", "AI, Technology & Innovation": "🤖", "GCC & Enterprise Technology": "🏢", "India GCCs & Enterprise Technology": "🏢", "Insurance & Financial Services": "🛡️", "Banking": "🏦", "Manufacturing": "🏭", "Energy": "⚡", "Defence": "🎖️", "Cyber Intelligence": "🔒", "Supply Chain": "🚢", "Healthcare": "🩺", "Telecom & Digital Infrastructure": "📡", "Climate & Sustainability": "🌱"} %}
 {% if sections %}<div class="pager" id="pager"><div class="pager-track" id="pagerTrack">{% endif %}
 {% for section in sections %}
     <section class="pg" data-title="{{ section.name }}">

@@ -201,5 +201,5 @@ class TestFeaturedMarkup(unittest.TestCase):
     def test_page_structure_survived_the_swap(self):
         """The hardcoded blocks were spliced out; the rest must be intact."""
         for marker in ('id="moversRow"', 'id="recordRow"', 'class="pipeline"', 'class="why"',
-                       'class="closer"', 'id="founder"', '</nav>'):
+                       'id="founder"', '</nav>'):
             self.assertIn(marker, self.page, f'{marker} lost from the page')

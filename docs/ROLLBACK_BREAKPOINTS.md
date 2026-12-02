@@ -159,6 +159,7 @@ Saved before the paged layout went in. Branches, because tag pushes are refused 
 | Live, before paging | `rollback/2026-12-02-before-paged-live` | `dd85937` (`final`) | Live source as it was; live site was `signals-deploy` `6580419`. Fastest: Vercel Instant Rollback. |
 | Test, before paging | `rollback/2026-12-02-before-paged-test` | `012c53b` | Test site with the Manifesto pages and the down arrow, before paging; test site was `staging-deploy` `6a7d7b8`. |
 | Test, before Manifesto pages | (`staging`) | `e2311d5` | Test site before PR #40. |
+| Live, before the one-frame pages | `rollback/2026-12-03-before-paged-pages-live` | `6845145` (`final`) | `final` with only the first paging change (PR #47), before the one-frame layout and the Manifesto joining the home pager. Not built live yet when saved; the live site was still the pre-paging build (see the first row). |
 
 ## Rollback recipes
 
