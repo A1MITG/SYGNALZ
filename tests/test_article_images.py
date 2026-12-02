@@ -106,3 +106,27 @@ def test_wordpress_featured_image_and_no_other_body_images():
     assert ai.story_image(html, GALLAGHER)[0] == 'https://rn.ws/u/peter-odonnell.jpg'
     image, why = ai.story_image('<img src="https://rn.ws/u/other.jpg">', GALLAGHER)
     assert image is None and why == 'page has no image'
+
+
+def test_switch_off_restores_the_old_check(monkeypatch):
+    """STORY_PHOTO_RULES=0: og:image only, logo-named pictures dropped."""
+    import asyncio
+
+    class Resp:
+        def __init__(self, html): self.content = self; self._h = html.encode()
+        async def read(self, n): return self._h
+        def raise_for_status(self): pass
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a): pass
+
+    html = ('<meta property="og:image" content="https://rn.ws/u/gallagher-re-logo.jpg">'
+            '<img class="wp-post-image" src="https://rn.ws/u/peter.jpg">')
+    session = type('S', (), {'get': lambda self, url: Resp(html)})()
+
+    def run():
+        return asyncio.run(ai._fetch_one(session, asyncio.Semaphore(1), 'https://rn.ws/s', GALLAGHER))
+
+    monkeypatch.setenv('STORY_PHOTO_RULES', '0')
+    assert run() == ('https://rn.ws/s', None)
+    monkeypatch.setenv('STORY_PHOTO_RULES', '1')
+    assert run() == ('https://rn.ws/s', 'https://rn.ws/u/gallagher-re-logo.jpg')

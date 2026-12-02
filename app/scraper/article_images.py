@@ -24,6 +24,10 @@ WordPress's wp-post-image), under the same checks; the body's other images,
 which include ads, are never read.
 
 Set FETCH_ARTICLE_IMAGES=0 to skip the network entirely (tests, CI).
+
+Set STORY_PHOTO_RULES=0 (an Actions variable) to switch the story-photo rules
+above off and go back to the earlier check exactly: og:image only, anything
+named like a logo or default dropped. Nothing else in the build changes.
 """
 import asyncio
 import logging
@@ -75,6 +79,11 @@ _seen = {}
 
 def enabled():
     return os.environ.get('FETCH_ARTICLE_IMAGES', '1') != '0'
+
+
+def story_rules_on():
+    """The story-photo rules (rejection/story_image); off restores the old check."""
+    return os.environ.get('STORY_PHOTO_RULES', '1').strip() != '0'
 
 
 def share_image(html):
@@ -195,7 +204,11 @@ async def _fetch_one(session, sem, url, title=''):
             return url, None
     from urllib.parse import urlparse
     host = urlparse(url).netloc.lower().removeprefix('www.')
-    image, why = story_image(raw.decode('utf-8', errors='replace'), title, host)
+    html = raw.decode('utf-8', errors='replace')
+    if not story_rules_on():
+        image = share_image(html)
+        return url, None if is_generic(image) else image
+    image, why = story_image(html, title, host)
     if why:
         logger.info("No story picture for %s: %s", url, why)
     return url, image
