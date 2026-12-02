@@ -236,6 +236,12 @@ jobs:
           for f in civils.html civils_data.json; do
             [ -f "public/$f" ] && cp "public/$f" /tmp/signals-deploy/ || true
           done
+          # The Builder's Manifesto pages: /manifesto and /manifesto/<chapter>
+          # (page work only; scripts/manifesto_pages.py writes them).
+          python scripts/manifesto_pages.py
+          cp public/manifesto.html /tmp/signals-deploy/manifesto.html
+          mkdir -p /tmp/signals-deploy/manifesto
+          cp public/manifesto/*.html /tmp/signals-deploy/manifesto/
           # In-memoriam banner data (off unless switched on in config/memorial.yaml).
           [ -f public/memorial.json ] && cp public/memorial.json /tmp/signals-deploy/ || true
           mkdir -p /tmp/signals-deploy/snapshots /tmp/signals-deploy/search
@@ -286,7 +292,7 @@ jobs:
           git checkout -q -b "$DEPLOY_BRANCH"
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html snapshots search vercel.json api
+          git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html manifesto.html manifesto snapshots search vercel.json api
           git add civils.html civils_data.json 2>/dev/null || true
           git add memorial.json 2>/dev/null || true
           git commit -q -m "Signals rebuild: $(date -u +'%Y-%m-%d %H:%M UTC')"

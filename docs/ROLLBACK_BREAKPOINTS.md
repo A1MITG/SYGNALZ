@@ -31,6 +31,8 @@ none (every tile, Featured Analysis, People Movers). Code: `app/scraper/article_
 |---|---|---|---|
 | T-StoryPhotos-1 | `staging` PR #41 (`9c9acda`) | Logo-named picture kept only if its file name names the headline's company; ads and site icons never; JSON-LD primary image / `wp-post-image` fallback. People Movers first. | Fastest, no code change: set the Actions variable `STORY_PHOTO_RULES=0`; the next build uses the old check exactly. Code: `git revert` the two StoryPhotos commits. |
 | T-StoryPhotos-2 | `staging` PR #42 | Same rules on all tiles in the test build; the on/off switch; this section. | As above. |
+| T-StoryPhotos-3 | `staging` PR #43 | Last resort for pages with no share/featured tag (Crawford): a body picture the publisher hosts itself whose file name names the headline's subject, or two of its names. | As above. |
+| T-StoryPhotos-4 | `staging` PR #45 | A page served with no image tags at all is re-read once after 2 s (Reinsurance News served Gallagher's page stripped in one build, whole in the next). | As above. |
 | Before | `rollback/2026-12-02-before-story-photos-test` = staging `e2311d5` | Staging just before StoryPhotos. | `git revert` (as above); never reset shared branches. |
 
 Upstream/downstream: the rules only change the `image` field of story dicts
@@ -167,6 +169,16 @@ git push --force origin <commit>:refs/heads/signals-deploy
 Also revert the matching code breakpoint (for example BP-07). Otherwise the next daily build republishes the newer state.
 
 ---
+
+## Rollback points, 2 Dec 2026 (paged home page and Brief)
+
+Saved before the paged layout went in. Branches, because tag pushes are refused from the cloud and a branch must never point at a deploy-branch commit (its `vercel.json` would let Vercel deploy it).
+
+| Point | Branch | Commit | Restores |
+|---|---|---|---|
+| Live, before paging | `rollback/2026-12-02-before-paged-live` | `dd85937` (`final`) | Live source as it was; live site was `signals-deploy` `6580419`. Fastest: Vercel Instant Rollback. |
+| Test, before paging | `rollback/2026-12-02-before-paged-test` | `012c53b` | Test site with the Manifesto pages and the down arrow, before paging; test site was `staging-deploy` `6a7d7b8`. |
+| Test, before Manifesto pages | (`staging`) | `e2311d5` | Test site before PR #40. |
 
 ## Rollback recipes
 

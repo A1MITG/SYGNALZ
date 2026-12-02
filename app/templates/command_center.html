@@ -263,6 +263,7 @@ a { color: inherit; }
 .btn.sec { border: 1.5px solid var(--navy); color: var(--navy); }
 
 /* ---------- Animated Intelligence Engine icon system (14 engines) ---------- */
+.sec-ic { font-size: 24px; margin-right: 10px; vertical-align: -3px; letter-spacing: 0; }
 .icon-widget { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .icon-widget svg { width: 100%; height: 100%; overflow: visible; }
 @keyframes pulse-glow { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
@@ -693,6 +694,134 @@ a { color: inherit; }
     .mf-body { padding-bottom: 76px; }
 }
 
+/* Split into pages (2 Dec 2026): the main page keeps the intro and an index;
+   /manifesto and /manifesto/<chapter> are built by scripts/manifesto_pages.py. */
+.mf-hero { min-height: 400px; }
+.mf-hero .wrap { padding-top: 72px; padding-bottom: 56px; }
+.mf-index { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-index-item { display: grid; grid-template-columns: 70px 190px 1fr 24px; gap: 8px 24px; align-items: baseline;
+                 padding: 26px 4px; border-bottom: 1px solid rgba(255,255,255,.09); text-decoration: none; color: #fff;
+                 transition: background-color .2s ease; }
+.mf-index-item:hover, .mf-index-item:focus-visible { background: rgba(159,193,255,.07); }
+.mf-index-num { font-family: var(--serif); font-size: 34px; line-height: 1; color: #9fc1ff; }
+.mf-index-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.mf-index-lead { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: #fff; }
+.mf-index-go { color: #9fc1ff; font-size: 18px; transition: transform .2s ease; }
+.mf-index-item:hover .mf-index-go { transform: translateX(4px); }
+.mf-body { padding-bottom: 72px; }
+/* Chapter pages */
+.mf-page { position: relative; overflow: hidden; min-height: calc(100vh - 59px); }
+.mf-page-bg { position: absolute; inset: 0 0 auto 0; height: 420px; opacity: .5; z-index: 0; }
+.mf-page-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,21,36,.35) 0%, var(--navy) 100%); }
+.mf-page-bg .manifesto-bg { object-position: 68% 50%; }
+.mf-page .mf-body { padding-top: 56px; }
+.mf-crumbs { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 0 0 8px; }
+.mf-crumbs a { color: #9fc1ff; text-decoration: none; }
+.mf-crumbs a:hover { text-decoration: underline; }
+.mf-page .mf-chapter { border-top: 0; padding-top: 28px; }
+.mf-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; min-width: 220px; border: 1px solid rgba(159,193,255,.28);
+                 border-radius: 6px; text-decoration: none; color: #fff; transition: background-color .2s ease, border-color .2s ease; }
+.mf-pager-link:hover, .mf-pager-link:focus-visible { background: rgba(159,193,255,.08); border-color: rgba(159,193,255,.6); }
+.mf-pager-link.next { text-align: right; margin-left: auto; }
+.mf-pager-dir { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #9fc1ff; }
+.mf-pager-name { font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+.mf-page .mf-close { margin-top: 24px; }
+@media (max-width: 860px) {
+    .mf-hero { min-height: 0; }
+    .mf-hero .wrap { padding-top: 240px; padding-bottom: 28px; }
+    .mf-index-item { grid-template-columns: 44px 1fr 20px; padding: 20px 2px; }
+    .mf-index-num { font-size: 28px; grid-row: span 2; }
+    .mf-index-lead { grid-column: 2; font-size: 19px; }
+    .mf-index-go { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+    .mf-page .mf-body { padding-top: 36px; }
+    .mf-pager { flex-direction: column; }
+    .mf-pager-link, .mf-pager-link.next { min-width: 0; text-align: left; margin-left: 0; }
+    .mf-body { padding-bottom: 56px; }
+    .nav-right a.link:not([href="/brief"]) { font-size: 11.5px; }
+}
+
+/* ---------- Paged layout (2 Dec 2026) ----------
+   Only when the pager script adds body.paged (a screen at least 861 x 600):
+   the nav, clocks, archive strip and hero stay put and each .pg below them is
+   one screen. A page taller than its screen scrolls inside itself, so nothing
+   is ever cut off. Smaller screens keep the long scrolling page. */
+body.paged { height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+body.paged .nav-wrap, body.paged .wc-line, body.paged .arc-strip, body.paged .arc-bar, body.paged .hero-wrap { flex: none; }
+body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
+body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: thin; }
+/* margin-block: auto centres a short page without clipping the top of a tall one. */
+body.paged .pg > .wrap { width: 100%; margin-block: auto; }
+body.paged .pg > section { flex: none; }
+body.paged .pg > section:first-child { margin-top: auto; }
+body.paged .pg > section:last-child { margin-bottom: auto; }
+/* Featured Analysis fills its page (the hero has gone by then): the card takes all the height there is. */
+body.paged .pg[data-title="Featured Analysis"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged #featuredSlot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.paged .featured-deck { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
+body.paged .featured-stack { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+body.paged .featured { height: 100%; }
+body.paged .featured-media { aspect-ratio: auto; height: 100%; }
+body.paged .featured-dots { margin: 10px 0 0; }
+body.paged .featured-body { padding: 4vh 3.2vw; }
+body.paged .featured-body h2 { font-size: clamp(30px, 5vh, 50px); margin-bottom: 18px; }
+body.paged .featured-summary { font-size: clamp(15px, 2.1vh, 19px); -webkit-line-clamp: 6; }
+body.paged .featured-impl { font-size: clamp(13px, 1.8vh, 16px); }
+body.paged .featured-read { font-size: 14px; }
+/* People Movers, Executive Pulse and Leaders on Record: tall tiles that fill the page, as Featured Analysis does. */
+body.paged .pg[data-title="People Movers"] > .wrap, body.paged .pg[data-title="Executive Pulse"] > .wrap, body.paged .pg[data-title="Leaders on Record"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged .pg > .wrap > .row-scroller, body.paged #pulseSection { flex: 1; min-height: 0; }
+body.paged #pulseSection { display: flex; flex-direction: column; }
+body.paged #pulseSection > .row-scroller { flex: 1; min-height: 0; }
+body.paged .people-row { height: 100%; margin-bottom: 0; padding-bottom: 6px; align-items: stretch; }
+body.paged .people-wrap::before, body.paged .people-wrap::after { bottom: 6px; }
+body.paged .move-card { flex-basis: 340px; }
+body.paged .move-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 120px; }
+body.paged .move-body { flex: none; padding: 16px 20px 18px; }
+body.paged .move-card h4 { font-size: clamp(17px, 2.3vh, 22px); }
+body.paged .pulse-viewport { height: 100%; padding-bottom: 6px; }
+body.paged .pulse-track { height: 100%; }
+body.paged .pulse-card { display: flex; flex-direction: column; flex-basis: 340px; }
+body.paged .pulse-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 140px; }
+body.paged .pulse-body { flex: none; padding: 16px 20px 18px; }
+body.paged .pulse-wrap .row-arrow, body.paged .people-wrap .row-arrow { top: 50%; }
+body.paged .quote-card { flex-basis: 340px; justify-content: space-between; padding: 4vh 26px; }
+body.paged .quote-card blockquote { font-size: clamp(18px, 3vh, 28px); line-height: 1.4; }
+body.paged .quote-who { font-size: 14px; }
+/* The hero is frozen on page 1 only: it slides away from page 2 on and returns on page 1. */
+body.paged .hero-wrap { max-height: 220px; overflow: hidden; transition: max-height .55s cubic-bezier(.65,.05,.25,1), opacity .35s ease; }
+body.paged.hero-off .hero-wrap { max-height: 0; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.paged .hero-wrap { transition: none; } }
+body.paged .pg-manifesto { background: var(--navy); }
+body.paged .pipeline, body.paged .why { padding: 30px 0; }
+body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 24px; }
+body.paged .mf-hero { min-height: 0; }
+body.paged .mf-hero .wrap { padding-top: 28px; padding-bottom: 20px; }
+body.paged .mf-title { font-size: clamp(34px, 6.2vh, 52px); }
+body.paged .mf-eyebrow { margin-bottom: 14px; }
+body.paged .mf-index-item { padding: 15px 4px; }
+body.paged .mf-body { padding-bottom: 16px; }
+/* The round buttons step one page; hidden on the first and last page. */
+body.paged .to-top, body.paged .to-bottom { animation: none; opacity: 1; visibility: visible; translate: none; scale: 1; }
+body.paged .to-top[hidden], body.paged .to-bottom[hidden] { display: none; }
+.pg-rail { display: none; }
+body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 4px; z-index: 70; }
+.pg-rail button { position: relative; width: 20px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.pg-rail button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--slate-light); background: transparent; transition: transform .2s, background-color .2s; }
+.pg-rail button[aria-current="true"]::before { background: var(--blue); border-color: var(--blue); transform: scale(1.3); }
+.pg-rail button span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 11px; background: var(--navy); color: #fff; padding: 4px 9px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.pg-rail button:hover span, .pg-rail button:focus-visible span { opacity: 1; }
+.pg-rail button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-radius: 50%; }
+@media (max-height: 740px) {
+    body.paged .pipeline, body.paged .why { padding: 14px 0; }
+    body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 12px; }
+    body.paged .mf-index-item { padding: 10px 4px; }
+    body.paged .mf-hero .wrap { padding-top: 14px; padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { body.paged .pager-track { transition: none; } }
+@media print { .pg-rail { display: none; } }
+
 /* ---------- About the Builder ---------- */
 .founder { background: var(--navy); color: #fff; padding: 88px 0; }
 .founder .wrap { max-width: 980px; }
@@ -755,19 +884,25 @@ a { color: inherit; }
 /* Scroll-to-top: shared by the Command Center and Today's Brief. CSS only:
    #top scrolls to the start of the page, the scroll timeline fades it in. */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-.to-top { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 80; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #0b1524; color: #fff; border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 8px 22px rgba(0,0,0,.3); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
-.to-top svg { width: 20px; height: 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-.to-top:hover { background: #14243a; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,21,36,.34); }
-.to-top:hover svg { transform: translateY(-2px); }
-.to-top:active { transform: translateY(0) scale(.94); transition-duration: .08s; }
-.to-top:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
+.to-top, .to-bottom { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 80; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #0b1524; color: #fff; border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 8px 22px rgba(0,0,0,.3); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
+.to-top svg, .to-bottom svg { width: 20px; height: 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.to-top:hover, .to-bottom:hover { background: #14243a; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,21,36,.34); }
+.to-top:hover svg, .to-bottom:hover svg { transform: translateY(-2px); }
+.to-top:active, .to-bottom:active { transform: translateY(0) scale(.94); transition-duration: .08s; }
+.to-top:focus-visible, .to-bottom:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
 @supports (animation-timeline: scroll()) {
-    .to-top { animation: to-top-in linear both; animation-timeline: scroll(); animation-range: 240px 420px; }
+    .to-top, .to-bottom { animation: to-top-in linear both; animation-timeline: scroll(); animation-range: 240px 420px; }
     @keyframes to-top-in { from { opacity: 0; scale: .6; translate: 0 16px; visibility: hidden; } to { opacity: 1; scale: 1; translate: 0 0; visibility: visible; } }
 }
 @media (max-width: 1023px) { .to-top { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); } }
 @media (max-width: 600px) { .to-top { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
-@media print { .to-top { display: none; } }
+/* Down arrow below the up arrow (2 Dec 2026): the pair sits a little higher,
+   up button on top, down button under it, one button-height plus a gap apart. */
+.to-top { bottom: max(88px, calc(env(safe-area-inset-bottom) + 64px)); }
+.to-bottom { bottom: max(24px, env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) { .to-top { bottom: max(80px, calc(env(safe-area-inset-bottom) + 60px)); } .to-bottom { bottom: max(20px, env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) { .to-top { bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); } .to-bottom { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
+@media print { .to-top, .to-bottom { display: none; } }
 /* In-memoriam banner (config/memorial.yaml). Hidden unless memorial.json says active. */
 .memorial { display: none; background: #111418; color: #e9e6df; border-bottom: 1px solid #2a2f36; padding: 12px 16px; }
 .memorial.on { display: block; }
@@ -814,7 +949,7 @@ a { color: inherit; }
             <a class="link" href="/brief">Today's Brief</a>
             <a class="link parked" href="/signals">Signals</a>
             <span class="icon-btn" title="Search (not yet wired up)">&#128269;</span>
-            <a class="link" href="#manifesto">Manifesto</a>
+            <a class="link" href="/manifesto">Manifesto</a>
             <a class="link" href="#founder">About the Builder</a>
         </div>
     </nav>
@@ -828,7 +963,7 @@ a { color: inherit; }
 </div>
 <div class="flyout" id="flyout"></div>
 
-<div class="wrap">
+<div class="wrap hero-wrap">
     <!-- ===== Band 1: Hero (~30% viewport) ===== -->
     <section class="hero">
         <div class="hero-bg">
@@ -854,12 +989,21 @@ a { color: inherit; }
         </div>
     </section>
 
+</div>
+
+<!-- The pages below the frozen hero (2 Dec 2026): on a big enough screen each
+     .pg is one screen and the wheel, arrow keys and the round buttons move
+     one page at a time (the pager script at the end). Smaller screens scroll
+     as before. -->
+<main class="pager" id="pager"><div class="pager-track" id="pagerTrack">
+<section class="pg" data-title="Intelligence engines"><div class="wrap">
     <!-- ===== Band 2: Explore Intelligence Engines + Personalization Bar =====
          First after the hero so the engine tiles are on screen at load.
          They used to open at ~1330px on a 800px-tall viewport, which meant
          the page's primary navigation was two scrolls down. All 14 tiles sit
          in one row that drifts on its own (startRibbonDrift). ===== -->
     <div id="engines" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🧭</span>
         <span class="eyebrow" style="font-size:13px;">Explore Intelligence Engines</span>
         <span class="engine-tools">
             <span>⭐ <b>Pin</b> · 👁 <b>Hide</b> · drag to reorder</span>
@@ -1075,14 +1219,20 @@ a { color: inherit; }
          row below answers one question, and a person appears in only one of
          them: People Movers > Leaders on Record > Executive Pulse. -->
 
+</div></section>
+<section class="pg" data-title="Featured Analysis"><div class="wrap">
     <!-- ===== Band 3: Featured Analysis — GCC, then Insurance, else the top global story ===== -->
     <div id="featured" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🎯</span>
         <span class="eyebrow" style="font-size:13px;">Featured Analysis</span>
     </div>
     <div id="featuredSlot"><!-- populated from _featured --></div>
 
+</div></section>
+<section class="pg" data-title="People Movers"><div class="wrap">
     <!-- ===== Band 4: People Movers — who moved ===== -->
     <div id="movers" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🔄</span>
         <span class="eyebrow" style="font-size:13px;">People Movers</span>
         <span class="sub" id="moversCount"></span>
     </div>
@@ -1093,6 +1243,8 @@ a { color: inherit; }
         <button type="button" class="row-arrow next" aria-label="Scroll People Movers right" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
+</div></section>
+<section class="pg" data-title="Executive Pulse"><div class="wrap">
     <!-- ===== Band 5: Executive Pulse — business leaders making news (auto-scroll) ===== -->
     <div id="pulseSection">
     <div class="band-head">
@@ -1109,8 +1261,11 @@ a { color: inherit; }
     </div>
     </div>
 
+</div></section>
+<section class="pg" data-title="Leaders on Record"><div class="wrap">
     <!-- ===== Band 6: Leaders on Record — in their own words ===== -->
     <div id="leaders" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🎙️</span>
         <span class="eyebrow" style="font-size:13px;">Leaders on Record</span>
         <span class="sub" id="recordCount"></span>
     </div>
@@ -1123,11 +1278,11 @@ a { color: inherit; }
     <!-- The "Listening to" watchlist strip is parked (hidden) since 2026-09-24.
          renderRecord still fills it; remove "parked" to bring it back. -->
     <div class="listening parked" id="recordListening"></div>
-</div>
-
+</div></section>
+<section class="pg" data-title="The Real Intelligence Engine">
 <section class="pipeline">
     <div class="wrap">
-        <h2>The Real Intelligence Engine</h2>
+        <h2><span class="sec-ic" aria-hidden="true">⚙️</span>The Real Intelligence Engine</h2>
         <div class="pipe-row">
             <div class="pipe-step"><div class="pipe-icon">📡</div><p>Trusted Sources</p></div>
             <div class="pipe-arrow">→</div>
@@ -1165,72 +1320,32 @@ a { color: inherit; }
     </div>
 </section>
 
-<!-- ===== The Builder's Manifesto (nav: Manifesto) ===== -->
+</section>
+<section class="pg pg-manifesto" data-title="The Builder's Manifesto">
+<!-- ===== The Builder's Manifesto (nav: Manifesto): the intro and an index; each chapter is its own page (scripts/manifesto_pages.py) ===== -->
 <section class="manifesto" id="manifesto">
     <div class="mf-hero">
         <img class="manifesto-bg" src="/static/img/manifesto-bg.jpg" alt="" loading="lazy" decoding="async">
         <div class="wrap">
-            <p class="mf-eyebrow">The Builder&rsquo;s Manifesto</p>
+            <p class="mf-eyebrow"><span class="sec-ic" aria-hidden="true">✍️</span>The Builder&rsquo;s Manifesto</p>
             <h2 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h2>
         </div>
     </div>
     <div class="wrap mf-body">
-        <article class="mf-chapter">
-            <div class="mf-num"><b>01</b>Who I am</div>
-            <div class="mf-text">
-                <p class="mf-lead">The itch to build never went away.</p>
-                <p>I started as a developer, solving problems in code.</p>
-                <p>Then I led people: bigger teams, bigger problems, outcomes at scale. Every step took me further from the keyboard and closer to strategy and execution.</p>
-                <p>That was the job.</p>
-                <p>But I wasn&rsquo;t going to spend my weekends writing Excel macros and VBA. &#128516;</p>
-                <p>Then came AI. Then came Claude. And suddenly I could build again, without becoming a full-time developer again.</p>
-                <p class="mf-strong">So I&rsquo;m back.</p>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>02</b>What I&rsquo;m building</div>
-            <div class="mf-text">
-                <p class="mf-lead">Signal is my first experiment.</p>
-                <p>It started with one question:</p>
-                <p class="mf-quote">What do I actually want to read?</p>
-                <p>Today, Signal gathers news from many sources and shows it through different lenses. <strong>That&rsquo;s Phase One.</strong></p>
-                <p>The goal is to turn that information, step by step, into intelligence:</p>
-                <ul class="mf-flow" aria-label="What happened to Why it matters to Who it affects to What to watch to What to do"><li><span class="step">What happened</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Why it matters</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Who it affects</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to watch</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to do</span></li></ul>
-                <p>Read, above all, for what it means for the people and businesses it touches, wherever they are.</p>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>03</b>Where I am</div>
-            <div class="mf-text">
-                <p class="mf-lead">Laying the foundations. Deliberately unfinished.</p>
-                <p class="mf-words">Sources<span>.</span> Signals<span>.</span> Themes<span>.</span> Lenses<span>.</span> AI<span>.</span> Code<span>.</span></p>
-                <p>Testing ideas, breaking things, fixing them, and learning by building.</p>
-                <ul class="mf-plain">
-                    <li>No grand business plan.</li>
-                    <li>No startup pitch.</li>
-                    <li>Just a builder, building.</li>
-                </ul>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>04</b>What&rsquo;s next</div>
-            <div class="mf-text">
-                <p class="mf-lead">You decide what matters to you. Signal finds the signals.</p>
-                <p>The next version moves beyond aggregation:</p>
-                <ul class="mf-flow" aria-label="News to Context to Intelligence to Action"><li><span class="step">News</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Context</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Intelligence</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Action</span></li></ul>
-                <p>And Signal won&rsquo;t be the last experiment.</p>
-            </div>
-        </article>
-        <div class="mf-close">
-            <p class="mf-mantra">Build. Learn. Iterate. Repeat.</p>
-            <p class="mf-sign">Let&rsquo;s see where it goes.</p>
-        </div>
+        <ol class="mf-index" aria-label="The four chapters of the Manifesto">
+            <li><a class="mf-index-item" href="/manifesto/who-i-am"><span class="mf-index-num">01</span><span class="mf-index-label">Who I am</span><span class="mf-index-lead">The itch to build never went away.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/what-im-building"><span class="mf-index-num">02</span><span class="mf-index-label">What I&rsquo;m building</span><span class="mf-index-lead">Signal is my first experiment.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/where-i-am"><span class="mf-index-num">03</span><span class="mf-index-label">Where I am</span><span class="mf-index-lead">Laying the foundations. Deliberately unfinished.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/whats-next"><span class="mf-index-num">04</span><span class="mf-index-label">What&rsquo;s next</span><span class="mf-index-lead">You decide what matters to you. Signal finds the signals.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+        </ol>
     </div>
 </section>
 
+</section>
+<section class="pg pg-founder" data-title="About the Builder">
 <section class="founder" id="founder">
     <div class="wrap">
-        <p class="founder-eyebrow">About the Builder</p>
+        <p class="founder-eyebrow"><span class="sec-ic" aria-hidden="true">👤</span>About the Builder</p>
         <div class="founder-grid">
             <figure class="founder-portrait">
                 <img src="/static/img/founder.jpg"
@@ -1257,6 +1372,8 @@ a { color: inherit; }
         </div>
     </div>
 </section>
+</section>
+</div></main>
 
 <div class="panel-backdrop" id="panelBackdrop" onclick="if(event.target===this) closeEnginePanel()">
     <div class="panel-box">
@@ -2317,5 +2434,114 @@ a { color: inherit; }
     })();
 </script>
 <a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<a class="to-bottom" href="#page-end" aria-label="Down to the bottom" title="Down to the bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<span id="page-end"></span>
+<script>
+// Pager (2 Dec 2026): on a screen at least 861 x 600 the sections below the hero
+// become pages. One wheel notch, arrow key or button press moves one page; a
+// page taller than the screen scrolls inside itself first. Smaller screens
+// are left alone (the normal long page).
+(function () {
+    var pager = document.getElementById('pager'), track = document.getElementById('pagerTrack');
+    if (!pager || !track) return;
+    var pages = [].slice.call(track.children), idx = 0, on = false, lockUntil = 0;
+    var up = document.querySelector('.to-top'), down = document.querySelector('.to-bottom');
+    var rail = document.createElement('nav');
+    rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Pages');
+    pages.forEach(function (pg, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', pg.dataset.title);
+        b.innerHTML = '<span>' + pg.dataset.title + '</span>';
+        b.addEventListener('click', function () { go(i); });
+        rail.appendChild(b);
+    });
+    document.body.appendChild(rail);
+    var mq = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+
+    function show() {
+        track.style.transform = on ? 'translateY(-' + (idx * 100) + '%)' : '';
+        document.body.classList.toggle('hero-off', on && idx > 0 && !!document.querySelector('.hero-wrap'));
+        [].forEach.call(rail.children, function (b, i) { b.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+        if (on) {
+            if (up) up.hidden = idx === 0;
+            if (down) down.hidden = idx === pages.length - 1;
+            pages.forEach(function (pg, i) { pg.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); if (i === idx) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
+        }
+    }
+    function go(i) {
+        idx = Math.max(0, Math.min(pages.length - 1, i));
+        if (on) pages[idx].scrollTop = 0;
+        show();
+        document.dispatchEvent(new CustomEvent('pagechange', { detail: idx }));
+    }
+    window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
+    function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    function sync() {
+        if (mq.matches === on) return;
+        on = mq.matches;
+        document.body.classList.toggle('paged', on);
+        if (!on) {
+            document.body.classList.remove('hero-off');
+            if (up) up.hidden = false;
+            if (down) down.hidden = false;
+            pages.forEach(function (pg) { pg.removeAttribute('aria-hidden'); pg.removeAttribute('inert'); });
+        }
+        show();
+    }
+    function overlayOpen() { return !!document.querySelector('.panel-backdrop.open'); }
+
+    window.addEventListener('wheel', function (e) {
+        if (!on || e.ctrlKey || overlayOpen()) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways: the row scrolls itself
+        var pg = pages[idx];
+        if (pg.scrollHeight > pg.clientHeight + 2) {                // a tall page scrolls first
+            var top = pg.scrollTop <= 0, bottom = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+            if ((e.deltaY < 0 && !top) || (e.deltaY > 0 && !bottom)) return;
+        }
+        e.preventDefault();
+        var now = Date.now();
+        if (now < lockUntil) { lockUntil = now + 140; return; }      // swallow a trackpad's tail
+        if (Math.abs(e.deltaY) < 4) return;
+        step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+        if (!on || e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+        var t = e.target, tag = t && t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        var k = e.key, pg = pages[idx];
+        var scrolls = pg.scrollHeight > pg.clientHeight + 2;
+        if (k === 'ArrowDown' || k === 'PageDown') {
+            if (scrolls && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(1);
+        } else if (k === 'ArrowUp' || k === 'PageUp') {
+            if (scrolls && pg.scrollTop > 0) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(-1);
+        } else if (k === 'Home') { e.preventDefault(); go(0); }
+        else if (k === 'End') { e.preventDefault(); go(pages.length - 1); }
+    });
+
+    if (up) up.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(-1); } });
+    if (down) down.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(1); } });
+
+    // Links to something on a page (#founder, #featured, ...) open that page.
+    function toHash(h) {
+        if (!on || !h || h.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(h.slice(1)));
+        var pg = el && el.closest('.pg');
+        if (!pg) return false;
+        go(pages.indexOf(pg)); return true;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && toHash(a.getAttribute('href'))) e.preventDefault();
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash); });
+
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    sync();
+    toHash(location.hash);
+})();
+</script>
 </body>
 </html>

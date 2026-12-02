@@ -151,10 +151,12 @@ class TestRenderedBrief(unittest.TestCase):
 
     def test_is_text_only(self):
         self.assertNotIn('<img', self.page)
-        # Text only: the one script allowed is Vercel's anonymous page-view counter.
+        # Text only: Vercel's anonymous page-view counter and the page's own
+        # inline pager (one page per section on a big screen); nothing external.
         scripts = re.findall(r'<script[^>]*>.*?</script>', self.page, re.S)
-        self.assertEqual(len(scripts), 2)
-        self.assertTrue(all('window.va' in s or '/_vercel/insights/script.js' in s for s in scripts))
+        self.assertEqual(len(scripts), 3)
+        self.assertTrue(all('window.va' in s or '/_vercel/insights/script.js' in s or 'Pager (2 Dec 2026)' in s for s in scripts))
+        self.assertNotIn('src="http', self.page)
         self.assertNotIn('url(', self.page)
 
     def test_headlines_link_to_the_reporting(self):
@@ -214,7 +216,7 @@ class TestBriefRoute(unittest.TestCase):
             resp = self.client.get('/brief')
         self.assertEqual(resp.status_code, 200)
         body = resp.get_data(as_text=True)
-        self.assertIn('<h2>Insurance &amp; Financial Services</h2>', body)
+        self.assertIn('Insurance &amp; Financial Services<span class="n">1 of 1</span></h2>', body)
         self.assertIn('href="https://www.insurancejournal.com/news/solvency"', body)
         self.assertIn('Regulators set out new solvency rules for insurers writing global business.', body)
         self.assertIn('Thursday, 24 September 2026', body)
