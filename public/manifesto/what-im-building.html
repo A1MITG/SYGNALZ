@@ -755,10 +755,23 @@ body.paged .pg > .wrap { width: 100%; margin-block: auto; }
 body.paged .pg > section { flex: none; }
 body.paged .pg > section:first-child { margin-top: auto; }
 body.paged .pg > section:last-child { margin-bottom: auto; }
-body.paged .featured-deck { margin-bottom: 6px; }
-body.paged .featured { max-height: clamp(250px, 50vh, 420px); }
+/* Featured Analysis fills its page (the hero has gone by then): the card takes all the height there is. */
+body.paged .pg[data-title="Featured Analysis"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged #featuredSlot { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.paged .featured-deck { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
+body.paged .featured-stack { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+body.paged .featured { height: 100%; }
 body.paged .featured-media { aspect-ratio: auto; height: 100%; }
 body.paged .featured-dots { margin: 10px 0 0; }
+body.paged .featured-body { padding: 4vh 3.2vw; }
+body.paged .featured-body h2 { font-size: clamp(30px, 5vh, 50px); margin-bottom: 18px; }
+body.paged .featured-summary { font-size: clamp(15px, 2.1vh, 19px); -webkit-line-clamp: 6; }
+body.paged .featured-impl { font-size: clamp(13px, 1.8vh, 16px); }
+body.paged .featured-read { font-size: 14px; }
+/* The hero is frozen on page 1 only: it slides away from page 2 on and returns on page 1. */
+body.paged .hero-wrap { max-height: 220px; overflow: hidden; transition: max-height .55s cubic-bezier(.65,.05,.25,1), opacity .35s ease; }
+body.paged.hero-off .hero-wrap { max-height: 0; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { body.paged .hero-wrap { transition: none; } }
 body.paged .pg-manifesto, body.paged .pg-founder { background: var(--navy); }
 body.paged .pipeline, body.paged .why { padding: 30px 0; }
 body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 24px; }
