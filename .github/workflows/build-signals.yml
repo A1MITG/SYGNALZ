@@ -119,6 +119,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SIGNAL_LLM_PROVIDER: ${{ vars.SIGNAL_LLM_PROVIDER }}
           SIGNAL_LLM_MODEL: ${{ vars.SIGNAL_LLM_MODEL }}
+          # 0 turns the story-photo rules off (app/scraper/article_images.py).
+          STORY_PHOTO_RULES: ${{ vars.STORY_PHOTO_RULES }}
 
       - name: Build Command Center live data
         if: env.LIGHT_BUILD != 'true'
@@ -129,6 +131,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           SIGNAL_LLM_PROVIDER: ${{ vars.SIGNAL_LLM_PROVIDER }}
           SIGNAL_LLM_MODEL: ${{ vars.SIGNAL_LLM_MODEL }}
+          # 0 turns the story-photo rules off (app/scraper/article_images.py).
+          STORY_PHOTO_RULES: ${{ vars.STORY_PHOTO_RULES }}
 
       # Is public/ fit to go live? An error stops the run here: the site keeps
       # the last good build, and GitHub emails the repo owner.
