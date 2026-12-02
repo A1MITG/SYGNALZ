@@ -907,6 +907,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 .memorial { display: none; background: #111418; color: #e9e6df; border-bottom: 1px solid #2a2f36; padding: 12px 16px; }
 .memorial.on { display: block; }
 .memorial-in { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; position: relative; }
+.memorial .m-photo { width: 56px; height: 56px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 20%; border: 2px solid #3a4048; }
 .memorial svg { width: 44px; height: 44px; flex: none; opacity: .85; }
 .memorial .m-name { font-weight: 600; letter-spacing: .02em; font-size: 15px; }
 .memorial .m-years, .memorial .m-desc { font-size: 12px; color: #a9a59b; }
@@ -1712,8 +1713,11 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
         try { if (sessionStorage.getItem('memorial-closed') === m.name) return; } catch (e) {}
         const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         const el = document.getElementById('memorial');
+        const wreath = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>';
+        const photo = m.photo ? '<img class="m-photo" src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" width="56" height="56" onerror="this.outerHTML=window.__wreath">' : '';
+        window.__wreath = wreath;
         el.innerHTML = '<div class="memorial-in">'
-            + '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>'
+            + (photo || wreath)
             + '<div><div class="m-name">In memoriam: ' + esc(m.name) + (m.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
             + '<div class="m-years">' + esc([m.years, m.description].filter(Boolean).join(' · ')) + '</div>'
             + '<div class="m-quote">“' + esc(m.quote) + '” <cite>' + esc(m.quote_source) + '</cite></div></div>'
