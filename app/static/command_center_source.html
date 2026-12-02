@@ -768,6 +768,26 @@ body.paged .featured-body h2 { font-size: clamp(30px, 5vh, 50px); margin-bottom:
 body.paged .featured-summary { font-size: clamp(15px, 2.1vh, 19px); -webkit-line-clamp: 6; }
 body.paged .featured-impl { font-size: clamp(13px, 1.8vh, 16px); }
 body.paged .featured-read { font-size: 14px; }
+/* People Movers, Executive Pulse and Leaders on Record: tall tiles that fill the page, as Featured Analysis does. */
+body.paged .pg[data-title="People Movers"] > .wrap, body.paged .pg[data-title="Executive Pulse"] > .wrap, body.paged .pg[data-title="Leaders on Record"] > .wrap { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged .pg > .wrap > .row-scroller, body.paged #pulseSection { flex: 1; min-height: 0; }
+body.paged #pulseSection { display: flex; flex-direction: column; }
+body.paged #pulseSection > .row-scroller { flex: 1; min-height: 0; }
+body.paged .people-row { height: 100%; margin-bottom: 0; padding-bottom: 6px; align-items: stretch; }
+body.paged .people-wrap::before, body.paged .people-wrap::after { bottom: 6px; }
+body.paged .move-card { flex-basis: 340px; }
+body.paged .move-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 120px; }
+body.paged .move-body { flex: none; padding: 16px 20px 18px; }
+body.paged .move-card h4 { font-size: clamp(17px, 2.3vh, 22px); }
+body.paged .pulse-viewport { height: 100%; padding-bottom: 6px; }
+body.paged .pulse-track { height: 100%; }
+body.paged .pulse-card { display: flex; flex-direction: column; flex-basis: 340px; }
+body.paged .pulse-photo { flex: 1 1 auto; aspect-ratio: auto; max-height: none; min-height: 140px; }
+body.paged .pulse-body { flex: none; padding: 16px 20px 18px; }
+body.paged .pulse-wrap .row-arrow, body.paged .people-wrap .row-arrow { top: 50%; }
+body.paged .quote-card { flex-basis: 340px; justify-content: space-between; padding: 4vh 26px; }
+body.paged .quote-card blockquote { font-size: clamp(18px, 3vh, 28px); line-height: 1.4; }
+body.paged .quote-who { font-size: 14px; }
 /* The hero is frozen on page 1 only: it slides away from page 2 on and returns on page 1. */
 body.paged .hero-wrap { max-height: 220px; overflow: hidden; transition: max-height .55s cubic-bezier(.65,.05,.25,1), opacity .35s ease; }
 body.paged.hero-off .hero-wrap { max-height: 0; opacity: 0; pointer-events: none; }
