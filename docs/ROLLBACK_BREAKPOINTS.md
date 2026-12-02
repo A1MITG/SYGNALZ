@@ -20,6 +20,28 @@ live), and the exact command to roll it back.
 
 ---
 
+## Story photos (StoryPhotos, 2026-12-02)
+
+A self-contained feature: which picture a story shows when its feed carried
+none (every tile, Featured Analysis, People Movers). Code: `app/scraper/article_images.py`
+(`story_rules_on`, `rejection`, `story_image`), `scripts/refill_story_images.py`
+(test-site light build only), tests in `tests/test_article_images.py`.
+
+| Point | Where | What | Roll back with |
+|---|---|---|---|
+| T-StoryPhotos-1 | `staging` PR #41 (`9c9acda`) | Logo-named picture kept only if its file name names the headline's company; ads and site icons never; JSON-LD primary image / `wp-post-image` fallback. People Movers first. | Fastest, no code change: set the Actions variable `STORY_PHOTO_RULES=0`; the next build uses the old check exactly. Code: `git revert` the two StoryPhotos commits. |
+| T-StoryPhotos-2 | `staging` PR #42 | Same rules on all tiles in the test build; the on/off switch; this section. | As above. |
+| T-StoryPhotos-3 | `staging` PR #43 | Last resort for pages with no share/featured tag (Crawford): a body picture the publisher hosts itself whose file name names the headline's subject, or two of its names. | As above. |
+| T-StoryPhotos-4 | `staging` PR #45 | A page served with no image tags at all is re-read once after 2 s (Reinsurance News served Gallagher's page stripped in one build, whole in the next). | As above. |
+| Live | `final` (this PR) | PRs #41, #42, #43, #45 moved to the live site together, rules only (no Civils, regional or memorial changes). | `STORY_PHOTO_RULES=0`, or `git revert` this PR's merge commit on `final`. |
+| Before (live) | `rollback/2026-12-02-before-story-photos-live` = final `d3d939b` | `final` just before StoryPhotos went live. | `git revert` as above; Vercel Instant Rollback for the site itself. |
+| Before | `rollback/2026-12-02-before-story-photos-test` = staging `e2311d5` | Staging just before StoryPhotos. | `git revert` (as above); never reset shared branches. |
+
+Upstream/downstream: the rules only change the `image` field of story dicts
+that had no picture. Nothing else reads them; scoring, tiles and pages are untouched.
+
+---
+
 ## Breakpoints on `final`
 
 Newest first. BP-01 to BP-04 are inferred from order: only BP-05 and BP-06 carry the
