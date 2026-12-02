@@ -175,6 +175,15 @@ jobs:
         continue-on-error: true
         run: python scripts/build_civils.py
 
+      # In-memoriam banner (config/memorial.yaml): writes public/memorial.json,
+      # off unless an entry is switched on and has its confirming reports.
+      # Placeholder entries show on the test site only.
+      - name: Build in-memoriam banner
+        continue-on-error: true
+        run: python scripts/build_memorial.py
+        env:
+          MEMORIAL_ALLOW_PLACEHOLDER: ${{ github.ref_name == 'staging' && '1' || '0' }}
+
       # The test site's build is not committed: `staging` keeps only source
       # changes, so promoting it to `final` never clashes with the live builds.
       - name: Commit build to working branch
@@ -233,6 +242,8 @@ jobs:
           cp public/manifesto.html /tmp/signals-deploy/manifesto.html
           mkdir -p /tmp/signals-deploy/manifesto
           cp public/manifesto/*.html /tmp/signals-deploy/manifesto/
+          # In-memoriam banner data (off unless switched on in config/memorial.yaml).
+          [ -f public/memorial.json ] && cp public/memorial.json /tmp/signals-deploy/ || true
           mkdir -p /tmp/signals-deploy/snapshots /tmp/signals-deploy/search
           cp -r public/snapshots/. /tmp/signals-deploy/snapshots/
           cp -r public/search/. /tmp/signals-deploy/search/
@@ -283,6 +294,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html manifesto.html manifesto snapshots search vercel.json api
           git add civils.html civils_data.json 2>/dev/null || true
+          git add memorial.json 2>/dev/null || true
           git commit -q -m "Signals rebuild: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$DEPLOY_BRANCH"
 
