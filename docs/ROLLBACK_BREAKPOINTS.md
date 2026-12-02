@@ -150,6 +150,16 @@ Also revert the matching code breakpoint (for example BP-07). Otherwise the next
 
 ---
 
+## Rollback points, 2 Dec 2026 (paged home page and Brief)
+
+Saved before the paged layout went in. Branches, because tag pushes are refused from the cloud and a branch must never point at a deploy-branch commit (its `vercel.json` would let Vercel deploy it).
+
+| Point | Branch | Commit | Restores |
+|---|---|---|---|
+| Live, before paging | `rollback/2026-12-02-before-paged-live` | `dd85937` (`final`) | Live source as it was; live site was `signals-deploy` `6580419`. Fastest: Vercel Instant Rollback. |
+| Test, before paging | `rollback/2026-12-02-before-paged-test` | `012c53b` | Test site with the Manifesto pages and the down arrow, before paging; test site was `staging-deploy` `6a7d7b8`. |
+| Test, before Manifesto pages | (`staging`) | `e2311d5` | Test site before PR #40. |
+
 ## Rollback recipes
 
 **Look at a breakpoint without changing anything**
