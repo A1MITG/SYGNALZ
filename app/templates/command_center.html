@@ -693,6 +693,53 @@ a { color: inherit; }
     .mf-body { padding-bottom: 76px; }
 }
 
+/* Split into pages (2 Dec 2026): the main page keeps the intro and an index;
+   /manifesto and /manifesto/<chapter> are built by scripts/manifesto_pages.py. */
+.mf-hero { min-height: 400px; }
+.mf-hero .wrap { padding-top: 72px; padding-bottom: 56px; }
+.mf-index { list-style: none; padding: 0; margin: 0; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-index-item { display: grid; grid-template-columns: 70px 190px 1fr 24px; gap: 8px 24px; align-items: baseline;
+                 padding: 26px 4px; border-bottom: 1px solid rgba(255,255,255,.09); text-decoration: none; color: #fff;
+                 transition: background-color .2s ease; }
+.mf-index-item:hover, .mf-index-item:focus-visible { background: rgba(159,193,255,.07); }
+.mf-index-num { font-family: var(--serif); font-size: 34px; line-height: 1; color: #9fc1ff; }
+.mf-index-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.mf-index-lead { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: #fff; }
+.mf-index-go { color: #9fc1ff; font-size: 18px; transition: transform .2s ease; }
+.mf-index-item:hover .mf-index-go { transform: translateX(4px); }
+.mf-body { padding-bottom: 72px; }
+/* Chapter pages */
+.mf-page { position: relative; overflow: hidden; min-height: calc(100vh - 59px); }
+.mf-page-bg { position: absolute; inset: 0 0 auto 0; height: 420px; opacity: .5; z-index: 0; }
+.mf-page-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,21,36,.35) 0%, var(--navy) 100%); }
+.mf-page-bg .manifesto-bg { object-position: 68% 50%; }
+.mf-page .mf-body { padding-top: 56px; }
+.mf-crumbs { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.55); margin: 0 0 8px; }
+.mf-crumbs a { color: #9fc1ff; text-decoration: none; }
+.mf-crumbs a:hover { text-decoration: underline; }
+.mf-page .mf-chapter { border-top: 0; padding-top: 28px; }
+.mf-pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.09); }
+.mf-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; min-width: 220px; border: 1px solid rgba(159,193,255,.28);
+                 border-radius: 6px; text-decoration: none; color: #fff; transition: background-color .2s ease, border-color .2s ease; }
+.mf-pager-link:hover, .mf-pager-link:focus-visible { background: rgba(159,193,255,.08); border-color: rgba(159,193,255,.6); }
+.mf-pager-link.next { text-align: right; margin-left: auto; }
+.mf-pager-dir { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #9fc1ff; }
+.mf-pager-name { font-family: var(--serif); font-size: 17px; line-height: 1.25; }
+.mf-page .mf-close { margin-top: 24px; }
+@media (max-width: 860px) {
+    .mf-hero { min-height: 0; }
+    .mf-hero .wrap { padding-top: 240px; padding-bottom: 28px; }
+    .mf-index-item { grid-template-columns: 44px 1fr 20px; padding: 20px 2px; }
+    .mf-index-num { font-size: 28px; grid-row: span 2; }
+    .mf-index-lead { grid-column: 2; font-size: 19px; }
+    .mf-index-go { grid-row: 1 / span 2; grid-column: 3; align-self: center; }
+    .mf-page .mf-body { padding-top: 36px; }
+    .mf-pager { flex-direction: column; }
+    .mf-pager-link, .mf-pager-link.next { min-width: 0; text-align: left; margin-left: 0; }
+    .mf-body { padding-bottom: 56px; }
+    .nav-right a.link:not([href="/brief"]) { font-size: 11.5px; }
+}
+
 /* ---------- About the Builder ---------- */
 .founder { background: var(--navy); color: #fff; padding: 88px 0; }
 .founder .wrap { max-width: 980px; }
@@ -801,7 +848,7 @@ a { color: inherit; }
             <a class="link" href="/brief">Today's Brief</a>
             <a class="link parked" href="/signals">Signals</a>
             <span class="icon-btn" title="Search (not yet wired up)">&#128269;</span>
-            <a class="link" href="#manifesto">Manifesto</a>
+            <a class="link" href="/manifesto">Manifesto</a>
             <a class="link" href="#founder">About the Builder</a>
         </div>
     </nav>
@@ -1152,7 +1199,7 @@ a { color: inherit; }
     </div>
 </section>
 
-<!-- ===== The Builder's Manifesto (nav: Manifesto) ===== -->
+<!-- ===== The Builder's Manifesto (nav: Manifesto): the intro and an index; each chapter is its own page (scripts/manifesto_pages.py) ===== -->
 <section class="manifesto" id="manifesto">
     <div class="mf-hero">
         <img class="manifesto-bg" src="/static/img/manifesto-bg.jpg" alt="" loading="lazy" decoding="async">
@@ -1162,56 +1209,12 @@ a { color: inherit; }
         </div>
     </div>
     <div class="wrap mf-body">
-        <article class="mf-chapter">
-            <div class="mf-num"><b>01</b>Who I am</div>
-            <div class="mf-text">
-                <p class="mf-lead">The itch to build never went away.</p>
-                <p>I started as a developer, solving problems in code.</p>
-                <p>Then I led people: bigger teams, bigger problems, outcomes at scale. Every step took me further from the keyboard and closer to strategy and execution.</p>
-                <p>That was the job.</p>
-                <p>But I wasn&rsquo;t going to spend my weekends writing Excel macros and VBA. &#128516;</p>
-                <p>Then came AI. Then came Claude. And suddenly I could build again, without becoming a full-time developer again.</p>
-                <p class="mf-strong">So I&rsquo;m back.</p>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>02</b>What I&rsquo;m building</div>
-            <div class="mf-text">
-                <p class="mf-lead">Signal is my first experiment.</p>
-                <p>It started with one question:</p>
-                <p class="mf-quote">What do I actually want to read?</p>
-                <p>Today, Signal gathers news from many sources and shows it through different lenses. <strong>That&rsquo;s Phase One.</strong></p>
-                <p>The goal is to turn that information, step by step, into intelligence:</p>
-                <ul class="mf-flow" aria-label="What happened to Why it matters to Who it affects to What to watch to What to do"><li><span class="step">What happened</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Why it matters</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Who it affects</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to watch</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to do</span></li></ul>
-                <p>Read, above all, for what it means for the people and businesses it touches, wherever they are.</p>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>03</b>Where I am</div>
-            <div class="mf-text">
-                <p class="mf-lead">Laying the foundations. Deliberately unfinished.</p>
-                <p class="mf-words">Sources<span>.</span> Signals<span>.</span> Themes<span>.</span> Lenses<span>.</span> AI<span>.</span> Code<span>.</span></p>
-                <p>Testing ideas, breaking things, fixing them, and learning by building.</p>
-                <ul class="mf-plain">
-                    <li>No grand business plan.</li>
-                    <li>No startup pitch.</li>
-                    <li>Just a builder, building.</li>
-                </ul>
-            </div>
-        </article>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>04</b>What&rsquo;s next</div>
-            <div class="mf-text">
-                <p class="mf-lead">You decide what matters to you. Signal finds the signals.</p>
-                <p>The next version moves beyond aggregation:</p>
-                <ul class="mf-flow" aria-label="News to Context to Intelligence to Action"><li><span class="step">News</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Context</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Intelligence</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Action</span></li></ul>
-                <p>And Signal won&rsquo;t be the last experiment.</p>
-            </div>
-        </article>
-        <div class="mf-close">
-            <p class="mf-mantra">Build. Learn. Iterate. Repeat.</p>
-            <p class="mf-sign">Let&rsquo;s see where it goes.</p>
-        </div>
+        <ol class="mf-index" aria-label="The four chapters of the Manifesto">
+            <li><a class="mf-index-item" href="/manifesto/who-i-am"><span class="mf-index-num">01</span><span class="mf-index-label">Who I am</span><span class="mf-index-lead">The itch to build never went away.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/what-im-building"><span class="mf-index-num">02</span><span class="mf-index-label">What I&rsquo;m building</span><span class="mf-index-lead">Signal is my first experiment.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/where-i-am"><span class="mf-index-num">03</span><span class="mf-index-label">Where I am</span><span class="mf-index-lead">Laying the foundations. Deliberately unfinished.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="/manifesto/whats-next"><span class="mf-index-num">04</span><span class="mf-index-label">What&rsquo;s next</span><span class="mf-index-lead">You decide what matters to you. Signal finds the signals.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+        </ol>
     </div>
 </section>
 

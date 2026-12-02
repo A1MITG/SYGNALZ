@@ -208,7 +208,7 @@ class TestManifestoSection(unittest.TestCase):
         cls.body = cls.client.get('/').get_data(as_text=True)
 
     def test_nav_link_lands_on_the_section(self):
-        self.assertIn('<a class="link" href="#manifesto">Manifesto</a>', self.body)
+        self.assertIn('<a class="link" href="/manifesto">Manifesto</a>', self.body)
         self.assertIn('id="manifesto"', self.body)
         self.assertNotIn('href="#">About</a>', self.body)
 
@@ -216,7 +216,10 @@ class TestManifestoSection(unittest.TestCase):
         start = self.body.index('<section class="manifesto" id="manifesto">')
         between = self.body[start + 1:self.body.index('<section class="founder" id="founder">')]
         self.assertNotIn('<section', between)
-        self.assertEqual(between.count('class="mf-chapter"'), 4)
+        # Split into pages (2 Dec 2026): the main page keeps the intro and an
+        # index of the four chapters, each linking to its own page.
+        self.assertEqual(between.count('class="mf-chapter"'), 0)
+        self.assertEqual(between.count('class="mf-index-item"'), 4)
 
     def test_background_is_served_by_flask(self):
         self.assertIn('src="/static/img/manifesto-bg.jpg"', self.body)
@@ -263,3 +266,48 @@ class TestLiveEndpoint(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestManifestoPages(unittest.TestCase):
+    """/manifesto and /manifesto/<chapter> (scripts/manifesto_pages.py)."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(cls.ROOT))
+        from scripts import manifesto_pages
+        from app.manifesto import CHAPTERS
+        cls.mp, cls.chapters = manifesto_pages, CHAPTERS
+        cls.source = manifesto_pages.SOURCE.read_text(encoding='utf-8')
+        cls.pages = manifesto_pages.render_pages(cls.source)
+
+    def test_intro_plus_one_page_per_chapter(self):
+        self.assertEqual(set(self.pages), {'manifesto.html'} | {f"manifesto/{c['slug']}.html" for c in self.chapters})
+        self.assertEqual(len(self.chapters), 4)
+
+    def test_main_page_section_matches_the_generator(self):
+        self.assertIn(self.mp.intro_section('./img/'), self.source)
+
+    def test_every_chapter_keeps_its_text_and_links_on(self):
+        for i, c in enumerate(self.chapters):
+            page = self.pages[f"manifesto/{c['slug']}.html"]
+            self.assertIn(c['lead'], page)
+            self.assertIn(c['body'].strip(), page)
+            self.assertEqual(page.count('class="mf-chapter"'), 1)
+            self.assertIn('href="/manifesto"', page)
+            last = i == len(self.chapters) - 1
+            self.assertEqual('class="mf-mantra"' in page, last, 'the closing line sits on the last chapter')
+            self.assertEqual('href="/manifesto/%s"' % self.chapters[i + 1]['slug'] in page if not last else True, True)
+
+    def test_published_pages_are_current(self):
+        for rel, html in self.pages.items():
+            self.assertEqual((self.ROOT / 'public' / rel).read_text(encoding='utf-8'), html,
+                             f'{rel} is stale: run python scripts/manifesto_pages.py')
+
+    def test_workflow_publishes_the_pages(self):
+        workflow = (self.ROOT / '.github' / 'workflows' / 'build-signals.yml').read_text(encoding='utf-8')
+        self.assertIn('scripts/manifesto_pages.py', workflow)
+        self.assertIn('manifesto.html', workflow)
+        self.assertIn('manifesto', workflow.split('git add index.html')[1].split('\n')[0])
