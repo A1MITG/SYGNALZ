@@ -237,8 +237,8 @@ jobs:
           for f in civils.html civils_data.json; do
             [ -f "public/$f" ] && cp "public/$f" /tmp/signals-deploy/ || true
           done
-          # The Builder's Manifesto pages: /manifesto and /manifesto/<chapter>
-          # (page work only; scripts/manifesto_pages.py writes them).
+          # The old /manifesto and /manifesto/<chapter> addresses: small redirects into the home page
+          # (the five pages themselves are part of the home page; scripts/manifesto_pages.py writes the redirects).
           python scripts/manifesto_pages.py
           cp public/manifesto.html /tmp/signals-deploy/manifesto.html
           mkdir -p /tmp/signals-deploy/manifesto

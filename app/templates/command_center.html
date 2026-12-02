@@ -805,7 +805,7 @@ body.paged .founder .wrap { padding-top: 16px; padding-bottom: 16px; }
 body.paged .founder-eyebrow { margin-bottom: 16px; }
 body.paged .founder-grid { grid-template-columns: auto 1fr; gap: 48px; }
 body.paged .pg > section.founder { flex: 1 1 0; min-height: 0; }
-body.paged .founder-portrait img { height: clamp(120px, calc(var(--pgh, 568px) - 104px), 560px); width: auto; }
+body.paged .founder-portrait img { height: clamp(120px, calc(var(--pgh, 568px) - 150px), 520px); width: auto; }
 body.paged .founder-name { font-size: clamp(22px, calc(var(--pgh, 568px) * .072), 40px); margin-bottom: 8px; }
 body.paged .founder-roles { font-size: clamp(13px, calc(var(--pgh, 568px) * .03), 18px); margin-bottom: clamp(10px, calc(var(--pgh, 568px) * .03), 26px); }
 body.paged .founder-rule { margin-bottom: clamp(10px, calc(var(--pgh, 568px) * .03), 26px); }
@@ -837,6 +837,49 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     body.paged .mf-hero .wrap { padding-top: 14px; padding-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { body.paged .pager-track { transition: none; } }
+
+/* ---------- One frame for every page below the hero (2 Dec 2026) ----------
+   Header row at the same place, then one panel that fills the page, its content
+   centred: the same top, the same width, the same space above and below. */
+.pg-panel { border-radius: 14px; }
+.pg-navy { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+.pg-founder .founder { padding: 0; }
+.pg-col { display: flex; flex-direction: column; gap: 18px; }
+.pg-col .pipeline { border-radius: 14px; padding: 26px 0; }
+.pg-col .pipeline .wrap, .pg-col .why .wrap { max-width: 1100px; }
+.pg-col .why { padding: 20px 0 8px; }
+.pg-mf .manifesto-bg { z-index: 0; opacity: .5; }
+.pg-mf .pg-navy::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(11,21,36,.9) 0%, rgba(11,21,36,.6) 45%, rgba(11,21,36,.25) 100%); }
+.pg-mf .mf-intro, .pg-mf .mfp-grid { position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto; padding: 32px 48px; box-sizing: border-box; }
+.pg-mf .mfp-grid { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 40px; align-items: start; }
+.pg-mf .mf-title { font-size: clamp(32px, calc(var(--pgh, 568px) * .09), 56px); margin-bottom: clamp(14px, calc(var(--pgh, 568px) * .04), 30px); }
+.pg-mf .mf-index-item { padding: clamp(10px, calc(var(--pgh, 568px) * .03), 22px) 4px; }
+.pg-mf .mf-text p { max-width: 46em; font-size: clamp(14px, calc(var(--pgh, 568px) * .034), 20px); }
+.pg-mf .mf-text .mf-lead { font-size: clamp(22px, calc(var(--pgh, 568px) * .06), 38px); }
+.pg-mf .mf-text .mf-quote { font-size: clamp(18px, calc(var(--pgh, 568px) * .045), 27px); }
+.pg-mf .mf-text .mf-words { font-size: clamp(18px, calc(var(--pgh, 568px) * .048), 28px); }
+.pg-mf .mf-flow { flex-wrap: nowrap; gap: 8px; }
+.pg-mf .mf-flow li { flex: none; }
+.pg-mf .mf-flow .step { white-space: nowrap; font-size: 11px; padding: 7px 10px; }
+.pg-mf .mf-close { margin-top: 20px; padding-top: 20px; }
+.pg-mf .mf-mantra { font-size: clamp(26px, calc(var(--pgh, 568px) * .07), 44px); }
+.founder-in { position: relative; z-index: 2; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; }
+@media (max-width: 860px) {
+    .pg-mf .mfp-grid { grid-template-columns: 1fr; gap: 14px; padding: 24px 20px; }
+    .pg-mf .mf-intro { padding: 24px 20px; }
+    .pg-mf .mf-flow { flex-wrap: wrap; }
+    .pg-mf .mf-text p { font-size: 17px; }
+    .pg-mf .mf-text .mf-lead { font-size: 25px; }
+    .founder-in { padding: 24px 20px; }
+}
+body.paged .pg > .wrap.pg-frame { height: 100%; display: flex; flex-direction: column; margin-block: 0; padding-top: 4px; padding-bottom: 12px; }
+body.paged .pg-panel { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: auto; }
+body.paged .pg-col { align-items: stretch; justify-content: center; gap: clamp(8px, calc(var(--pgh, 568px) * .03), 22px); }
+body.paged .pg-col .pipeline { padding: clamp(12px, calc(var(--pgh, 568px) * .05), 30px) 0; }
+body.paged .pg-col .why { padding: 0; }
+body.paged .pg-col .pipeline h2, body.paged .pg-col .why h2 { margin-bottom: clamp(10px, calc(var(--pgh, 568px) * .04), 28px); }
+body.paged .pg-founder .founder { display: flex; align-items: center; justify-content: center; }
 @media print { .pg-rail { display: none; } }
 
 /* ---------- About the Builder ---------- */
@@ -966,7 +1009,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
             <a class="link" href="/brief">Today's Brief</a>
             <a class="link parked" href="/signals">Signals</a>
             <span class="icon-btn" title="Search (not yet wired up)">&#128269;</span>
-            <a class="link" href="/manifesto">Manifesto</a>
+            <a class="link" href="#manifesto">Manifesto</a>
             <a class="link" href="#founder">About the Builder</a>
         </div>
     </nav>
@@ -1296,10 +1339,14 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
          renderRecord still fills it; remove "parked" to bring it back. -->
     <div class="listening parked" id="recordListening"></div>
 </div></section>
-<section class="pg" data-title="The Real Intelligence Engine">
+<section class="pg" data-title="The Real Intelligence Engine"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">⚙️</span>
+        <span class="eyebrow" style="font-size:13px;">The Real Intelligence Engine</span>
+    </div>
+    <div class="pg-panel pg-col">
 <section class="pipeline">
     <div class="wrap">
-        <h2><span class="sec-ic" aria-hidden="true">⚙️</span>The Real Intelligence Engine</h2>
         <div class="pipe-row">
             <div class="pipe-step"><div class="pipe-icon">📡</div><p>Trusted Sources</p></div>
             <div class="pipe-arrow">→</div>
@@ -1337,32 +1384,129 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </div>
 </section>
 
-</section>
-<section class="pg pg-manifesto" data-title="The Builder's Manifesto">
-<!-- ===== The Builder's Manifesto (nav: Manifesto): the intro and an index; each chapter is its own page (scripts/manifesto_pages.py) ===== -->
-<section class="manifesto" id="manifesto">
-    <div class="mf-hero">
+    </div>
+</div></section>
+<!-- MANIFESTO-PAGES:START (generated by scripts/manifesto_pages.py --write) -->
+<section class="pg pg-mf" id="manifesto" data-title="The Builder&#39;s Manifesto"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">✍️</span>
+        <span class="eyebrow" style="font-size:13px;">The Builder&rsquo;s Manifesto</span>
+    </div>
+    <div class="pg-panel pg-navy">
         <img class="manifesto-bg" src="/static/img/manifesto-bg.jpg" alt="" loading="lazy" decoding="async">
-        <div class="wrap">
-            <p class="mf-eyebrow"><span class="sec-ic" aria-hidden="true">✍️</span>The Builder&rsquo;s Manifesto</p>
+        <div class="mf-intro">
             <h2 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h2>
+            <ol class="mf-index" aria-label="The four chapters of the Manifesto">
+            <li><a class="mf-index-item" href="#who-i-am"><span class="mf-index-num">01</span><span class="mf-index-label">Who I am</span><span class="mf-index-lead">The itch to build never went away.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="#what-im-building"><span class="mf-index-num">02</span><span class="mf-index-label">What I&rsquo;m building</span><span class="mf-index-lead">Signal is my first experiment.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="#where-i-am"><span class="mf-index-num">03</span><span class="mf-index-label">Where I am</span><span class="mf-index-lead">Laying the foundations. Deliberately unfinished.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            <li><a class="mf-index-item" href="#whats-next"><span class="mf-index-num">04</span><span class="mf-index-label">What&rsquo;s next</span><span class="mf-index-lead">You decide what matters to you. Signal finds the signals.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
+            </ol>
         </div>
     </div>
-    <div class="wrap mf-body">
-        <ol class="mf-index" aria-label="The four chapters of the Manifesto">
-            <li><a class="mf-index-item" href="/manifesto/who-i-am"><span class="mf-index-num">01</span><span class="mf-index-label">Who I am</span><span class="mf-index-lead">The itch to build never went away.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
-            <li><a class="mf-index-item" href="/manifesto/what-im-building"><span class="mf-index-num">02</span><span class="mf-index-label">What I&rsquo;m building</span><span class="mf-index-lead">Signal is my first experiment.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
-            <li><a class="mf-index-item" href="/manifesto/where-i-am"><span class="mf-index-num">03</span><span class="mf-index-label">Where I am</span><span class="mf-index-lead">Laying the foundations. Deliberately unfinished.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
-            <li><a class="mf-index-item" href="/manifesto/whats-next"><span class="mf-index-num">04</span><span class="mf-index-label">What&rsquo;s next</span><span class="mf-index-lead">You decide what matters to you. Signal finds the signals.</span><span class="mf-index-go" aria-hidden="true">&rarr;</span></a></li>
-        </ol>
+</div></section>
+<section class="pg pg-mf" id="who-i-am" data-title="01 &middot; Who I am"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">✍️</span>
+        <span class="eyebrow" style="font-size:13px;">The Builder&rsquo;s Manifesto</span>
+        <span class="sub">01 &middot; Who I am</span>
     </div>
-</section>
-
-</section>
-<section class="pg pg-founder" data-title="About the Builder">
-<section class="founder" id="founder">
-    <div class="wrap">
-        <p class="founder-eyebrow"><span class="sec-ic" aria-hidden="true">👤</span>About the Builder</p>
+    <div class="pg-panel pg-navy">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>01</b>Who I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">The itch to build never went away.</p>
+<p>I started as a developer, solving problems in code.</p>
+<p>Then I led people: bigger teams, bigger problems, outcomes at scale. Every step took me further from the keyboard and closer to strategy and execution.</p>
+<p>That was the job.</p>
+<p>But I wasn&rsquo;t going to spend my weekends writing Excel macros and VBA. &#128516;</p>
+<p>Then came AI. Then came Claude. And suddenly I could build again, without becoming a full-time developer again.</p>
+<p class="mf-strong">So I&rsquo;m back.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></section>
+<section class="pg pg-mf" id="what-im-building" data-title="02 &middot; What I&rsquo;m building"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">✍️</span>
+        <span class="eyebrow" style="font-size:13px;">The Builder&rsquo;s Manifesto</span>
+        <span class="sub">02 &middot; What I&rsquo;m building</span>
+    </div>
+    <div class="pg-panel pg-navy">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>02</b>What I&rsquo;m building</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Signal is my first experiment.</p>
+<p>It started with one question:</p>
+<p class="mf-quote">What do I actually want to read?</p>
+<p>Today, Signal gathers news from many sources and shows it through different lenses. <strong>That&rsquo;s Phase One.</strong></p>
+<p>The goal is to turn that information, step by step, into intelligence:</p>
+<ul class="mf-flow" aria-label="What happened to Why it matters to Who it affects to What to watch to What to do"><li><span class="step">What happened</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Why it matters</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Who it affects</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to watch</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to do</span></li></ul>
+<p>Read, above all, for what it means for the people and businesses it touches, wherever they are.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></section>
+<section class="pg pg-mf" id="where-i-am" data-title="03 &middot; Where I am"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">✍️</span>
+        <span class="eyebrow" style="font-size:13px;">The Builder&rsquo;s Manifesto</span>
+        <span class="sub">03 &middot; Where I am</span>
+    </div>
+    <div class="pg-panel pg-navy">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>03</b>Where I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Laying the foundations. Deliberately unfinished.</p>
+<p class="mf-words">Sources<span>.</span> Signals<span>.</span> Themes<span>.</span> Lenses<span>.</span> AI<span>.</span> Code<span>.</span></p>
+<p>Testing ideas, breaking things, fixing them, and learning by building.</p>
+<ul class="mf-plain">
+    <li>No grand business plan.</li>
+    <li>No startup pitch.</li>
+    <li>Just a builder, building.</li>
+</ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div></section>
+<section class="pg pg-mf" id="whats-next" data-title="04 &middot; What&rsquo;s next"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">✍️</span>
+        <span class="eyebrow" style="font-size:13px;">The Builder&rsquo;s Manifesto</span>
+        <span class="sub">04 &middot; What&rsquo;s next</span>
+    </div>
+    <div class="pg-panel pg-navy">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>04</b>What&rsquo;s next</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">You decide what matters to you. Signal finds the signals.</p>
+<p>The next version moves beyond aggregation:</p>
+<ul class="mf-flow" aria-label="News to Context to Intelligence to Action"><li><span class="step">News</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Context</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Intelligence</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Action</span></li></ul>
+<p>And Signal won&rsquo;t be the last experiment.</p>
+                </div>
+                <div class="mf-close">
+            <p class="mf-mantra">Build. Learn. Iterate. Repeat.</p>
+            <p class="mf-sign">Let&rsquo;s see where it goes.</p>
+        </div>
+            </div>
+        </div>
+    </div>
+</div></section>
+<!-- MANIFESTO-PAGES:END -->
+<section class="pg pg-founder" data-title="About the Builder"><div class="wrap pg-frame">
+    <div class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">👤</span>
+        <span class="eyebrow" style="font-size:13px;">About the Builder</span>
+    </div>
+<section class="founder pg-panel pg-navy" id="founder">
+    <div class="founder-in">
         <div class="founder-grid">
             <figure class="founder-portrait">
                 <img src="/static/img/founder.jpg"
@@ -1379,8 +1523,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
         </div>
     </div>
 </section>
-
-</section>
+</div></section>
 </div></main>
 
 <div class="panel-backdrop" id="panelBackdrop" onclick="if(event.target===this) closeEnginePanel()">
