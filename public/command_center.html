@@ -805,7 +805,12 @@ body.paged .founder .wrap { padding-top: 16px; padding-bottom: 16px; }
 body.paged .founder-eyebrow { margin-bottom: 16px; }
 body.paged .founder-grid { grid-template-columns: auto 1fr; gap: 48px; }
 body.paged .pg > section.founder { flex: 1 1 0; min-height: 0; }
-body.paged .founder-portrait img { height: clamp(200px, calc(100dvh - 132px - 100px), 560px); width: auto; }
+body.paged .founder-portrait img { height: clamp(120px, calc(var(--pgh, 568px) - 104px), 560px); width: auto; }
+body.paged .founder-name { font-size: clamp(22px, calc(var(--pgh, 568px) * .072), 40px); margin-bottom: 8px; }
+body.paged .founder-roles { font-size: clamp(13px, calc(var(--pgh, 568px) * .03), 18px); margin-bottom: clamp(10px, calc(var(--pgh, 568px) * .03), 26px); }
+body.paged .founder-rule { margin-bottom: clamp(10px, calc(var(--pgh, 568px) * .03), 26px); }
+body.paged .founder-statement { font-size: clamp(15px, calc(var(--pgh, 568px) * .04), 23px); line-height: 1.5; }
+body.paged .founder-grid { gap: clamp(24px, 3vw, 48px); }
 body.paged .pipeline, body.paged .why { padding: 30px 0; }
 body.paged .pipeline h2, body.paged .why h2 { margin-bottom: 24px; }
 body.paged .mf-hero { min-height: 0; }
@@ -2474,7 +2479,14 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     }
     window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
     function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    // The page's real height (it shrinks with a short window or the memorial banner): the
+    // About the Builder page sizes its portrait and text from it so nothing is cut off.
+    function measure() { document.documentElement.style.setProperty('--pgh', pager.clientHeight + 'px'); }
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(pager);
+    window.addEventListener('resize', measure);
+    measure();
     function sync() {
+        measure();
         if (mq.matches === on) return;
         on = mq.matches;
         document.body.classList.toggle('paged', on);
