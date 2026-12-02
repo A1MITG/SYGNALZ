@@ -152,6 +152,7 @@ jobs:
           git show FETCH_HEAD:signals.html > public/index.html
           rm -rf public/snapshots public/search
           git archive FETCH_HEAD snapshots search | tar -x -C public
+          python scripts/rerender_brief.py public/brief.html
           cp app/static/command_center_source.html public/command_center.html
           python -c "from pathlib import Path; from scripts.archive_snapshot import archived_dates, render_archive_page; Path('public/archive.html').write_text(render_archive_page(Path('app/static/command_center_source.html').read_text(encoding='utf-8'), archived_dates()), encoding='utf-8')"
 
