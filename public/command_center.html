@@ -768,6 +768,17 @@ a { color: inherit; }
 @media (max-width: 1023px) { .to-top { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); } }
 @media (max-width: 600px) { .to-top { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
 @media print { .to-top { display: none; } }
+/* In-memoriam banner (config/memorial.yaml). Hidden unless memorial.json says active. */
+.memorial { display: none; background: #111418; color: #e9e6df; border-bottom: 1px solid #2a2f36; padding: 12px 16px; }
+.memorial.on { display: block; }
+.memorial-in { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; position: relative; }
+.memorial svg { width: 44px; height: 44px; flex: none; opacity: .85; }
+.memorial .m-name { font-weight: 600; letter-spacing: .02em; font-size: 15px; }
+.memorial .m-years, .memorial .m-desc { font-size: 12px; color: #a9a59b; }
+.memorial .m-quote { font-style: italic; font-size: 14px; line-height: 1.45; margin-top: 4px; max-width: 640px; }
+.memorial .m-quote cite { font-style: normal; color: #a9a59b; font-size: 12px; }
+.memorial .m-test { display: inline-block; font-size: 10px; letter-spacing: .08em; color: #f5a623; border: 1px solid #f5a623; border-radius: 3px; padding: 0 5px; margin-left: 6px; }
+.memorial .m-x { position: absolute; top: -4px; right: 0; background: none; border: 0; color: #a9a59b; font-size: 18px; cursor: pointer; }
 </style>
 <!-- Vercel Web Analytics: anonymous page views (no cookies). Enabled in the
      Vercel project's Analytics tab; the script is served by Vercel itself. -->
@@ -775,6 +786,8 @@ a { color: inherit; }
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+
+<div class="memorial" id="memorial" role="region" aria-label="In memoriam"></div>
 
 <div class="nav-wrap" id="navWrap">
     <nav class="nav">
@@ -1575,6 +1588,22 @@ a { color: inherit; }
         pick.min = first; pick.max = last;
         pick.onchange = () => { if (pick.value) location.href = '/archive?d=' + pick.value; };
     }
+
+    // ---------- In-memoriam banner: memorial.json is written by the build (config/memorial.yaml) ----------
+    fetch('./memorial.json').then(r => r.ok ? r.json() : null).then(m => {
+        if (!m || !m.active) return;
+        try { if (sessionStorage.getItem('memorial-closed') === m.name) return; } catch (e) {}
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        const el = document.getElementById('memorial');
+        el.innerHTML = '<div class="memorial-in">'
+            + '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>'
+            + '<div><div class="m-name">In memoriam: ' + esc(m.name) + (m.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
+            + '<div class="m-years">' + esc([m.years, m.description].filter(Boolean).join(' · ')) + '</div>'
+            + '<div class="m-quote">“' + esc(m.quote) + '” <cite>' + esc(m.quote_source) + '</cite></div></div>'
+            + '<button class="m-x" aria-label="Dismiss">×</button></div>';
+        el.classList.add('on');
+        el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', m.name); } catch (e) {} };
+    }).catch(() => {});
 
     // ---------- Live data load: fetch real classified articles, then build the ticker + tile headlines ----------
     const flyout = document.getElementById('flyout');

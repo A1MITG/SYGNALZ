@@ -1,0 +1,33 @@
+# In-memoriam banner (2026-12-03). Off by default: with no entry the site shows nothing.
+#
+# An entry shows only when ALL of these hold (app/memorial.py checks them at build):
+#   - you set `active: true` (manual; the build never switches it on),
+#   - today is inside start..end (end defaults to start + 3 days),
+#   - `sources` lists at least `min_sources` confirming reports, each from a
+#     DIFFERENT outlet (different web host), https links, and each headline
+#     names the person. You judge which outlets count as major; there is no
+#     fixed list.
+# Quote: one sourced line, with where it comes from. Never add a quote you
+# cannot source.
+# `placeholder: true` entries are only shown on the test site's build
+# (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
+min_sources: 2
+entries:
+  # TEST ENTRY, fake person and fake links, test site only. Remove after the test.
+  - name: "Sample Person"
+    years: "1930 - 2026"
+    description: "Placeholder for testing the banner"
+    quote: "This is a placeholder quote, not a real one."
+    quote_source: "Placeholder"
+    photo: ""
+    start: "2026-12-01"
+    end: "2026-12-31"
+    active: true
+    placeholder: true
+    sources:
+      - outlet: "Example Outlet A"
+        url: "https://news-a.example/sample-person-dies"
+        headline: "Sample Person dies aged 96"
+      - outlet: "Example Outlet B"
+        url: "https://news-b.example/sample-person-obituary"
+        headline: "Obituary: Sample Person"
