@@ -89,9 +89,15 @@ def _head(source_html, title, path, description):
                         f'<meta name="description" content="{description}">')
 
 
+def _arrows(source_html):
+    """The floating up / down buttons, exactly as the main page has them."""
+    a = source_html.index('<a class="to-top"')
+    return source_html[a:source_html.index('<span id="page-end"></span>') + len('<span id="page-end"></span>')]
+
+
 def _page(source_html, title, path, description, body):
     return (_head(source_html, title, path, description)
-            + '\n<body>\n\n' + NAV + '\n' + body + '\n</body>\n</html>\n')
+            + '\n<body>\n<span id="top"></span>\n' + NAV + '\n' + body + '\n' + _arrows(source_html) + '\n</body>\n</html>\n')
 
 
 def _chapter_body(i):
