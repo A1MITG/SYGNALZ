@@ -151,6 +151,15 @@ jobs:
           cp app/static/command_center_source.html public/command_center.html
           python -c "from pathlib import Path; from scripts.archive_snapshot import archived_dates, render_archive_page; Path('public/archive.html').write_text(render_archive_page(Path('app/static/command_center_source.html').read_text(encoding='utf-8'), archived_dates()), encoding='utf-8')"
 
+      # In-memoriam banner (config/memorial.yaml): writes public/memorial.json,
+      # off unless an entry is switched on and has its confirming reports.
+      # Placeholder entries show on the test site only.
+      - name: Build in-memoriam banner
+        continue-on-error: true
+        run: python scripts/build_memorial.py
+        env:
+          MEMORIAL_ALLOW_PLACEHOLDER: ${{ github.ref_name == 'staging' && '1' || '0' }}
+
       # The test site's build is not committed: `staging` keeps only source
       # changes, so promoting it to `final` never clashes with the live builds.
       - name: Commit build to working branch
@@ -204,6 +213,8 @@ jobs:
           cp public/manifesto.html /tmp/signals-deploy/manifesto.html
           mkdir -p /tmp/signals-deploy/manifesto
           cp public/manifesto/*.html /tmp/signals-deploy/manifesto/
+          # In-memoriam banner data (off unless switched on in config/memorial.yaml).
+          [ -f public/memorial.json ] && cp public/memorial.json /tmp/signals-deploy/ || true
           mkdir -p /tmp/signals-deploy/snapshots /tmp/signals-deploy/search
           cp -r public/snapshots/. /tmp/signals-deploy/snapshots/
           cp -r public/search/. /tmp/signals-deploy/search/
@@ -253,6 +264,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html manifesto.html manifesto snapshots search vercel.json api
+          git add memorial.json 2>/dev/null || true
           git commit -q -m "Signals rebuild: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$DEPLOY_BRANCH"
 
