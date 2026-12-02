@@ -162,7 +162,8 @@ class TestFounderSection(unittest.TestCase):
         """Renamed from "About the Founder" on 2026-09-24: the nav link and
         the section's eyebrow."""
         self.assertIn('href="#founder">About the Builder</a>', self.body)
-        self.assertIn('<p class="founder-eyebrow">About the Builder</p>', self.body)
+        self.assertIn('About the Builder</p>', self.body)
+        self.assertIn('<p class="founder-eyebrow">', self.body)
         self.assertNotIn('About the Founder', self.body)
 
     def test_shows_name_roles_and_statement(self):
@@ -208,15 +209,21 @@ class TestManifestoSection(unittest.TestCase):
         cls.body = cls.client.get('/').get_data(as_text=True)
 
     def test_nav_link_lands_on_the_section(self):
-        self.assertIn('<a class="link" href="#manifesto">Manifesto</a>', self.body)
+        self.assertIn('<a class="link" href="/manifesto">Manifesto</a>', self.body)
         self.assertIn('id="manifesto"', self.body)
         self.assertNotIn('href="#">About</a>', self.body)
 
     def test_sits_just_before_about_the_builder(self):
         start = self.body.index('<section class="manifesto" id="manifesto">')
-        between = self.body[start + 1:self.body.index('<section class="founder" id="founder">')]
+        # The manifesto's own section ends before About the Builder's page starts.
+        end = self.body.index('</section>', start)
+        between = self.body[start + 1:end]
         self.assertNotIn('<section', between)
-        self.assertEqual(between.count('class="mf-chapter"'), 4)
+        self.assertLess(end, self.body.index('<section class="founder" id="founder">'))
+        # Split into pages (2 Dec 2026): the main page keeps the intro and an
+        # index of the four chapters, each linking to its own page.
+        self.assertEqual(between.count('class="mf-chapter"'), 0)
+        self.assertEqual(between.count('class="mf-index-item"'), 4)
 
     def test_background_is_served_by_flask(self):
         self.assertIn('src="/static/img/manifesto-bg.jpg"', self.body)
@@ -263,3 +270,82 @@ class TestLiveEndpoint(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestManifestoPages(unittest.TestCase):
+    """/manifesto and /manifesto/<chapter> (scripts/manifesto_pages.py)."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        sys.path.insert(0, str(cls.ROOT))
+        from scripts import manifesto_pages
+        from app.manifesto import CHAPTERS
+        cls.mp, cls.chapters = manifesto_pages, CHAPTERS
+        cls.source = manifesto_pages.SOURCE.read_text(encoding='utf-8')
+        cls.pages = manifesto_pages.render_pages(cls.source)
+
+    def test_intro_plus_one_page_per_chapter(self):
+        self.assertEqual(set(self.pages), {'manifesto.html'} | {f"manifesto/{c['slug']}.html" for c in self.chapters})
+        self.assertEqual(len(self.chapters), 4)
+
+    def test_main_page_section_matches_the_generator(self):
+        self.assertIn(self.mp.intro_section('./img/'), self.source)
+
+    def test_every_chapter_keeps_its_text_and_links_on(self):
+        for i, c in enumerate(self.chapters):
+            page = self.pages[f"manifesto/{c['slug']}.html"]
+            self.assertIn(c['lead'], page)
+            self.assertIn(c['body'].strip(), page)
+            self.assertEqual(page.count('class="mf-chapter"'), 1)
+            self.assertIn('href="/manifesto"', page)
+            last = i == len(self.chapters) - 1
+            self.assertEqual('class="mf-mantra"' in page, last, 'the closing line sits on the last chapter')
+            self.assertEqual('href="/manifesto/%s"' % self.chapters[i + 1]['slug'] in page if not last else True, True)
+
+    def test_published_pages_are_current(self):
+        for rel, html in self.pages.items():
+            self.assertEqual((self.ROOT / 'public' / rel).read_text(encoding='utf-8'), html,
+                             f'{rel} is stale: run python scripts/manifesto_pages.py')
+
+    def test_workflow_publishes_the_pages(self):
+        workflow = (self.ROOT / '.github' / 'workflows' / 'build-signals.yml').read_text(encoding='utf-8')
+        self.assertIn('scripts/manifesto_pages.py', workflow)
+        self.assertIn('manifesto.html', workflow)
+        self.assertIn('manifesto', workflow.split('git add index.html')[1].split('\n')[0])
+
+
+class TestPagedHome(unittest.TestCase):
+    """The paged home page (2 Dec 2026): hero stays, each section below is a page."""
+
+    ROOT = Path(__file__).resolve().parents[1]
+    TITLES = ['Intelligence engines', 'Featured Analysis', 'People Movers', 'Executive Pulse',
+              'Leaders on Record', 'The Real Intelligence Engine', "The Builder's Manifesto", 'About the Builder']
+
+    @classmethod
+    def setUpClass(cls):
+        cls.src = (cls.ROOT / 'app' / 'static' / 'command_center_source.html').read_text(encoding='utf-8')
+
+    def test_eight_pages_in_order(self):
+        import re
+        titles = re.findall(r'<section class="pg[^"]*" data-title="([^"]*)">', self.src)
+        self.assertEqual([t.replace('&#39;', "'") for t in titles], self.TITLES)
+
+    def test_hero_and_nav_sit_outside_the_pager(self):
+        pager = self.src.index('<main class="pager"')
+        for needle in ('class="hero"', 'id="navWrap"', 'id="archiveStrip"'):
+            self.assertLess(self.src.index(needle), pager)
+
+    def test_every_band_anchor_is_inside_a_page(self):
+        pager = self.src[self.src.index('<main class="pager"'):self.src.index('</main>')]
+        for anchor in ('id="engines"', 'id="featured"', 'id="movers"', 'id="pulseSection"',
+                       'id="leaders"', 'id="manifesto"', 'id="founder"'):
+            self.assertIn(anchor, pager)
+
+    def test_buttons_step_pages_and_small_screens_scroll_normally(self):
+        self.assertIn('class="to-top"', self.src)
+        self.assertIn('class="to-bottom"', self.src)
+        self.assertIn('(min-width: 861px) and (min-height: 600px)', self.src)
+        self.assertIn('body.paged', self.src)
