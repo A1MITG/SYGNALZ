@@ -958,6 +958,7 @@ body { background: var(--navy); }
 .mfp .mf-close { margin-top: 28px; padding-top: 28px; }
 .mfp-count { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font: 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.55); }
 body.paged { background: var(--navy); }
+body.paged .memorial { flex: none; }
 body.paged .pager { background: var(--navy); }
 /* Same top offset and same column on every page; the content starts at one height whatever its length. */
 body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
@@ -997,6 +998,7 @@ body.paged .mfp > .wrap { width: 100%; }
 </style>
 </head>
 <body>
+<div class="memorial" id="memorial" role="region" aria-label="In memoriam"></div>
 <span id="top"></span>
 <div class="nav-wrap" id="navWrap">
     <nav class="nav">
@@ -1017,6 +1019,13 @@ body.paged .mfp > .wrap { width: 100%; }
     </nav>
 </div>
 
+<div class="wc-line" id="worldTime" role="group" aria-label="World time"></div>
+<div class="arc-strip" id="archiveStrip" hidden>
+    <span class="arc-tag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>Archive</span>
+    <label class="arc-strip-pick">Open a past day <input type="date" aria-label="Open a past day"></label>
+    <form class="arc-strip-search" action="/archive" role="search"><input type="search" name="q" placeholder="Search past days by topic" aria-label="Search past days by topic"></form>
+</div>
+<div id="lastUpdate" hidden></div>
 <main class="pager mfp-stage" id="pager"><div class="mfp-bg" aria-hidden="true"><img src="/img/manifesto-bg.jpg" alt="" decoding="async"></div><div class="pager-track" id="pagerTrack">
 <section class="pg mfp" id="manifesto" data-title="Hands-on. Hands-off. Hands-on again.">
     <div class="wrap">
@@ -1209,6 +1218,180 @@ body.paged .mfp > .wrap { width: 100%; }
     if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
     sync();
     toHash(location.hash);
+})();
+</script>
+<script>
+(function () {
+    // ---------- World-time line: four cities' local time, then the last refresh ----------
+    // Local time comes from the browser's clock and time-zone database (Intl),
+    // so the clocks need no data, and New York's daylight saving is the zone's
+    // own. Flags are inline SVG because Windows renders flag emoji as letters.
+    // The last cell reads _meta.built_at and _meta.refresh_slots_ist (written by
+    // scripts/build_command_center_data.py; the Flask API sends built_at only)
+    // and stays hidden without built_at rather than guess.
+    const WorldTime = (() => {
+        const ZONES = [
+            // short: the phone label, where a quarter of the screen is ~80px.
+            { label: 'Tokyo',     short: 'Tokyo', tz: 'Asia/Tokyo',       flag: 'jp' },
+            { label: 'New Delhi', short: 'Delhi', tz: 'Asia/Kolkata',     flag: 'in' },
+            { label: 'Dubai',     short: 'Dubai', tz: 'Asia/Dubai',       flag: 'ae' },
+            { label: 'New York',  short: 'NYC',   tz: 'America/New_York', flag: 'us' },
+        ];
+        const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const IST = 330;                   // minutes east of UTC; India has no daylight saving
+        const LATE_AFTER = 90 * 60000;     // a scheduled refresh this late is called delayed
+        const pad = n => String(n).padStart(2, '0');
+
+        // Flags on a 30x20 grid (3:2), simplified for 22px: India's chakra is
+        // a ring, the US canton a field of dots rather than fifty stars.
+        function usFlag() {
+            const h = 20 / 13;
+            let s = '<rect width="30" height="20" fill="#b22234"/>';
+            for (let i = 1; i < 13; i += 2) s += `<rect y="${(i * h).toFixed(2)}" width="30" height="${h.toFixed(2)}" fill="#fff"/>`;
+            s += `<rect width="12" height="${(7 * h).toFixed(2)}" fill="#3c3b6e"/>`;
+            for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) s += `<circle cx="${1.6 + c * 2.2}" cy="${1.5 + r * 2.3}" r=".55" fill="#fff"/>`;
+            return s;
+        }
+        const FLAGS = {
+            jp: '<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>',
+            in: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#ff9933"/>' +
+                '<rect y="13.33" width="30" height="6.67" fill="#138808"/>' +
+                '<circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".7" fill="#000080"/>',
+            ae: '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#00732f"/>' +
+                '<rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="7.5" height="20" fill="#ff0000"/>',
+            us: usFlag(),
+        };
+
+        // Numeric parts rather than a formatted string, so the output is the
+        // same in every browser (en-GB alone writes September as "Sept" in some).
+        const formatters = {};
+        function localTime(tz, ms) {
+            const f = formatters[tz] || (formatters[tz] = new Intl.DateTimeFormat('en-US', {
+                timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+                hour: 'numeric', minute: 'numeric',
+            }));
+            const p = {};
+            for (const part of f.formatToParts(new Date(ms))) p[part.type] = part.value;
+            const t = { y: +p.year, mo: +p.month, d: +p.day, h: +p.hour % 24, mi: +p.minute };
+            t.dow = new Date(Date.UTC(t.y, t.mo - 1, t.d)).getUTCDay();
+            return t;
+        }
+
+        // Every scheduled refresh from yesterday to tomorrow, as epoch ms.
+        function slotTimes(slots, now) {
+            const t = localTime('Asia/Kolkata', now), out = [];
+            for (const dayShift of [-1, 0, 1]) {
+                for (const hm of slots) {
+                    const [h, m] = hm.split(':').map(Number);
+                    out.push(Date.UTC(t.y, t.mo - 1, t.d + dayShift, h, m) - IST * 60000);
+                }
+            }
+            return out.sort((a, b) => a - b);
+        }
+
+        // "09:04 IST" today, "Wed 19:02 IST" otherwise.
+        function istLabel(ms, now) {
+            const t = localTime('Asia/Kolkata', ms), today = localTime('Asia/Kolkata', now);
+            const day = t.d === today.d && t.mo === today.mo ? '' : DAYS[t.dow] + ' ';
+            return `${day}${pad(t.h)}:${pad(t.mi)} IST`;
+        }
+
+        // el gets the clocks, updEl (under the hero headline) the last refresh.
+        function mount(el, updEl) {
+            el.innerHTML = '<div class="wc-line-inner">' + ZONES.map(z => `
+                <span class="wc-item">
+                    <span class="wc-country"><svg class="wc-flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[z.flag]}</svg><span class="long">${z.label}</span><span class="short">${z.short}</span></span>
+                    <span class="wc-dt"><span class="wc-dow"></span><span class="wc-date"></span><span class="wc-time"></span></span>
+                </span>`).join('') + '</div>';
+            updEl.innerHTML = `
+                <span class="wc-upd" hidden>
+                    <span class="wc-upd-label">Updated</span>
+                    <span class="wc-upd-time"></span>
+                    <span class="wc-upd-next"></span>
+                </span>`;
+            const items = el.querySelectorAll('.wc-item'), cell = updEl.querySelector('.wc-upd');
+            let meta = null;
+
+            function renderRefresh(now) {
+                const built = Date.parse(meta.built_at);
+                const slots = Array.isArray(meta.refresh_slots_ist) ? meta.refresh_slots_ist : [];
+                const times = slotTimes(slots, now);
+                const last = times.filter(s => s <= now).pop(), next = times.find(s => s > now);
+                const delayed = last !== undefined && built < last && now - last > LATE_AFTER;
+                cell.classList.toggle('delayed', delayed);
+                cell.querySelector('.wc-upd-time').textContent = istLabel(built, now);
+                const nextEl = cell.querySelector('.wc-upd-next');
+                nextEl.textContent = delayed ? `${istLabel(last, now).replace(' IST', '')} update delayed`
+                    : next !== undefined ? `Next ${istLabel(next, now)}` : '';
+                nextEl.hidden = !nextEl.textContent;
+                const ago = Math.max(0, Math.round((now - built) / 60000));
+                const title = [`Last refreshed ${ago < 60 ? `${ago} min` : `${Math.round(ago / 60)} h`} ago.`];
+                // Evenly spaced slots read better as a cadence than as a list,
+                // and make no per-slot promise that a late build would break.
+                const everyH = slots.length > 1 ? 24 / slots.length : 0;
+                if (everyH && Number.isInteger(everyH)) title.push(`Refreshes every ${everyH} hours.`);
+                else if (slots.length) title.push(`Refreshed each day at ${slots.join(' and ')} IST.`);
+                if (meta.stale_excluded) title.push(`${meta.stale_excluded} articles excluded as stale or undated.`);
+                cell.title = title.join(' ');
+            }
+
+            function tick() {
+                const now = Date.now();
+                ZONES.forEach((z, i) => {
+                    const t = localTime(z.tz, now);
+                    items[i].querySelector('.wc-dow').textContent = DAYS[t.dow];
+                    items[i].querySelector('.wc-date').textContent = `${t.d} ${MONTHS[t.mo - 1]}`;
+                    items[i].querySelector('.wc-time').textContent = `${pad(t.h)}:${pad(t.mi)}`;
+                });
+                if (meta) renderRefresh(now);
+                setTimeout(tick, 1000 - (Date.now() % 1000) + 5);   // just after each second, so minutes turn on time
+            }
+            tick();
+
+            return {
+                setMeta(m) {
+                    meta = m && m.built_at && !isNaN(Date.parse(m.built_at)) ? m : null;
+                    cell.hidden = !meta;
+                    if (meta) renderRefresh(Date.now());
+                },
+            };
+        }
+        return { mount };
+    })();
+    const worldTime = WorldTime.mount(document.getElementById('worldTime'), document.getElementById('lastUpdate'));
+
+    // The archive strip, once the build says which days the archive holds
+    // (_meta.archive_first / archive_last). Picking a day opens /archive for
+    // it; a search opens /archive?q=, which runs it there.
+    function showArchiveStrip(m) {
+        const strip = document.getElementById('archiveStrip'), pick = strip.querySelector('input[type=date]');
+        const first = m && m.archive_first, last = m && m.archive_last;
+        strip.hidden = !(first && last);
+        if (strip.hidden) return;
+        pick.min = first; pick.max = last;
+        pick.onchange = () => { if (pick.value) location.href = '/archive?d=' + pick.value; };
+    }
+
+    // ---------- In-memoriam banner: memorial.json is written by the build (config/memorial.yaml) ----------
+    fetch('./memorial.json').then(r => r.ok ? r.json() : null).then(m => {
+        if (!m || !m.active) return;
+        try { if (sessionStorage.getItem('memorial-closed') === m.name) return; } catch (e) {}
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+        const el = document.getElementById('memorial');
+        el.innerHTML = '<div class="memorial-in">'
+            + '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>'
+            + '<div><div class="m-name">In memoriam: ' + esc(m.name) + (m.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
+            + '<div class="m-years">' + esc([m.years, m.description].filter(Boolean).join(' · ')) + '</div>'
+            + '<div class="m-quote">“' + esc(m.quote) + '” <cite>' + esc(m.quote_source) + '</cite></div></div>'
+            + '<button class="m-x" aria-label="Dismiss">×</button></div>';
+        el.classList.add('on');
+        el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', m.name); } catch (e) {} };
+    }).catch(() => {});
+
+    fetch('/command_center_data.json').then(r => r.ok ? r.json() : null).then(d => {
+        if (d && d._meta) { worldTime.setMeta(d._meta); showArchiveStrip(d._meta); }
+    }).catch(() => {});
 })();
 </script>
 <script>
