@@ -13,21 +13,22 @@
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
 min_sources: 2
 entries:
-  # TEST ENTRY, fake person and fake links, test site only. Remove after the test.
-  - name: "Sample Person"
+  - name: "Warren Buffett"
     years: "1930 - 2026"
-    description: "Placeholder for testing the banner"
-    quote: "This is a placeholder quote, not a real one."
-    quote_source: "Placeholder"
+    description: "Investor and philanthropist, Chairman Emeritus of Berkshire Hathaway"
+    quote: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."
+    quote_source: "Warren Buffett (widely quoted)"
     photo: ""
-    start: "2026-12-01"
-    end: "2026-12-31"
+    start: "2026-12-02"
+    end: "2026-12-06"   # rest of the week, set by Amit 2026-12-03
     active: true
-    placeholder: true
     sources:
-      - outlet: "Example Outlet A"
-        url: "https://news-a.example/sample-person-dies"
-        headline: "Sample Person dies aged 96"
-      - outlet: "Example Outlet B"
-        url: "https://news-b.example/sample-person-obituary"
-        headline: "Obituary: Sample Person"
+      - outlet: "ABC News"
+        url: "https://abcnews.com/US/warren-buffett-legendary-investor-philanthropist-dies-age-96/story?id=138581758"
+        headline: "Warren Buffett, legendary investor and philanthropist, dies at 96"
+      - outlet: "CBC News"
+        url: "https://www.cbc.ca/news/world/warren-buffet-dead-9.7444093"
+        headline: "Legendary investor Warren Buffett dead at 96"
+      - outlet: "Berkshire Hathaway (Business Wire)"
+        url: "https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus"
+        headline: "Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus"
