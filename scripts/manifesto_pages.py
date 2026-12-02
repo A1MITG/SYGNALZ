@@ -100,52 +100,119 @@ def _page(source_html, title, path, description, body):
             + '\n<body>\n<span id="top"></span>\n' + NAV + '\n' + body + '\n' + _arrows(source_html) + '\n</body>\n</html>\n')
 
 
-def _chapter_body(i):
-    c = CHAPTERS[i]
-    prev_c = CHAPTERS[i - 1] if i > 0 else None
-    next_c = CHAPTERS[i + 1] if i + 1 < len(CHAPTERS) else None
-    prev_link = (f'<a class="mf-pager-link" href="{chapter_url(prev_c)}"><span class="mf-pager-dir">&larr; Previous</span>'
-                 f'<span class="mf-pager-name">{prev_c["num"]} &middot; {prev_c["label"]}</span></a>'
-                 if prev_c else
-                 '<a class="mf-pager-link" href="/manifesto"><span class="mf-pager-dir">&larr; Back</span>'
-                 '<span class="mf-pager-name">Hands-on. Hands-off. Hands-on again.</span></a>')
-    next_link = (f'<a class="mf-pager-link next" href="{chapter_url(next_c)}"><span class="mf-pager-dir">Next &rarr;</span>'
-                 f'<span class="mf-pager-name">{next_c["num"]} &middot; {next_c["label"]}</span></a>'
-                 if next_c else
-                 '<a class="mf-pager-link next" href="/#founder"><span class="mf-pager-dir">Next &rarr;</span>'
-                 '<span class="mf-pager-name">About the Builder</span></a>')
-    close = f'\n        {CLOSE}' if not next_c else ''
-    return f'''<section class="manifesto mf-page" id="manifesto">
-    <div class="mf-page-bg" aria-hidden="true"><img class="manifesto-bg" src="/img/manifesto-bg.jpg" alt="" decoding="async"></div>
-    <div class="wrap mf-body">
-        <p class="mf-crumbs"><a href="/manifesto">The Builder&rsquo;s Manifesto</a><span aria-hidden="true"> / </span>Chapter {c["num"]} of {len(CHAPTERS):02d}</p>
-        <article class="mf-chapter">
-            <div class="mf-num"><b>{c["num"]}</b>{c["label"]}</div>
-            <div class="mf-text">
-{c["body"].strip()}
-            </div>
-        </article>{close}
-        <nav class="mf-pager" aria-label="Manifesto chapters">
-            {prev_link}
-            {next_link}
-        </nav>
+EXTRA_CSS = """<style>
+/* The Manifesto as five identical pages (2 Dec 2026): the same frame on every page, so
+   number, label and text sit at the same place and width as you move through. */
+body { background: var(--navy); }
+.mfp-stage { position: relative; background: var(--navy); }
+.mfp-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.mfp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; opacity: .55; }
+.mfp-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,21,36,.88) 0%, rgba(11,21,36,.55) 45%, rgba(11,21,36,.25) 100%); }
+.pager-track { position: relative; z-index: 1; }
+.mfp { color: #fff; }
+.mfp > .wrap { max-width: 980px; padding-top: 56px; padding-bottom: 56px; }
+.mfp-grid { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+.mfp .mf-num b { font-size: 44px; }
+.mfp .mf-title { font-size: clamp(36px, 7vh, 60px); }
+.mfp .mf-text p { max-width: 38em; font-size: clamp(17px, 2.5vh, 22px); }
+.mfp .mf-text .mf-lead { font-size: clamp(28px, 4.8vh, 42px); }
+.mfp .mf-text .mf-quote { font-size: clamp(22px, 3.4vh, 30px); }
+.mfp .mf-text .mf-words { font-size: clamp(24px, 3.6vh, 32px); }
+.mfp .mf-flow .step { font-size: 11.5px; }
+.mfp .mf-close { margin-top: 28px; padding-top: 28px; }
+.mfp-count { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font: 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.55); }
+body.paged { background: var(--navy); }
+body.paged .pager { background: var(--navy); }
+/* Same top offset and same column on every page; the content starts at one height whatever its length. */
+body.paged .mfp > .wrap { margin-block: 0; padding-top: clamp(32px, 15vh, 140px); padding-bottom: 40px; }
+body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
+body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; border-color: #9fc1ff; }
+@media (max-width: 860px) {
+    .mfp-grid { grid-template-columns: 1fr; gap: 14px; }
+    .mfp > .wrap { padding: 32px 20px; }
+    .mfp .mf-title { font-size: 38px; }
+    .mfp-count { display: none; }
+}
+@media print { .mfp-count { display: none; } }
+</style>
+"""
+
+SLUGS = ['/manifesto'] + [chapter_url(c) for c in CHAPTERS]
+INTRO_TITLE = 'Hands-on. Hands-off. Hands-on again.'
+
+
+def _pages_html():
+    intro = f'''<section class="pg mfp" id="manifesto" data-title="{INTRO_TITLE}">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>00</b>The Builder&rsquo;s Manifesto</div>
+            <h1 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h1>
+        </div>
     </div>
 </section>
 '''
+    out = [intro]
+    for i, c in enumerate(CHAPTERS):
+        close = f'\n            {CLOSE}' if i == len(CHAPTERS) - 1 else ''
+        label = c['label'].replace('&rsquo;', '\u2019')
+        out.append(f'''<section class="pg mfp" id="{c["slug"]}" data-title="{c["num"]} &middot; {c["label"]}">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>{c["num"]}</b>{c["label"]}</div>
+            <div>
+                <div class="mf-text">
+{c["body"].strip()}
+                </div>{close}
+            </div>
+        </div>
+    </div>
+</section>
+''')
+    return ''.join(out)
+
+
+def _pager_script(source_html):
+    a = source_html.index('<script>\n// Pager (2 Dec 2026)')
+    return source_html[a:source_html.index('</script>', a) + len('</script>')]
+
+
+PAGE_SCRIPT = """<script>
+// Five pages, one address each: /manifesto and /manifesto/<chapter>. Opening a chapter's
+// address starts on its page, and moving between pages keeps the address in step.
+(function () {
+    var slugs = %s, titles = document.querySelectorAll('.pg');
+    var path = location.pathname.replace(/\\/+$/, '').replace(/\\.html$/, '');
+    var start = Math.max(0, slugs.indexOf(path));
+    var count = document.createElement('div');
+    count.className = 'mfp-count';
+    document.body.appendChild(count);
+    document.addEventListener('pagechange', function (e) {
+        count.textContent = String(e.detail + 1).padStart(2, '0') + ' / ' + String(titles.length).padStart(2, '0');
+        try { history.replaceState(null, '', slugs[e.detail]); } catch (err) {}
+    });
+    var P = window.signalPager;
+    if (P) {
+        if (P.paged) P.go(start);
+        else { P.go(start); if (start) titles[start].scrollIntoView(); }
+    }
+})();
+</script>"""
 
 
 def render_pages(source_html):
-    """{relative path under public/: page html}."""
+    """{relative path under public/: page html}: the same five-page document at every address."""
+    import json
     desc = "The Builder's Manifesto: Hands-on. Hands-off. Hands-on again."
-    pages = {'manifesto.html': _page(
-        source_html, "The Builder's Manifesto — SIGNAL", '/manifesto', desc,
-        intro_section('/img/').replace('<section class="manifesto" id="manifesto">',
-                                       '<section class="manifesto mf-intro-page" id="manifesto">'))}
-    for i, c in enumerate(CHAPTERS):
-        pages[f"manifesto/{c['slug']}.html"] = _page(
-            source_html, f"{c['num']} {re.sub('&rsquo;', chr(8217), c['label'])} — The Builder's Manifesto — SIGNAL",
-            chapter_url(c), f"The Builder's Manifesto, chapter {c['num']}: {re.sub('&rsquo;', chr(8217), c['label'])}.",
-            _chapter_body(i))
+    pages = {}
+    for rel, path, title in [('manifesto.html', '/manifesto', "The Builder's Manifesto \u2014 SIGNAL")] + [
+            (f"manifesto/{c['slug']}.html", chapter_url(c),
+             f"{c['num']} {c['label'].replace('&rsquo;', chr(8217))} \u2014 The Builder's Manifesto \u2014 SIGNAL") for c in CHAPTERS]:
+        head = _head(source_html, title, path, desc).replace('</head>', EXTRA_CSS + '</head>', 1)
+        body = ('\n<body>\n<span id="top"></span>\n' + NAV + '\n'
+                + '<main class="pager mfp-stage" id="pager"><div class="mfp-bg" aria-hidden="true"><img src="/img/manifesto-bg.jpg" alt="" decoding="async"></div>'
+                + '<div class="pager-track" id="pagerTrack">\n' + _pages_html() + '</div></main>\n'
+                + _arrows(source_html) + '\n' + _pager_script(source_html) + '\n' + PAGE_SCRIPT % json.dumps(SLUGS) + '\n</body>\n</html>\n')
+        pages[rel] = head + body
     return pages
 
 

@@ -2443,7 +2443,9 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
         idx = Math.max(0, Math.min(pages.length - 1, i));
         if (on) pages[idx].scrollTop = 0;
         show();
+        document.dispatchEvent(new CustomEvent('pagechange', { detail: idx }));
     }
+    window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
     function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
     function sync() {
         if (mq.matches === on) return;

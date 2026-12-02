@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>04 What’s next — The Builder's Manifesto — SIGNAL</title>
-<meta name="description" content="The Builder's Manifesto, chapter 04: What’s next.">
+<meta name="description" content="The Builder's Manifesto: Hands-on. Hands-off. Hands-on again.">
 <link rel="canonical" href="https://news-letter-cxo.vercel.app/manifesto/whats-next">
 <!-- Social preview (LinkedIn, X, Slack, WhatsApp). Static in the page on
      purpose: link crawlers read the first HTML response and run no scripts.
@@ -908,6 +908,41 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
      Vercel project's Analytics tab; the script is served by Vercel itself. -->
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+/* The Manifesto as five identical pages (2 Dec 2026): the same frame on every page, so
+   number, label and text sit at the same place and width as you move through. */
+body { background: var(--navy); }
+.mfp-stage { position: relative; background: var(--navy); }
+.mfp-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.mfp-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 50%; opacity: .55; }
+.mfp-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,21,36,.88) 0%, rgba(11,21,36,.55) 45%, rgba(11,21,36,.25) 100%); }
+.pager-track { position: relative; z-index: 1; }
+.mfp { color: #fff; }
+.mfp > .wrap { max-width: 980px; padding-top: 56px; padding-bottom: 56px; }
+.mfp-grid { display: grid; grid-template-columns: 190px 1fr; gap: 40px; align-items: start; }
+.mfp .mf-num b { font-size: 44px; }
+.mfp .mf-title { font-size: clamp(36px, 7vh, 60px); }
+.mfp .mf-text p { max-width: 38em; font-size: clamp(17px, 2.5vh, 22px); }
+.mfp .mf-text .mf-lead { font-size: clamp(28px, 4.8vh, 42px); }
+.mfp .mf-text .mf-quote { font-size: clamp(22px, 3.4vh, 30px); }
+.mfp .mf-text .mf-words { font-size: clamp(24px, 3.6vh, 32px); }
+.mfp .mf-flow .step { font-size: 11.5px; }
+.mfp .mf-close { margin-top: 28px; padding-top: 28px; }
+.mfp-count { position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; font: 11px var(--mono); letter-spacing: .16em; color: rgba(255,255,255,.55); }
+body.paged { background: var(--navy); }
+body.paged .pager { background: var(--navy); }
+/* Same top offset and same column on every page; the content starts at one height whatever its length. */
+body.paged .mfp > .wrap { margin-block: 0; padding-top: clamp(32px, 15vh, 140px); padding-bottom: 40px; }
+body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
+body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; border-color: #9fc1ff; }
+@media (max-width: 860px) {
+    .mfp-grid { grid-template-columns: 1fr; gap: 14px; }
+    .mfp > .wrap { padding: 32px 20px; }
+    .mfp .mf-title { font-size: 38px; }
+    .mfp-count { display: none; }
+}
+@media print { .mfp-count { display: none; } }
+</style>
 </head>
 <body>
 <span id="top"></span>
@@ -930,32 +965,220 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </nav>
 </div>
 
-<section class="manifesto mf-page" id="manifesto">
-    <div class="mf-page-bg" aria-hidden="true"><img class="manifesto-bg" src="/img/manifesto-bg.jpg" alt="" decoding="async"></div>
-    <div class="wrap mf-body">
-        <p class="mf-crumbs"><a href="/manifesto">The Builder&rsquo;s Manifesto</a><span aria-hidden="true"> / </span>Chapter 04 of 04</p>
-        <article class="mf-chapter">
+<main class="pager mfp-stage" id="pager"><div class="mfp-bg" aria-hidden="true"><img src="/img/manifesto-bg.jpg" alt="" decoding="async"></div><div class="pager-track" id="pagerTrack">
+<section class="pg mfp" id="manifesto" data-title="Hands-on. Hands-off. Hands-on again.">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>00</b>The Builder&rsquo;s Manifesto</div>
+            <h1 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h1>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="who-i-am" data-title="01 &middot; Who I am">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>01</b>Who I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">The itch to build never went away.</p>
+<p>I started as a developer, solving problems in code.</p>
+<p>Then I led people: bigger teams, bigger problems, outcomes at scale. Every step took me further from the keyboard and closer to strategy and execution.</p>
+<p>That was the job.</p>
+<p>But I wasn&rsquo;t going to spend my weekends writing Excel macros and VBA. &#128516;</p>
+<p>Then came AI. Then came Claude. And suddenly I could build again, without becoming a full-time developer again.</p>
+<p class="mf-strong">So I&rsquo;m back.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="what-im-building" data-title="02 &middot; What I&rsquo;m building">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>02</b>What I&rsquo;m building</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Signal is my first experiment.</p>
+<p>It started with one question:</p>
+<p class="mf-quote">What do I actually want to read?</p>
+<p>Today, Signal gathers news from many sources and shows it through different lenses. <strong>That&rsquo;s Phase One.</strong></p>
+<p>The goal is to turn that information, step by step, into intelligence:</p>
+<ul class="mf-flow" aria-label="What happened to Why it matters to Who it affects to What to watch to What to do"><li><span class="step">What happened</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Why it matters</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Who it affects</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to watch</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">What to do</span></li></ul>
+<p>Read, above all, for what it means for the people and businesses it touches, wherever they are.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="where-i-am" data-title="03 &middot; Where I am">
+    <div class="wrap">
+        <div class="mfp-grid">
+            <div class="mf-num"><b>03</b>Where I am</div>
+            <div>
+                <div class="mf-text">
+<p class="mf-lead">Laying the foundations. Deliberately unfinished.</p>
+<p class="mf-words">Sources<span>.</span> Signals<span>.</span> Themes<span>.</span> Lenses<span>.</span> AI<span>.</span> Code<span>.</span></p>
+<p>Testing ideas, breaking things, fixing them, and learning by building.</p>
+<ul class="mf-plain">
+    <li>No grand business plan.</li>
+    <li>No startup pitch.</li>
+    <li>Just a builder, building.</li>
+</ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="pg mfp" id="whats-next" data-title="04 &middot; What&rsquo;s next">
+    <div class="wrap">
+        <div class="mfp-grid">
             <div class="mf-num"><b>04</b>What&rsquo;s next</div>
-            <div class="mf-text">
+            <div>
+                <div class="mf-text">
 <p class="mf-lead">You decide what matters to you. Signal finds the signals.</p>
 <p>The next version moves beyond aggregation:</p>
 <ul class="mf-flow" aria-label="News to Context to Intelligence to Action"><li><span class="step">News</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Context</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Intelligence</span></li><li><span class="to" aria-hidden="true">&rarr;</span><span class="step">Action</span></li></ul>
 <p>And Signal won&rsquo;t be the last experiment.</p>
-            </div>
-        </article>
-        <div class="mf-close">
+                </div>
+            <div class="mf-close">
             <p class="mf-mantra">Build. Learn. Iterate. Repeat.</p>
             <p class="mf-sign">Let&rsquo;s see where it goes.</p>
         </div>
-        <nav class="mf-pager" aria-label="Manifesto chapters">
-            <a class="mf-pager-link" href="/manifesto/where-i-am"><span class="mf-pager-dir">&larr; Previous</span><span class="mf-pager-name">03 &middot; Where I am</span></a>
-            <a class="mf-pager-link next" href="/#founder"><span class="mf-pager-dir">Next &rarr;</span><span class="mf-pager-name">About the Builder</span></a>
-        </nav>
+            </div>
+        </div>
     </div>
 </section>
-
+</div></main>
 <a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <a class="to-bottom" href="#page-end" aria-label="Down to the bottom" title="Down to the bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
 <span id="page-end"></span>
+<script>
+// Pager (2 Dec 2026): on a screen at least 861 x 600 the sections below the hero
+// become pages. One wheel notch, arrow key or button press moves one page; a
+// page taller than the screen scrolls inside itself first. Smaller screens
+// are left alone (the normal long page).
+(function () {
+    var pager = document.getElementById('pager'), track = document.getElementById('pagerTrack');
+    if (!pager || !track) return;
+    var pages = [].slice.call(track.children), idx = 0, on = false, lockUntil = 0;
+    var up = document.querySelector('.to-top'), down = document.querySelector('.to-bottom');
+    var rail = document.createElement('nav');
+    rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Pages');
+    pages.forEach(function (pg, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', pg.dataset.title);
+        b.innerHTML = '<span>' + pg.dataset.title + '</span>';
+        b.addEventListener('click', function () { go(i); });
+        rail.appendChild(b);
+    });
+    document.body.appendChild(rail);
+    var mq = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+
+    function show() {
+        track.style.transform = on ? 'translateY(-' + (idx * 100) + '%)' : '';
+        document.body.classList.toggle('hero-off', on && idx > 0 && !!document.querySelector('.hero-wrap'));
+        [].forEach.call(rail.children, function (b, i) { b.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+        if (on) {
+            if (up) up.hidden = idx === 0;
+            if (down) down.hidden = idx === pages.length - 1;
+            pages.forEach(function (pg, i) { pg.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); if (i === idx) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
+        }
+    }
+    function go(i) {
+        idx = Math.max(0, Math.min(pages.length - 1, i));
+        if (on) pages[idx].scrollTop = 0;
+        show();
+        document.dispatchEvent(new CustomEvent('pagechange', { detail: idx }));
+    }
+    window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
+    function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    function sync() {
+        if (mq.matches === on) return;
+        on = mq.matches;
+        document.body.classList.toggle('paged', on);
+        if (!on) {
+            document.body.classList.remove('hero-off');
+            if (up) up.hidden = false;
+            if (down) down.hidden = false;
+            pages.forEach(function (pg) { pg.removeAttribute('aria-hidden'); pg.removeAttribute('inert'); });
+        }
+        show();
+    }
+    function overlayOpen() { return !!document.querySelector('.panel-backdrop.open'); }
+
+    window.addEventListener('wheel', function (e) {
+        if (!on || e.ctrlKey || overlayOpen()) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways: the row scrolls itself
+        var pg = pages[idx];
+        if (pg.scrollHeight > pg.clientHeight + 2) {                // a tall page scrolls first
+            var top = pg.scrollTop <= 0, bottom = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+            if ((e.deltaY < 0 && !top) || (e.deltaY > 0 && !bottom)) return;
+        }
+        e.preventDefault();
+        var now = Date.now();
+        if (now < lockUntil) { lockUntil = now + 140; return; }      // swallow a trackpad's tail
+        if (Math.abs(e.deltaY) < 4) return;
+        step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+        if (!on || e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+        var t = e.target, tag = t && t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        var k = e.key, pg = pages[idx];
+        var scrolls = pg.scrollHeight > pg.clientHeight + 2;
+        if (k === 'ArrowDown' || k === 'PageDown') {
+            if (scrolls && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(1);
+        } else if (k === 'ArrowUp' || k === 'PageUp') {
+            if (scrolls && pg.scrollTop > 0) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(-1);
+        } else if (k === 'Home') { e.preventDefault(); go(0); }
+        else if (k === 'End') { e.preventDefault(); go(pages.length - 1); }
+    });
+
+    if (up) up.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(-1); } });
+    if (down) down.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(1); } });
+
+    // Links to something on a page (#founder, #featured, ...) open that page.
+    function toHash(h) {
+        if (!on || !h || h.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(h.slice(1)));
+        var pg = el && el.closest('.pg');
+        if (!pg) return false;
+        go(pages.indexOf(pg)); return true;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && toHash(a.getAttribute('href'))) e.preventDefault();
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash); });
+
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    sync();
+    toHash(location.hash);
+})();
+</script>
+<script>
+// Five pages, one address each: /manifesto and /manifesto/<chapter>. Opening a chapter's
+// address starts on its page, and moving between pages keeps the address in step.
+(function () {
+    var slugs = ["/manifesto", "/manifesto/who-i-am", "/manifesto/what-im-building", "/manifesto/where-i-am", "/manifesto/whats-next"], titles = document.querySelectorAll('.pg');
+    var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '');
+    var start = Math.max(0, slugs.indexOf(path));
+    var count = document.createElement('div');
+    count.className = 'mfp-count';
+    document.body.appendChild(count);
+    document.addEventListener('pagechange', function (e) {
+        count.textContent = String(e.detail + 1).padStart(2, '0') + ' / ' + String(titles.length).padStart(2, '0');
+        try { history.replaceState(null, '', slugs[e.detail]); } catch (err) {}
+    });
+    var P = window.signalPager;
+    if (P) {
+        if (P.paged) P.go(start);
+        else { P.go(start); if (start) titles[start].scrollIntoView(); }
+    }
+})();
+</script>
 </body>
 </html>
