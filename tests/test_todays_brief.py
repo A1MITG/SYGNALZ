@@ -228,21 +228,20 @@ class TestBriefRoute(unittest.TestCase):
         self.assertIn('No stories yet', resp.get_data(as_text=True))
 
 
-class TestCloserButton(unittest.TestCase):
+class TestBriefLink(unittest.TestCase):
+    """The Builder's page ends with the builder; the brief is opened from the nav bar."""
 
     @classmethod
     def setUpClass(cls):
-        body = create_app().test_client().get('/').get_data(as_text=True)
-        start = body.index('<section class="closer">')
-        cls.closer = body[start:body.index('</section>', start)]
+        cls.body = create_app().test_client().get('/').get_data(as_text=True)
 
-    def test_one_button_opens_the_brief(self):
-        self.assertEqual(self.closer.count('class="btn'), 1)
-        self.assertIn('<a class="btn pri" href="/brief">Read Today\'s Brief</a>', self.closer)
+    def test_nav_opens_the_brief(self):
+        self.assertIn('<a class="link" href="/brief">Today\'s Brief</a>', self.body)
 
-    def test_dead_links_are_gone(self):
-        self.assertNotIn('href="#brief"', self.closer)
-        self.assertNotIn('Explore Signals', self.closer)
+    def test_no_closing_marketing_block(self):
+        self.assertNotIn('<section class="closer">', self.body)
+        self.assertNotIn('href="#brief"', self.body)
+        self.assertNotIn('Built for leaders who', self.body)
 
 
 class TestStaticDeploy(unittest.TestCase):
