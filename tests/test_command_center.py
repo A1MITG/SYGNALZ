@@ -162,7 +162,8 @@ class TestFounderSection(unittest.TestCase):
         """Renamed from "About the Founder" on 2026-09-24: the nav link and
         the section's eyebrow."""
         self.assertIn('href="#founder">About the Builder</a>', self.body)
-        self.assertIn('<p class="founder-eyebrow">About the Builder</p>', self.body)
+        self.assertIn('About the Builder</p>', self.body)
+        self.assertIn('<p class="founder-eyebrow">', self.body)
         self.assertNotIn('About the Founder', self.body)
 
     def test_shows_name_roles_and_statement(self):

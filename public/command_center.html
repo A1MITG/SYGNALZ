@@ -263,6 +263,7 @@ a { color: inherit; }
 .btn.sec { border: 1.5px solid var(--navy); color: var(--navy); }
 
 /* ---------- Animated Intelligence Engine icon system (14 engines) ---------- */
+.sec-ic { font-size: 24px; margin-right: 10px; vertical-align: -3px; letter-spacing: 0; }
 .icon-widget { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
 .icon-widget svg { width: 100%; height: 100%; overflow: visible; }
 @keyframes pulse-glow { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
@@ -984,6 +985,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
          the page's primary navigation was two scrolls down. All 14 tiles sit
          in one row that drifts on its own (startRibbonDrift). ===== -->
     <div id="engines" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🧭</span>
         <span class="eyebrow" style="font-size:13px;">Explore Intelligence Engines</span>
         <span class="engine-tools">
             <span>⭐ <b>Pin</b> · 👁 <b>Hide</b> · drag to reorder</span>
@@ -1203,6 +1205,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 <section class="pg" data-title="Featured Analysis"><div class="wrap">
     <!-- ===== Band 3: Featured Analysis — GCC, then Insurance, else the top global story ===== -->
     <div id="featured" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🎯</span>
         <span class="eyebrow" style="font-size:13px;">Featured Analysis</span>
     </div>
     <div id="featuredSlot"><!-- populated from _featured --></div>
@@ -1211,6 +1214,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 <section class="pg" data-title="People Movers"><div class="wrap">
     <!-- ===== Band 4: People Movers — who moved ===== -->
     <div id="movers" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🔄</span>
         <span class="eyebrow" style="font-size:13px;">People Movers</span>
         <span class="sub" id="moversCount"></span>
     </div>
@@ -1243,6 +1247,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 <section class="pg" data-title="Leaders on Record"><div class="wrap">
     <!-- ===== Band 6: Leaders on Record — in their own words ===== -->
     <div id="leaders" class="band-head">
+        <span class="icon-widget" aria-hidden="true" style="font-size:24px;">🎙️</span>
         <span class="eyebrow" style="font-size:13px;">Leaders on Record</span>
         <span class="sub" id="recordCount"></span>
     </div>
@@ -1259,7 +1264,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 <section class="pg" data-title="The Real Intelligence Engine">
 <section class="pipeline">
     <div class="wrap">
-        <h2>The Real Intelligence Engine</h2>
+        <h2><span class="sec-ic" aria-hidden="true">⚙️</span>The Real Intelligence Engine</h2>
         <div class="pipe-row">
             <div class="pipe-step"><div class="pipe-icon">📡</div><p>Trusted Sources</p></div>
             <div class="pipe-arrow">→</div>
@@ -1304,7 +1309,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     <div class="mf-hero">
         <img class="manifesto-bg" src="./img/manifesto-bg.jpg" alt="" loading="lazy" decoding="async">
         <div class="wrap">
-            <p class="mf-eyebrow">The Builder&rsquo;s Manifesto</p>
+            <p class="mf-eyebrow"><span class="sec-ic" aria-hidden="true">✍️</span>The Builder&rsquo;s Manifesto</p>
             <h2 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h2>
         </div>
     </div>
@@ -1322,7 +1327,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
 <section class="pg pg-founder" data-title="About the Builder">
 <section class="founder" id="founder">
     <div class="wrap">
-        <p class="founder-eyebrow">About the Builder</p>
+        <p class="founder-eyebrow"><span class="sec-ic" aria-hidden="true">👤</span>About the Builder</p>
         <div class="founder-grid">
             <figure class="founder-portrait">
                 <img src="./img/founder.jpg"

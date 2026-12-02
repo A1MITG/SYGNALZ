@@ -40,7 +40,7 @@ def intro_section(img_prefix):
     <div class="mf-hero">
         <img class="manifesto-bg" src="{img_prefix}manifesto-bg.jpg" alt="" loading="lazy" decoding="async">
         <div class="wrap">
-            <p class="mf-eyebrow">The Builder&rsquo;s Manifesto</p>
+            <p class="mf-eyebrow"><span class="sec-ic" aria-hidden="true">✍️</span>The Builder&rsquo;s Manifesto</p>
             <h2 class="mf-title">Hands-on.<br><span class="away">Hands-off.</span><br>Hands-on again.</h2>
         </div>
     </div>

@@ -216,7 +216,7 @@ class TestBriefRoute(unittest.TestCase):
             resp = self.client.get('/brief')
         self.assertEqual(resp.status_code, 200)
         body = resp.get_data(as_text=True)
-        self.assertIn('<h2>Insurance &amp; Financial Services<span>1 of 1</span></h2>', body)
+        self.assertIn('Insurance &amp; Financial Services<span class="n">1 of 1</span></h2>', body)
         self.assertIn('href="https://www.insurancejournal.com/news/solvency"', body)
         self.assertIn('Regulators set out new solvency rules for insurers writing global business.', body)
         self.assertIn('Thursday, 24 September 2026', body)

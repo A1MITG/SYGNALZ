@@ -70,7 +70,9 @@ body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden
 body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
 body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 22px 0 56px; border-bottom: 0; scrollbar-width: thin; }
 body.paged .pg h2 { font-size: 13px; margin-bottom: 8px; padding: 8px 0 10px; display: flex; gap: 12px; align-items: baseline; position: sticky; top: -22px; background: var(--paper); z-index: 2; }
-body.paged .pg h2 span { margin-left: auto; font-weight: 400; color: var(--slate-light); letter-spacing: .08em; }
+h2 .ic { font-size: 18px; letter-spacing: 0; margin-right: 8px; vertical-align: -2px; }
+body.paged .pg h2 .ic { font-size: 24px; margin-right: 2px; }
+body.paged .pg h2 .n { margin-left: auto; font-weight: 400; color: var(--slate-light); letter-spacing: .08em; }
 body.paged .pg li { margin-bottom: 18px; }
 body.paged .pg li a { font-size: 19px; }
 body.paged .pg footer { margin-top: 28px; }
@@ -110,10 +112,11 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
             {%- if sections %}{% if updated %} · {% endif %}{{ total }} {{ "story" if total == 1 else "stories" }} across {{ sections|length }} {{ "area" if sections|length == 1 else "areas" }} · headlines link to the original reporting{% endif -%}
         </p>
     </header>
+{% set icons = {"Global Affairs": "🌍", "Economy, Business & Markets": "📈", "AI, Technology & Innovation": "🤖", "GCC & Enterprise Technology": "🏢", "Insurance & Financial Services": "🛡️", "Banking": "🏦", "Manufacturing": "🏭", "Energy": "⚡", "Defence": "🎖️", "Cyber Intelligence": "🔒", "Supply Chain": "🚢", "Healthcare": "🩺", "Telecom & Digital Infrastructure": "📡", "Climate & Sustainability": "🌱"} %}
 {% if sections %}<div class="pager" id="pager"><div class="pager-track" id="pagerTrack">{% endif %}
 {% for section in sections %}
     <section class="pg" data-title="{{ section.name }}">
-        <h2>{{ section.name }}<span>{{ loop.index }} of {{ sections|length }}</span></h2>
+        <h2>{% if icons.get(section.name) %}<span class="ic" aria-hidden="true">{{ icons[section.name] }}</span>{% endif %}{{ section.name }}<span class="n">{{ loop.index }} of {{ sections|length }}</span></h2>
         <ol>
 {% for item in section["items"] %}
             <li><a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a> <span class="src">{{ item.source }}</span>{% if item.summary %}<br><span class="sum">{{ item.summary }}</span>{% endif %}</li>

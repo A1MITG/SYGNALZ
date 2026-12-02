@@ -70,7 +70,9 @@ body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden
 body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
 body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 22px 0 56px; border-bottom: 0; scrollbar-width: thin; }
 body.paged .pg h2 { font-size: 13px; margin-bottom: 8px; padding: 8px 0 10px; display: flex; gap: 12px; align-items: baseline; position: sticky; top: -22px; background: var(--paper); z-index: 2; }
-body.paged .pg h2 span { margin-left: auto; font-weight: 400; color: var(--slate-light); letter-spacing: .08em; }
+h2 .ic { font-size: 18px; letter-spacing: 0; margin-right: 8px; vertical-align: -2px; }
+body.paged .pg h2 .ic { font-size: 24px; margin-right: 2px; }
+body.paged .pg h2 .n { margin-left: auto; font-weight: 400; color: var(--slate-light); letter-spacing: .08em; }
 body.paged .pg li { margin-bottom: 18px; }
 body.paged .pg li a { font-size: 19px; }
 body.paged .pg footer { margin-top: 28px; }
@@ -107,10 +109,11 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
         <h1>Wednesday, 2 December 2026</h1>
         <p class="dateline">Updated 21:07 IST · 70 stories across 14 areas · headlines link to the original reporting</p>
     </header>
+
 <div class="pager" id="pager"><div class="pager-track" id="pagerTrack">
 
     <section class="pg" data-title="Global Affairs">
-        <h2>Global Affairs<span>1 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🌍</span>Global Affairs<span class="n">1 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.aljazeera.com/news/2026/12/2/rubio-warns-of-growing-russia-ukraine-war-spillover-threats?traffic_source=rss" target="_blank" rel="noopener">Rubio warns of growing Russia-Ukraine war spillover threats</a> <span class="src">aljazeera.com</span><br><span class="sum">The US secretary of state says at NATO meeting that any broader conflict would pose &#39;almost unimaginable&#39; dangers.</span></li>
@@ -128,7 +131,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Economy, Business &amp; Markets">
-        <h2>Economy, Business &amp; Markets<span>2 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">📈</span>Economy, Business &amp; Markets<span class="n">2 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.businessinsurance.com/mergers-and-acquisitions-poised-to-pick-up-in-2027-wtw/" target="_blank" rel="noopener">Mergers and acquisitions poised to pick up in 2027: WTW</a> <span class="src">businessinsurance.com</span><br><span class="sum">Higher interest rates, fewer regulatory hurdles, artificial intelligence adoption and active private equity participation are expected to spur mergers and acquisitions…</span></li>
@@ -146,7 +149,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="AI, Technology &amp; Innovation">
-        <h2>AI, Technology &amp; Innovation<span>3 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🤖</span>AI, Technology &amp; Innovation<span class="n">3 of 14</span></h2>
         <ol>
 
             <li><a href="https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-eyes-sb-energy-data-center-for-jalapeno-ai-chips/articleshow/136356210.cms" target="_blank" rel="noopener">OpenAI eyes SB Energy data center for &#39;Jalapeno&#39; AI chips</a> <span class="src">economictimes.indiatimes.com</span><br><span class="sum">OpenAI is in talks with SB Energy to install about 300 megawatts of the AI company&#39;s custom-designed Jalapeno chips in a data center it will lease from the…</span></li>
@@ -164,7 +167,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="India GCCs &amp; Enterprise Technology">
-        <h2>India GCCs &amp; Enterprise Technology<span>4 of 14</span></h2>
+        <h2>India GCCs &amp; Enterprise Technology<span class="n">4 of 14</span></h2>
         <ol>
 
             <li><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNQURpSzlPU1J4NEZjeW40UnJNa0tIT3dJRlFRLVZ5dzRjR1lrMFduQkw5NW1kaTRiOXRuNlZfaFRCZ3dtN2xkbGkwRWpKa0REdjFuSk82dm0yY2kwcnlJZTZuYmZUOUt6Um4tTi10MzVZV1RWWFdNeFJxXzdCOHhFaDd0ZGZRZjFxQ0xfRkZvbkxKVlpLR1RTX2hyNS1YWldSQWNxMWt3akI1V2JjMzNuRUFnWGcybzdiakhub2xyZkd3YlYtWThHYmpBcDdNd9IB0wFBVV95cUxPS3dVWnhEZ3FubVp1aHgzc0stTmtrRWIycTlzaTJvU0liQ3Y2YkpaUXBoTFNqQ1JwRmZISHIxcmRLUEN1S1VHS280akRralJqOTVyeVNmc0dZWEFRX1RRcWhBWXlZXzZMQTlxLXZvNGVDaWU3aUJWUU5zYVNnZTNqVHhjdjkweDl0VmEyTlk2ekJ4STY5SW9ZcjZpM1ZJUjFPaHhXS29DZk92VWViN3NsTDBhSWpWXzBDY0cydUpCZ3lvRWJkWXhJcUhZOUdLLUx5cG1B?oc=5" target="_blank" rel="noopener">India to add 1 million jobs, 800 global capability centres by 2030: Report</a> <span class="src">news.google.com</span></li>
@@ -182,7 +185,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Insurance &amp; Financial Services">
-        <h2>Insurance &amp; Financial Services<span>5 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🛡️</span>Insurance &amp; Financial Services<span class="n">5 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.reinsurancene.ws/safepoint-secures-250m-in-additional-reinsurance-protection-via-nature-coast-re-cat-bond/" target="_blank" rel="noopener">Safepoint secures $250m in additional reinsurance protection via Nature Coast Re cat bond</a> <span class="src">reinsurancene.ws</span></li>
@@ -200,7 +203,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Banking">
-        <h2>Banking<span>6 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🏦</span>Banking<span class="n">6 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.livemint.com/companies/news/sharp-correction-in-yellow-metal-prices-compels-tata-capital-to-opt-for-cautious-approach-on-gold-loan-push-details-11796192211606.html" target="_blank" rel="noopener">Tata Capital to take cautious approach to gold loan business amid falling prices: Report</a> <span class="src">livemint.com</span><br><span class="sum">Tata Capital plans to expand its gold loan business but is adopting a cautious approach amid falling gold prices and tighter regulatory scrutiny.</span></li>
@@ -218,7 +221,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Manufacturing">
-        <h2>Manufacturing<span>7 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🏭</span>Manufacturing<span class="n">7 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.thehindubusinessline.com/info-tech/nvidia-expands-us-manufacturing-with-tsmc-foxconn-wistron-targets-over-300000-jobs/article71768411.ece" target="_blank" rel="noopener">Nvidia expands US manufacturing with TSMC, Foxconn, Wistron; targets over 300,000 jobs</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">The expansion includes TSMC, Foxconn, Wistron, Micron, TI, Amkor, Corning, and Lumentum, investing in or expanding US semiconductor and computing infrastructure</span></li>
@@ -236,7 +239,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Energy">
-        <h2>Energy<span>8 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">⚡</span>Energy<span class="n">8 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.thehindubusinessline.com/companies/bpcl-in-talks-to-sell-20-stake-in-new-southern-india-refinery-to-saudi-aramco-source-says/article71765596.ece" target="_blank" rel="noopener">BPCL in talks to sell 20% stake in new Southern India refinery to Saudi Aramco, source says</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">BPCL plans to keep 60% of the project and sell up to 30% to overseas investors</span></li>
@@ -254,7 +257,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Defence">
-        <h2>Defence<span>9 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🎖️</span>Defence<span class="n">9 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.livemint.com/companies/news/elon-musk-s-spacex-out-of-key-golden-dome-contest-why-was-it-dropped-what-threatens-trump-s-185b-missile-shield-11796138644409.html" target="_blank" rel="noopener">Elon Musk’s SpaceX out of key Golden Dome contest: Why was it dropped? What threatens Trump’s $185B missile shield</a> <span class="src">livemint.com</span><br><span class="sum">SpaceX, Turion Space and General Dynamics Mission Systems, are among the eliminated firms from Pentagon&#39;s competition.</span></li>
@@ -272,7 +275,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Cyber Intelligence">
-        <h2>Cyber Intelligence<span>10 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🔒</span>Cyber Intelligence<span class="n">10 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.scmp.com/business/banking-finance/article/3376605/hong-kong-urges-public-adopt-zero-trust-mindset-after-huge-personal-data-leak" target="_blank" rel="noopener">Hong Kong urges public to adopt ‘zero-trust’ mindset after huge personal data leak</a> <span class="src">scmp.com</span><br><span class="sum">Hong Kong’s major financial regulators have issued a joint statement urging the public to beware of potential scams, after at least seven major insurance firms in the…</span></li>
@@ -290,7 +293,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Supply Chain">
-        <h2>Supply Chain<span>11 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🚢</span>Supply Chain<span class="n">11 of 14</span></h2>
         <ol>
 
             <li><a href="https://theloadstar.com/back-and-forth-air-and-sea-supply-chain-sentiment/" target="_blank" rel="noopener">Back and forth: air and sea supply chain sentiment</a> <span class="src">theloadstar.com</span><br><span class="sum">Scarce capacity is holding up air and ocean freight rates, and tariffs that reroute trade rather than shrink it are adding to the support – here are all the moving parts…</span></li>
@@ -308,7 +311,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Healthcare">
-        <h2>Healthcare<span>12 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🩺</span>Healthcare<span class="n">12 of 14</span></h2>
         <ol>
 
             <li><a href="https://economictimes.indiatimes.com/markets/stocks/news/new-betsjefferies-spots-5-pharma-stockswithstrong-turnaround-potential/articleshow/136373892.cms" target="_blank" rel="noopener">New bets? Jefferies spots 5 pharma stocks with strong turnaround potential</a> <span class="src">economictimes.indiatimes.com</span><br><span class="sum">Global brokerage Jefferies has identified five Indian pharmaceutical and contract development and manufacturing organisation (CDMO) stocks that could see an improvement…</span></li>
@@ -326,7 +329,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Telecom &amp; Digital Infrastructure">
-        <h2>Telecom &amp; Digital Infrastructure<span>13 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">📡</span>Telecom &amp; Digital Infrastructure<span class="n">13 of 14</span></h2>
         <ol>
 
             <li><a href="https://telecom.economictimes.indiatimes.com/news/industry/airtel-jio-drive-indias-wireless-user-additions-in-october-trai/136370300" target="_blank" rel="noopener">Airtel, Jio drive India’s wireless user additions in October: TRAI</a> <span class="src">telecom.economictimes.indiatimes.com</span><br><span class="sum">Jio’s visitor location register (VLR) subscribers – or active subscriber count – stood the highest at 507.89 million, followed by Airtel (489.09 million), Vi (169.08…</span></li>
@@ -344,7 +347,7 @@ body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; tra
     </section>
 
     <section class="pg" data-title="Climate &amp; Sustainability">
-        <h2>Climate &amp; Sustainability<span>14 of 14</span></h2>
+        <h2><span class="ic" aria-hidden="true">🌱</span>Climate &amp; Sustainability<span class="n">14 of 14</span></h2>
         <ol>
 
             <li><a href="https://www.insurancejournal.com/news/international/2026/12/02/894223.htm" target="_blank" rel="noopener">Global Warming Reached 2C in November With El Niño Spiking Heat</a> <span class="src">insurancejournal.com</span><br><span class="sum">November was the first month with temperatures 2C hotter than before global warming began — a crucial climate change threshold — according to data published by the…</span></li>
