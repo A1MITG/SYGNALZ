@@ -945,7 +945,6 @@ body { background: var(--navy); }
 body.paged { background: var(--navy); }
 body.paged .pager { background: var(--navy); }
 /* Same top offset and same column on every page; the content starts at one height whatever its length. */
-body.paged .mfp > .wrap { margin-block: 0; padding-top: clamp(32px, 15vh, 140px); padding-bottom: 40px; }
 body.paged .pg-rail button::before { border-color: rgba(255,255,255,.5); }
 body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; border-color: #9fc1ff; }
 @media (max-width: 860px) {
@@ -956,6 +955,30 @@ body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; b
     .mfp-count { display: none; }
 }
 @media print { .mfp-count { display: none; } }
+
+/* One story, five chapters (2 Dec 2026): a thread along the foot joins the chapters, past ones lit,
+   and every page ends by pointing to the next. Content sits in the middle of the page, not hard under the nav. */
+.mfp-thread { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 0; padding: 8px 16px; border-radius: 999px; background: rgba(11,21,36,.72); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,.12); }
+.mfp-thread a { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.5); font: 11px var(--mono); letter-spacing: .14em; text-decoration: none; padding: 4px 2px; }
+.mfp-thread a i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; transition: all .3s; }
+.mfp-thread a span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; transition: max-width .35s, opacity .3s; }
+.mfp-thread a.on { color: #cfe0ff; }
+.mfp-thread a.on i { background: #9fc1ff; border-color: #9fc1ff; box-shadow: 0 0 0 4px rgba(159,193,255,.18); }
+.mfp-thread a.on span { max-width: 190px; opacity: 1; }
+.mfp-thread a.past { color: #9fc1ff; }
+.mfp-thread a.past i { background: #9fc1ff; }
+.mfp-thread b { display: block; width: 26px; height: 1.5px; margin: 0 8px; background: rgba(255,255,255,.22); transition: background .3s; }
+.mfp-thread b.past { background: #9fc1ff; }
+.mfp-next { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; color: #9fc1ff; font: 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(159,193,255,.35); padding-bottom: 4px; }
+.mfp-next:hover { color: #fff; border-color: #fff; }
+.mfp-intro-next { display: flex; width: fit-content; margin-left: 220px; }
+body.paged .pg.mfp > .wrap { opacity: .3; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+body.paged .pg.mfp.cur > .wrap { opacity: 1; transform: none; }
+body.paged .mfp > .wrap { margin-block: auto; padding-top: clamp(24px, 6vh, 80px); padding-bottom: clamp(70px, 10vh, 100px); }
+body.paged .mfp { display: flex; }
+body.paged .mfp > .wrap { width: 100%; }
+@media (max-width: 860px) { .mfp-thread { display: none; } .mfp-intro-next { margin-left: 0; } body.paged .pg.mfp > .wrap { opacity: 1; transform: none; } }
+@media print { .mfp-thread { display: none; } }
 </style>
 </head>
 <body>
@@ -1183,11 +1206,42 @@ body.paged .pg-rail button[aria-current="true"]::before { background: #9fc1ff; b
     var count = document.createElement('div');
     count.className = 'mfp-count';
     document.body.appendChild(count);
+    var names = ["Hands-on", "Who I am", "What I\u2019m building", "Where I am", "What\u2019s next"], P = window.signalPager;
+    // The thread along the foot: one node per chapter, past ones lit, the current one named.
+    var thread = document.createElement('nav');
+    thread.className = 'mfp-thread';
+    thread.setAttribute('aria-label', 'Manifesto chapters');
+    names.forEach(function (n, i) {
+        if (i) { var b = document.createElement('b'); thread.appendChild(b); }
+        var a = document.createElement('a');
+        a.href = slugs[i];
+        a.innerHTML = '<i></i><span>' + n + '</span>';
+        a.addEventListener('click', function (ev) { if (P && P.paged) { ev.preventDefault(); P.go(i); } });
+        thread.appendChild(a);
+    });
+    document.body.appendChild(thread);
+    // Every page ends by pointing to the next one, so the five read as one story.
+    titles.forEach(function (pg, i) {
+        if (i >= titles.length - 1) return;
+        var a = document.createElement('a');
+        a.className = 'mfp-next' + (i ? '' : ' mfp-intro-next');
+        a.href = slugs[i + 1];
+        a.textContent = 'Next · ' + names[i + 1] + ' →';
+        a.addEventListener('click', function (ev) { if (P && P.paged) { ev.preventDefault(); P.go(i + 1); } });
+        var host = pg.querySelector('.mf-text') || pg.querySelector('.mfp-grid');
+        host.parentNode.insertBefore(a, host.nextSibling);
+    });
+    function mark(i) {
+        titles.forEach(function (pg, k) { pg.classList.toggle('cur', k === i); });
+        thread.querySelectorAll('a').forEach(function (a, k) { a.classList.toggle('on', k === i); a.classList.toggle('past', k < i); });
+        thread.querySelectorAll('b').forEach(function (b, k) { b.classList.toggle('past', k < i); });
+    }
     document.addEventListener('pagechange', function (e) {
         count.textContent = String(e.detail + 1).padStart(2, '0') + ' / ' + String(titles.length).padStart(2, '0');
+        mark(e.detail);
         try { history.replaceState(null, '', slugs[e.detail]); } catch (err) {}
     });
-    var P = window.signalPager;
+    mark(start);
     if (P) {
         if (P.paged) P.go(start);
         else { P.go(start); if (start) titles[start].scrollIntoView(); }
