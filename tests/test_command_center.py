@@ -287,23 +287,24 @@ class TestManifestoPages(unittest.TestCase):
         cls.source = manifesto_pages.SOURCE.read_text(encoding='utf-8')
         cls.pages = manifesto_pages.render_pages(cls.source)
 
-    def test_intro_plus_one_page_per_chapter(self):
+    def test_five_identical_pages_at_every_address(self):
         self.assertEqual(set(self.pages), {'manifesto.html'} | {f"manifesto/{c['slug']}.html" for c in self.chapters})
         self.assertEqual(len(self.chapters), 4)
+        for page in self.pages.values():
+            self.assertEqual(page.count('class="pg mfp"'), 5)
+            self.assertEqual(page.count('class="mfp-grid"'), 5)
 
     def test_main_page_section_matches_the_generator(self):
         self.assertIn(self.mp.intro_section('./img/'), self.source)
 
-    def test_every_chapter_keeps_its_text_and_links_on(self):
+    def test_every_chapter_keeps_its_text(self):
+        page = self.pages['manifesto.html']
         for i, c in enumerate(self.chapters):
-            page = self.pages[f"manifesto/{c['slug']}.html"]
             self.assertIn(c['lead'], page)
             self.assertIn(c['body'].strip(), page)
-            self.assertEqual(page.count('class="mf-chapter"'), 1)
-            self.assertIn('href="/manifesto"', page)
-            last = i == len(self.chapters) - 1
-            self.assertEqual('class="mf-mantra"' in page, last, 'the closing line sits on the last chapter')
-            self.assertEqual('href="/manifesto/%s"' % self.chapters[i + 1]['slug'] in page if not last else True, True)
+            self.assertIn('<b>%s</b>' % c['num'], page)
+        self.assertEqual(page.count('class="mf-mantra"'), 1, 'the closing line sits once, on the last page')
+        self.assertIn('Hands-on again.', page)
 
     def test_published_pages_are_current(self):
         for rel, html in self.pages.items():
