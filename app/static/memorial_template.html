@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Memoriam | Signal</title>
+<meta name="robots" content="noindex">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #111418; color: #e9e6df; }
+.top { padding: 22px max(16px, 4vw) 10px; }
+.top a { color: #a9a59b; font: 600 11px Consolas, monospace; letter-spacing: .14em; text-decoration: none; }
+h1 { font: 400 30px/1.15 Georgia, serif; margin: 12px 0 6px; }
+.top p { color: #a9a59b; font-size: 14px; }
+main { flex: 1; display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows, 1), minmax(0, 1fr)); gap: 18px; padding: 10px max(16px, 3vw) 28px; }
+.card { display: flex; flex-direction: column; justify-content: center; text-align: center; align-items: center; background: #181c22; border: 1px solid #2a2f36; border-radius: 10px; padding: clamp(16px, 3vh, 36px) clamp(16px, 2vw, 32px); scroll-margin-top: 16px; overflow: auto; }
+.card:target { border-color: #7d9a7a; }
+.card h2 { font: 400 clamp(24px, calc(6vh / var(--rows, 1) + 18px), 46px)/1.15 Georgia, serif; }
+.card .wiki { display: inline-block; margin-top: 14px; padding: 7px 14px; border: 1px solid #7d9a7a; border-radius: 999px; color: #e9e6df; font-size: 13px; text-decoration: none; }
+.card .wiki:hover { background: #7d9a7a33; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; grid-template-rows: none; } }
+.life { font-size: 12px; color: #a9a59b; margin-top: 4px; }
+.desc { font-size: 13px; color: #cfd6c8; margin-top: 8px; }
+.tribute { font-size: 14px; line-height: 1.55; margin-top: 12px; }
+blockquote { font-style: italic; font-size: 14px; line-height: 1.5; margin-top: 12px; padding-left: 12px; border-left: 2px solid #7d9a7a; }
+blockquote cite { display: block; font-style: normal; font-size: 12px; color: #a9a59b; margin-top: 4px; }
+.src { font-size: 12px; color: #a9a59b; margin-top: 14px; }
+.src a { color: #cfd6c8; }
+</style>
+</head>
+<body>
+<div class="top"><a href="/">SIGNAL</a><h1>In Memoriam</h1><p>People the world has lost, each reported by at least two news outlets.</p></div>
+<main style="<!--GRID-->">
+<!--CARDS-->
+</main>
+</body>
+</html>
