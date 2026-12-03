@@ -980,18 +980,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
 @media (prefers-reduced-motion: reduce) { .mb-run { animation: none; } .mb-view { overflow-x: auto; } }
 .memorial .m-test { display: inline-block; font-size: 10px; letter-spacing: .08em; color: #f5a623; border: 1px solid #f5a623; border-radius: 3px; padding: 0 5px; margin-left: 6px; }
 .memorial .m-x { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); background: #111418; border: 0; color: #a9a59b; font-size: 20px; cursor: pointer; padding: 2px 8px; }
-.m-tick { display: none; background: #181c22; color: #cfd6c8; border-bottom: 1px solid #2a2f36; font-size: 12.5px; overflow: hidden; white-space: nowrap; }
-.m-tick.on { display: flex; align-items: center; }
-.m-tick .m-label { flex: none; padding: 8px 12px; font: 600 10.5px Consolas, monospace; letter-spacing: .12em; color: #a9a59b; border-right: 1px solid #2a2f36; text-decoration: none; }
-.m-tick .m-view { overflow: hidden; flex: 1; }
-.m-tick .m-run { display: inline-block; padding: 8px 0; animation: m-scroll 40s linear infinite; }
-.m-tick:hover .m-run, .m-tick:focus-within .m-run { animation-play-state: paused; }
-.m-tick a.m-item { color: inherit; text-decoration: none; margin-right: 36px; }
-.m-tick a.m-item:hover { text-decoration: underline; }
-.m-tick b { font-weight: 600; color: #e9e6df; }
-@keyframes m-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .m-tick .m-run { animation: none; } .m-tick .m-view { overflow-x: auto; } }
-body.paged #memorial, body.paged #memTick { flex: none; }
+body.paged #memorial { flex: none; }
 </style>
 <!-- Vercel Web Analytics: anonymous page views (no cookies). Enabled in the
      Vercel project's Analytics tab; the script is served by Vercel itself. -->
@@ -1006,7 +995,6 @@ body.paged #memorial, body.paged #memTick { flex: none; }
 <body>
 
 <div class="memorial" id="memorial" role="region" aria-label="In memoriam"></div>
-<div class="m-tick" id="memTick" role="region" aria-label="Remembered"></div>
 
 <div class="nav-wrap" id="navWrap">
     <nav class="nav">
@@ -1887,7 +1875,7 @@ body.paged #memorial, body.paged #memTick { flex: none; }
         if (!m || !m.active || !m.people || !m.people.length) return;
         const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         const link = document.getElementById('memLink'); if (link) link.hidden = false;
-        const bl = m.banner || [], el = document.getElementById('memorial');
+        const bl = m.people || [], el = document.getElementById('memorial');
         const sig = bl.map(x => x.name).join('|');
         let closed = false;
         try { closed = sessionStorage.getItem('memorial-closed') === sig; } catch (e) {}
@@ -1902,10 +1890,6 @@ body.paged #memorial, body.paged #memTick { flex: none; }
             el.classList.add('on');
             el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', sig); } catch (e) {} };
         }
-        const items = m.people.map(p => '<a class="m-item" href="/memorial#' + esc(p.slug) + '"><b>' + esc(p.name) + '</b> (' + esc(p.born) + '\u2013' + esc(p.died) + '): ' + esc(p.tribute) + '</a>').join('');
-        const tick = document.getElementById('memTick');
-        tick.innerHTML = '<a class="m-label" href="/memorial">REMEMBERED</a><div class="m-view"><div class="m-run">' + items + items + '</div></div>';
-        tick.classList.add('on');
     }).catch(() => {});
 
     // ---------- Live data load: fetch real classified articles, then build the ticker + tile headlines ----------
