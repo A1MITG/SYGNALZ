@@ -127,3 +127,14 @@ def test_name_is_carried_for_24_hours_then_drops():
     assert memorial.build(date(2026, 12, 3), {"entries": [e]})["active"] is True
     assert memorial.build(date(2026, 12, 4), {"entries": [e]})["active"] is True
     assert memorial.build(date(2026, 12, 5), {"entries": [e]}) == {"active": False}
+
+
+def test_grid_fills_the_page_by_count():
+    assert [memorial.grid(n) for n in (1, 2, 3, 4, 5, 6, 9, 10)] == [(1, 1), (2, 1), (3, 1), (2, 2), (3, 2), (3, 2), (3, 3), (4, 3)]
+
+
+def test_page_has_grid_and_wikipedia_link():
+    out = run(entry(wiki="https://en.wikipedia.org/wiki/Sample_Person"))
+    page = memorial.render(out)
+    assert "--cols:1;--rows:1" in page and 'href="https://en.wikipedia.org/wiki/Sample_Person"' in page
+    assert "en.wikipedia.org/wiki/Sample_Person" in memorial.render(run(entry()))

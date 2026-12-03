@@ -1875,7 +1875,7 @@ body.paged #memorial { flex: none; }
     fetch('./memorial.json').then(r => r.ok ? r.json() : null).then(m => {
         if (!m || !m.active || !m.people) return;
         const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        m.people = m.people.filter(p => !p.until || p.until >= today);   // a name drops off by itself after its week, even between builds
+        m.people = m.people.filter(p => !p.until || (p.until.indexOf('T') > 0 ? Date.parse(p.until) >= Date.now() : p.until >= today));   // a name drops off by itself after its week, even between builds
         if (!m.people.length) return;
         const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         const link = document.getElementById('memLink'); if (link) link.hidden = false;

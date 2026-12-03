@@ -104,3 +104,12 @@ def test_hand_entry_is_not_repeated():
                                         {"outlet": "B", "url": "https://b.example/y", "headline": "Michael Caine dies"}]}
     out = memorial.build(TODAY, {"entries": [hand]}, auto=candidate(), allow_auto=True)
     assert [p["name"] for p in out["people"]] == ["Sir Michael Caine"]
+
+
+def test_runs_24_hours_from_pickup_not_to_midnight():
+    cand = candidate()
+    assert cand[0]["picked_up"].startswith("2026-12-02T20:00")
+    inside = datetime(2026, 12, 3, 19, 59, tzinfo=timezone.utc)
+    outside = datetime(2026, 12, 3, 20, 1, tzinfo=timezone.utc)
+    assert memorial.build(cfg={"entries": []}, auto=cand, allow_auto=True, now=inside)["people"][0]["until"] == "2026-12-03T20:00:00Z"
+    assert memorial.build(cfg={"entries": []}, auto=cand, allow_auto=True, now=outside) == {"active": False}

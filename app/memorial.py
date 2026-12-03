@@ -11,8 +11,8 @@ import json
 import logging
 import os
 import pathlib
-from datetime import date, timedelta
-from urllib.parse import urlsplit
+from datetime import date, datetime, timedelta, timezone
+from urllib.parse import quote as urlquote, urlsplit
 
 import yaml
 
@@ -53,7 +53,25 @@ def _window(entry, ticker_days):
     return start, _day(entry.get("end"), start and start + timedelta(days=ticker_days))
 
 
-def check(entry, min_sources, today, allow_placeholder=False, ticker_days=1):
+def _picked_up(entry):
+    """When the news was picked up (ISO datetime with offset, e.g. the first outlet's report
+    time), or None. A name with this runs 24 hours from that moment, not to midnight."""
+    raw = entry.get("picked_up")
+    if not raw:
+        return None
+    t = raw if isinstance(raw, datetime) else datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def _expires(entry, ticker_days):
+    """(until, is_datetime): the exact moment for picked_up names, else the end date."""
+    t = _picked_up(entry)
+    if t:
+        return (t + timedelta(hours=24)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), True
+    return _window(entry, ticker_days)[1].isoformat(), False
+
+
+def check(entry, min_sources, today, allow_placeholder=False, ticker_days=1, now=None):
     """Why this entry may not show, or "" if it may."""
     name = (entry.get("name") or "").strip()
     if not name:
@@ -63,13 +81,19 @@ def check(entry, min_sources, today, allow_placeholder=False, ticker_days=1):
     if entry.get("placeholder") and not allow_placeholder:
         return "placeholder entry, test site only"
     try:
+        picked = _picked_up(entry)
         start, end = _window(entry, ticker_days)
     except ValueError:
-        return "start/end is not a date"
-    if not start or not end:
-        return "no start date"
-    if not start <= today <= end:
-        return f"outside {start} to {end}"
+        return "start/end/picked_up is not a date"
+    if picked:
+        now = now or datetime.now(timezone.utc)
+        if not picked <= now <= picked + timedelta(hours=24):
+            return f"more than 24 hours since it was picked up ({picked.isoformat()})"
+    else:
+        if not start or not end:
+            return "no start date"
+        if not start <= today <= end:
+            return f"outside {start} to {end}"
     if not entry.get("born") or not entry.get("died"):
         return "needs a birth year and a year of death (born: 1930, died: 2026)"
     if not (entry.get("tribute") or "").strip():
@@ -107,7 +131,8 @@ def _person(entry, today, ticker_days=1):
         "quote_source": str(entry.get("quote_source") or "").strip(),
         "placeholder": bool(entry.get("placeholder")),
         "auto": bool(entry.get("auto")),
-        "until": _window(entry, ticker_days)[1].isoformat(),
+        "until": _expires(entry, ticker_days)[0],
+        "wiki": str(entry.get("wiki") or ""),
         "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
         "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
     }
@@ -128,8 +153,9 @@ def load_auto(path=None):
         return []
 
 
-def build(today=None, cfg=None, allow_placeholder=None, auto=None, allow_auto=None):
-    today = today or date.today()
+def build(today=None, cfg=None, allow_placeholder=None, auto=None, allow_auto=None, now=None):
+    now = now or (datetime.combine(today, datetime.min.time(), timezone.utc) + timedelta(hours=12) if today else datetime.now(timezone.utc))
+    today = today or now.date()
     cfg = load() if cfg is None else cfg
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
@@ -148,7 +174,7 @@ def build(today=None, cfg=None, allow_placeholder=None, auto=None, allow_auto=No
             entries.append(cand)
     people = []
     for entry in entries:
-        why = check(entry, minimum, today, allow_placeholder, days)
+        why = check(entry, minimum, today, allow_placeholder, days, now)
         if why:
             if entry.get("active") is True:
                 print(f"memorial: {entry.get('name')} not shown: {why}")
@@ -164,6 +190,13 @@ def _life(p):
     return f"{p['born']}\u2013{p['died']}"
 
 
+def grid(n):
+    """(columns, rows) that fill the page: 1 name full page, 2 side by side, 3 in a row,
+    4 as two rows of two, then three across."""
+    cols = n if n <= 3 else 2 if n == 4 else 3 if n <= 9 else 4
+    return cols, -(-n // cols)
+
+
 def render(data, template=None):
     """The /memorial page: one card per person, every string escaped."""
     esc = html.escape
@@ -173,10 +206,13 @@ def render(data, template=None):
                  if p["quote"] else "")
         links = " · ".join(f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["outlet"])}</a>'
                            for s in p["sources"])
+        wiki = p.get("wiki") or "https://en.wikipedia.org/wiki/" + urlquote(p["name"].replace(" ", "_"))
         cards.append(
             f'<article class="card" id="{esc(p["slug"])}"><h2>{esc(p["name"])}</h2>'
             f'<p class="life">{esc(_life(p))}</p><p class="desc">{esc(p["description"])}</p>'
             f'<p class="tribute">{esc(p["tribute"])}</p>{quote}'
+            f'<a class="wiki" href="{esc(wiki)}" rel="noopener">Their life on Wikipedia &rarr;</a>'
             f'<p class="src">Reported by {links}</p></article>')
     page = pathlib.Path(template or TEMPLATE).read_text(encoding="utf-8")
-    return page.replace("<!--CARDS-->", "\n".join(cards))
+    cols, rows = grid(len(cards))
+    return page.replace("<!--GRID-->", f"--cols:{cols};--rows:{rows}").replace("<!--CARDS-->", "\n".join(cards))

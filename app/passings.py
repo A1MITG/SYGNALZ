@@ -149,10 +149,14 @@ def detect(get, today=None, now=None, min_outlets=MIN_OUTLETS):
             print(f"passings: {name} reported by {len(outlets)} outlets but not confirmed by Wikipedia, skipped")
             continue
         born, died, desc = v
+        wiki = ((summary.get("content_urls") or {}).get("desktop") or {}).get("page") or \
+            "https://en.wikipedia.org/wiki/" + quote(name.replace(" ", "_"))
+        picked = min((it["when"] for it in outlets.values() if it["when"]), default=now)
         out.append({
             "name": name, "born": born, "died": died, "description": desc,
             "tribute": f"{desc}." if desc else f"{name} has died.",
-            "start": today.isoformat(), "active": True, "auto": True,
+            "start": today.isoformat(), "active": True, "auto": True, "wiki": wiki,
+            "picked_up": picked.isoformat(),
             "sources": [{"outlet": it["outlet"], "url": it["link"], "headline": it["title"],
                          "host_url": "https://" + host} for host, it in outlets.items()],
         })

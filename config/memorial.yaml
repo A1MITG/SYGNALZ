@@ -25,6 +25,7 @@ confirmed: []
 ticker_days: 1
 entries:
   - name: "Warren Buffett"
+    wiki: "https://en.wikipedia.org/wiki/Warren_Buffett"
     born: 1930
     died: 2026
     description: "Investor and philanthropist, Chairman Emeritus of Berkshire Hathaway"
@@ -48,6 +49,7 @@ entries:
         headline: "Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus"
 
   - name: "Michael Caine"
+    wiki: "https://en.wikipedia.org/wiki/Michael_Caine"
     born: 1933
     died: 2026
     banner: true
