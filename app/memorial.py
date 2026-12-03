@@ -98,7 +98,7 @@ def _slug(name):
     return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
 
 
-def _person(entry, today):
+def _person(entry, today, ticker_days=14):
     banner_until = _day(entry.get("banner_until"))
     return {
         "slug": _slug(entry["name"]),
@@ -110,6 +110,7 @@ def _person(entry, today):
         "quote": str(entry.get("quote") or "").strip(),
         "quote_source": str(entry.get("quote_source") or "").strip(),
         "placeholder": bool(entry.get("placeholder")),
+        "until": _window(entry, ticker_days)[1].isoformat(),
         "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
         "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
     }
@@ -129,7 +130,7 @@ def build(today=None, cfg=None, allow_placeholder=None):
             if entry.get("active") is True:
                 print(f"memorial: {entry.get('name')} not shown: {why}")
             continue
-        people.append(_person(entry, today))
+        people.append(_person(entry, today, days))
     if not people:
         return dict(OFF)
     banner = [p for p in people if p["banner"]]
