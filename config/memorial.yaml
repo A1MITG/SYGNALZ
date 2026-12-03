@@ -4,7 +4,9 @@
 #
 # A person shows only when ALL of these hold (app/memorial.py checks them at build):
 #   - you set `active: true` (manual; the build never switches it on),
-#   - today is inside start..end (end defaults to start + ticker_days),
+#   - today is inside start..end (without `end`, a name stays until the first
+#     Saturday on or after start + ticker_days, so the list refreshes every
+#     Saturday; with nobody left the whole section disappears),
 #   - `born` (birth year; dates are often missing, `died` is optional) and a
 #     one-line `tribute`,
 #   - `sources` lists at least `min_sources` confirming reports, each from a
@@ -17,7 +19,7 @@
 # `placeholder: true` entries are only shown on the test site's build
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
 min_sources: 2
-ticker_days: 14
+ticker_days: 7
 entries:
   - name: "Warren Buffett"
     born: 1930
