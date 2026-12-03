@@ -77,15 +77,9 @@ def test_min_sources_is_config():
     assert memorial.build(TODAY, {"min_sources": 3, "entries": [entry()]})["active"] is False
 
 
-def test_refreshes_every_saturday():
-    # added Thu 3 Dec: shown through Fri 4 Dec, gone from Sat 5 Dec
-    e = entry(start="2026-12-03")
-    assert memorial.build(date(2026, 12, 4), {"entries": [e]})["active"] is True
-    assert memorial.build(date(2026, 12, 5), {"entries": [e]})["active"] is False
-    # added on a Saturday: shown that whole week
-    sat = entry(start="2026-12-05")
-    assert memorial.build(date(2026, 12, 11), {"entries": [sat]})["people"][0]["until"] == "2026-12-11"
-    assert memorial.build(date(2026, 12, 12), {"entries": [sat]})["active"] is False
+def test_ticker_window_default_and_end():
+    assert run(entry(start="2026-11-10"))["active"] is False
+    assert run(entry(start="2026-11-25"))["active"] is True
     assert run(entry(start="2026-12-01", end="2026-12-02"))["active"] is False
 
 
@@ -100,7 +94,7 @@ def test_banner_scrolls_everyone_flagged_and_expires_sooner():
                      sources=[{"outlet": "A", "url": "https://a.example/x", "headline": "Other Person dies"},
                               {"outlet": "B", "url": "https://b.example/y", "headline": "Other Person obituary"}]))
     assert len(both["people"]) == 2 and [b["name"] for b in both["banner"]] == ["Sample Person", "Other Person"]
-    late = memorial.build(date(2026, 12, 4), {"entries": [entry(banner=True, banner_until="2026-12-03")]})
+    late = memorial.build(date(2026, 12, 6), {"entries": [entry(banner=True, banner_until="2026-12-05")]})
     assert late["active"] is True and late["banner"] == []
 
 
@@ -124,4 +118,11 @@ def test_checked_in_entries_meet_the_gate():
         if e.get("placeholder"):
             continue
         start = memorial._day(e["start"])
-        assert memorial.check(e, int(cfg.get("min_sources") or 2), start) == "", e["name"]
+        assert memorial.check(e, int(cfg.get("min_sources") or 2), start, False, int(cfg.get("ticker_days") or 14)) == "", e["name"]
+
+
+def test_names_drop_off_on_saturdays():
+    # started Wed 2 Dec: week is up Wed 9 Dec, so the name stays through Sat 12 Dec
+    e = entry(start="2026-12-02")
+    assert memorial.build(date(2026, 12, 12), {"ticker_days": 7, "entries": [e]})["active"] is True
+    assert memorial.build(date(2026, 12, 13), {"ticker_days": 7, "entries": [e]}) == {"active": False}

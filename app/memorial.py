@@ -44,15 +44,20 @@ def _day(value, default=None):
     return value if isinstance(value, date) else date.fromisoformat(str(value))
 
 
-def _window(entry):
-    """start..end. By default a name stays until the Friday of the week it was added:
-    the list refreshes every Saturday. An explicit `end` overrides."""
+def _saturday_on_or_after(day):
+    return day + timedelta(days=(5 - day.weekday()) % 7)
+
+
+def _window(entry, ticker_days):
+    """start..end. Without an `end`, a name stays until the first Saturday on or
+    after start + ticker_days: the list is refreshed every Saturday, names that
+    have had their week drop off, and with nobody left the section disappears."""
     start = _day(entry.get("start"))
-    friday = start and start + timedelta(days=(4 - start.weekday()) % 7)
-    return start, _day(entry.get("end"), friday)
+    default_end = start and _saturday_on_or_after(start + timedelta(days=ticker_days))
+    return start, _day(entry.get("end"), default_end)
 
 
-def check(entry, min_sources, today, allow_placeholder=False):
+def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
     """Why this entry may not show, or "" if it may."""
     name = (entry.get("name") or "").strip()
     if not name:
@@ -62,7 +67,7 @@ def check(entry, min_sources, today, allow_placeholder=False):
     if entry.get("placeholder") and not allow_placeholder:
         return "placeholder entry, test site only"
     try:
-        start, end = _window(entry)
+        start, end = _window(entry, ticker_days)
     except ValueError:
         return "start/end is not a date"
     if not start or not end:
@@ -93,7 +98,7 @@ def _slug(name):
     return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
 
 
-def _person(entry, today):
+def _person(entry, today, ticker_days=14):
     banner_until = _day(entry.get("banner_until"))
     return {
         "slug": _slug(entry["name"]),
@@ -105,8 +110,8 @@ def _person(entry, today):
         "quote": str(entry.get("quote") or "").strip(),
         "quote_source": str(entry.get("quote_source") or "").strip(),
         "placeholder": bool(entry.get("placeholder")),
+        "until": _window(entry, ticker_days)[1].isoformat(),
         "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
-        "until": _window(entry)[1].isoformat(),
         "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
     }
 
@@ -117,14 +122,15 @@ def build(today=None, cfg=None, allow_placeholder=None):
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
     minimum = int(cfg.get("min_sources") or 2)
+    days = int(cfg.get("ticker_days") or 14)
     people = []
     for entry in cfg.get("entries") or []:
-        why = check(entry, minimum, today, allow_placeholder)
+        why = check(entry, minimum, today, allow_placeholder, days)
         if why:
             if entry.get("active") is True:
                 print(f"memorial: {entry.get('name')} not shown: {why}")
             continue
-        people.append(_person(entry, today))
+        people.append(_person(entry, today, days))
     if not people:
         return dict(OFF)
     banner = [p for p in people if p["banner"]]
