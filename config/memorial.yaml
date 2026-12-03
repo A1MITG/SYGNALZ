@@ -4,20 +4,19 @@
 #
 # A person shows only when ALL of these hold (app/memorial.py checks them at build):
 #   - you set `active: true` (manual; the build never switches it on),
-#   - today is inside start..end (end defaults to start + ticker_days),
-#   - `born` (birth year; dates are often missing, `died` is optional) and a
+#   - today is inside start..end (end defaults to the Friday of the week of start: the list
+#     refreshes every Saturday, and with nobody left the section disappears),,
+#   - `born` (birth year; dates are often missing, `died` year too) and a
 #     one-line `tribute`,
 #   - `sources` lists at least `min_sources` confirming reports, each from a
 #     DIFFERENT outlet (different web host), https links, and each headline
 #     names the person. You judge which outlets count as major; there is no
 #     fixed list.
-# `banner: true` + `banner_until` also puts the person in the scrolling top banner
-# (everyone flagged scrolls there together). `born` and `died` are years only. Everyone active is in the ticker and the page.
+# Everyone active scrolls in the one top ticker (fixed IN MEMORIAM label at the left) and is on the /memorial page.
 # Quote is optional, and needs where it comes from. Never add one you cannot source.
 # `placeholder: true` entries are only shown on the test site's build
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
 min_sources: 2
-ticker_days: 14
 entries:
   - name: "Warren Buffett"
     born: 1930
@@ -27,9 +26,6 @@ entries:
     quote: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."
     quote_source: "Warren Buffett"
     start: "2026-12-02"
-    end: "2026-12-06"   # rest of the week, set by Amit 2026-12-03
-    banner: true
-    banner_until: "2026-12-06"
     active: true
     sources:
       - outlet: "ABC News"
@@ -45,8 +41,6 @@ entries:
   - name: "Michael Caine"
     born: 1933
     died: 2026
-    banner: true
-    banner_until: "2026-12-06"
     description: "Actor"
     tribute: "Sir Michael Caine, the British actor with two Academy Awards, whose career spanned more than six decades."
     start: "2026-12-01"

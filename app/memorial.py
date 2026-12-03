@@ -44,12 +44,15 @@ def _day(value, default=None):
     return value if isinstance(value, date) else date.fromisoformat(str(value))
 
 
-def _window(entry, ticker_days):
+def _window(entry):
+    """start..end. By default a name stays until the Friday of the week it was added:
+    the list refreshes every Saturday. An explicit `end` overrides."""
     start = _day(entry.get("start"))
-    return start, _day(entry.get("end"), start and start + timedelta(days=ticker_days))
+    friday = start and start + timedelta(days=(4 - start.weekday()) % 7)
+    return start, _day(entry.get("end"), friday)
 
 
-def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
+def check(entry, min_sources, today, allow_placeholder=False):
     """Why this entry may not show, or "" if it may."""
     name = (entry.get("name") or "").strip()
     if not name:
@@ -59,7 +62,7 @@ def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
     if entry.get("placeholder") and not allow_placeholder:
         return "placeholder entry, test site only"
     try:
-        start, end = _window(entry, ticker_days)
+        start, end = _window(entry)
     except ValueError:
         return "start/end is not a date"
     if not start or not end:
@@ -103,6 +106,7 @@ def _person(entry, today):
         "quote_source": str(entry.get("quote_source") or "").strip(),
         "placeholder": bool(entry.get("placeholder")),
         "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
+        "until": _window(entry)[1].isoformat(),
         "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
     }
 
@@ -113,10 +117,9 @@ def build(today=None, cfg=None, allow_placeholder=None):
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
     minimum = int(cfg.get("min_sources") or 2)
-    days = int(cfg.get("ticker_days") or 14)
     people = []
     for entry in cfg.get("entries") or []:
-        why = check(entry, minimum, today, allow_placeholder, days)
+        why = check(entry, minimum, today, allow_placeholder)
         if why:
             if entry.get("active") is True:
                 print(f"memorial: {entry.get('name')} not shown: {why}")
