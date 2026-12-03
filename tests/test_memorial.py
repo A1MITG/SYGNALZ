@@ -9,7 +9,7 @@ TODAY = date(2026, 12, 3)
 def entry(**kw):
     e = {
         "name": "Sample Person", "born": 1930, "died": 2026, "tribute": "A life well lived.",
-        "start": "2026-12-01", "active": True,
+        "start": "2026-12-03", "active": True,
         "sources": [
             {"outlet": "A", "url": "https://a.example/x", "headline": "Sample Person dies"},
             {"outlet": "B", "url": "https://www.b.example/y", "headline": "Obituary: Sample Person"},
@@ -78,8 +78,9 @@ def test_min_sources_is_config():
 
 
 def test_ticker_window_default_and_end():
-    assert run(entry(start="2026-11-10"))["active"] is False
-    assert run(entry(start="2026-11-25"))["active"] is True
+    assert run(entry(start="2026-12-01"))["active"] is False
+    assert run(entry(start="2026-12-02"))["active"] is True
+    assert run(entry(start="2026-12-01", end="2026-12-04"))["active"] is True
     assert run(entry(start="2026-12-01", end="2026-12-02"))["active"] is False
 
 
@@ -94,7 +95,7 @@ def test_banner_scrolls_everyone_flagged_and_expires_sooner():
                      sources=[{"outlet": "A", "url": "https://a.example/x", "headline": "Other Person dies"},
                               {"outlet": "B", "url": "https://b.example/y", "headline": "Other Person obituary"}]))
     assert len(both["people"]) == 2 and [b["name"] for b in both["banner"]] == ["Sample Person", "Other Person"]
-    late = memorial.build(date(2026, 12, 6), {"entries": [entry(banner=True, banner_until="2026-12-05")]})
+    late = memorial.build(date(2026, 12, 4), {"entries": [entry(banner=True, banner_until="2026-12-03")]})
     assert late["active"] is True and late["banner"] == []
 
 
@@ -118,11 +119,22 @@ def test_checked_in_entries_meet_the_gate():
         if e.get("placeholder"):
             continue
         start = memorial._day(e["start"])
-        assert memorial.check(e, int(cfg.get("min_sources") or 2), start, False, int(cfg.get("ticker_days") or 14)) == "", e["name"]
+        assert memorial.check(e, int(cfg.get("min_sources") or 2), start, False, int(cfg.get("ticker_days") or 1)) == "", e["name"]
 
 
-def test_names_drop_off_on_saturdays():
-    # started Wed 2 Dec: week is up Wed 9 Dec, so the name stays through Sat 12 Dec
-    e = entry(start="2026-12-02")
-    assert memorial.build(date(2026, 12, 12), {"ticker_days": 7, "entries": [e]})["active"] is True
-    assert memorial.build(date(2026, 12, 13), {"ticker_days": 7, "entries": [e]}) == {"active": False}
+def test_name_is_carried_for_24_hours_then_drops():
+    e = entry(start="2026-12-03")
+    assert memorial.build(date(2026, 12, 3), {"entries": [e]})["active"] is True
+    assert memorial.build(date(2026, 12, 4), {"entries": [e]})["active"] is True
+    assert memorial.build(date(2026, 12, 5), {"entries": [e]}) == {"active": False}
+
+
+def test_grid_fills_the_page_by_count():
+    assert [memorial.grid(n) for n in (1, 2, 3, 4, 5, 6, 9, 10)] == [(1, 1), (2, 1), (3, 1), (2, 2), (3, 2), (3, 2), (3, 3), (4, 3)]
+
+
+def test_page_has_grid_and_wikipedia_link():
+    out = run(entry(wiki="https://en.wikipedia.org/wiki/Sample_Person"))
+    page = memorial.render(out)
+    assert "--cols:1;--rows:1" in page and 'href="https://en.wikipedia.org/wiki/Sample_Person"' in page
+    assert "en.wikipedia.org/wiki/Sample_Person" in memorial.render(run(entry()))
