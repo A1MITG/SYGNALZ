@@ -44,9 +44,17 @@ def _day(value, default=None):
     return value if isinstance(value, date) else date.fromisoformat(str(value))
 
 
+def _saturday_on_or_after(day):
+    return day + timedelta(days=(5 - day.weekday()) % 7)
+
+
 def _window(entry, ticker_days):
+    """start..end. Without an `end`, a name stays until the first Saturday on or
+    after start + ticker_days: the list is refreshed every Saturday, names that
+    have had their week drop off, and with nobody left the section disappears."""
     start = _day(entry.get("start"))
-    return start, _day(entry.get("end"), start and start + timedelta(days=ticker_days))
+    default_end = start and _saturday_on_or_after(start + timedelta(days=ticker_days))
+    return start, _day(entry.get("end"), default_end)
 
 
 def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):

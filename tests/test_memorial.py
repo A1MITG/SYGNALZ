@@ -119,3 +119,10 @@ def test_checked_in_entries_meet_the_gate():
             continue
         start = memorial._day(e["start"])
         assert memorial.check(e, int(cfg.get("min_sources") or 2), start, False, int(cfg.get("ticker_days") or 14)) == "", e["name"]
+
+
+def test_names_drop_off_on_saturdays():
+    # started Wed 2 Dec: week is up Wed 9 Dec, so the name stays through Sat 12 Dec
+    e = entry(start="2026-12-02")
+    assert memorial.build(date(2026, 12, 12), {"ticker_days": 7, "entries": [e]})["active"] is True
+    assert memorial.build(date(2026, 12, 13), {"ticker_days": 7, "entries": [e]}) == {"active": False}
