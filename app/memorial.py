@@ -1,7 +1,7 @@
 """In memoriam (2026-12-03): the banner, the running ticker and the /memorial page.
 
 config/memorial.yaml lists people by hand. build() returns what the page shows
-today: {"active": False}, or {"active": True, "banner": {...}|None, "people": [...]}.
+today: {"active": False}, or {"active": True, "banner": [people in the top banner], "people": [...]}.
 scripts/build_memorial.py writes it to public/memorial.json and renders
 public/memorial.html; with nobody active there is no page and no file, so the
 whole section disappears. Nothing is picked from the news.
@@ -66,8 +66,8 @@ def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
         return "no start date"
     if not start <= today <= end:
         return f"outside {start} to {end}"
-    if not entry.get("born"):
-        return "needs a birth year (born: 1930)"
+    if not entry.get("born") or not entry.get("died"):
+        return "needs a birth year and a year of death (born: 1930, died: 2026)"
     if not (entry.get("tribute") or "").strip():
         return "needs a tribute line"
     if (entry.get("quote") or "").strip() and not (entry.get("quote_source") or "").strip():
@@ -124,12 +124,12 @@ def build(today=None, cfg=None, allow_placeholder=None):
         people.append(_person(entry, today))
     if not people:
         return dict(OFF)
-    banner = next((p for p in people if p["banner"]), None)
+    banner = [p for p in people if p["banner"]]
     return {"active": True, "banner": banner, "people": people}
 
 
 def _life(p):
-    return f"born {p['born']}" + (f", died {p['died']}" if p["died"] else "")
+    return f"{p['born']}\u2013{p['died']}"
 
 
 def render(data, template=None):

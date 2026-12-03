@@ -11,8 +11,8 @@
 #     DIFFERENT outlet (different web host), https links, and each headline
 #     names the person. You judge which outlets count as major; there is no
 #     fixed list.
-# `banner: true` + `banner_until` also puts the person in the top banner (one
-# at a time; the first listed wins). Everyone active is in the ticker and the page.
+# `banner: true` + `banner_until` also puts the person in the scrolling top banner
+# (everyone flagged scrolls there together). `born` and `died` are years only. Everyone active is in the ticker and the page.
 # Quote is optional, and needs where it comes from. Never add one you cannot source.
 # `placeholder: true` entries are only shown on the test site's build
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
@@ -21,6 +21,7 @@ ticker_days: 14
 entries:
   - name: "Warren Buffett"
     born: 1930
+    died: 2026
     description: "Investor and philanthropist, Chairman Emeritus of Berkshire Hathaway"
     tribute: "Berkshire Hathaway's chairman emeritus, who showed a generation that patience and discipline build lasting wealth."
     quote: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."
@@ -43,6 +44,9 @@ entries:
 
   - name: "Michael Caine"
     born: 1933
+    died: 2026
+    banner: true
+    banner_until: "2026-12-06"
     description: "Actor"
     tribute: "Sir Michael Caine, the British actor with two Academy Awards, whose career spanned more than six decades."
     start: "2026-12-01"
