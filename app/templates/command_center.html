@@ -1922,10 +1922,14 @@ body.paged #memorial { flex: none; }
             // The _-prefixed keys are page furniture, not tiles — keep them
             // out of ENGINE_DATA so nothing iterates over them as an engine.
             const { _meta, _featured, _features, _movers, _pulse, _record, ...engines } = data;
+            // Photos first, photoless last (Amit, 2 Dec 2026): inside each tile and in People Movers a story
+            // with a picture comes before one without. Nothing is dropped and the order inside each group stays.
+            const photosFirst = list => list.map((x, i) => [x, i]).sort((a, b) => (!a[0].image - !b[0].image) || (a[1] - b[1])).map(p => p[0]);
+            Object.keys(engines).forEach(k => { if (engines[k] && engines[k].articles) engines[k].articles = photosFirst(engines[k].articles); });
             ENGINE_DATA = engines;
             CC_META = _meta || null;
             renderFeatured(_features || (_featured ? [_featured] : []));
-            renderMovers(_movers || []);
+            renderMovers(photosFirst(_movers || []));
             renderPulseCards(_pulse || []);
             renderRecord(_record || { quotes: [], leaders: [] });
             worldTime.setMeta(CC_META);
