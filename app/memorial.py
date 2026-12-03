@@ -1,9 +1,12 @@
-"""In-memoriam banner (2026-12-03).
+"""In memoriam (2026-12-03): the banner, the running ticker and the /memorial page.
 
-config/memorial.yaml lists people by hand. build() returns the one banner to
-show today (or {"active": False}); scripts/build_memorial.py writes it to
-public/memorial.json and the page draws it. Nothing is picked from the news.
+config/memorial.yaml lists people by hand. build() returns what the page shows
+today: {"active": False}, or {"active": True, "banner": {...}|None, "people": [...]}.
+scripts/build_memorial.py writes it to public/memorial.json and renders
+public/memorial.html; with nobody active there is no page and no file, so the
+whole section disappears. Nothing is picked from the news.
 """
+import html
 import logging
 import os
 import pathlib
@@ -14,7 +17,9 @@ import yaml
 
 logger = logging.getLogger(__name__)
 
-CONFIG = pathlib.Path(__file__).resolve().parents[1] / "config" / "memorial.yaml"
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "memorial.yaml"
+TEMPLATE = ROOT / "app" / "static" / "memorial_template.html"
 OFF = {"active": False}
 
 
@@ -39,7 +44,12 @@ def _day(value, default=None):
     return value if isinstance(value, date) else date.fromisoformat(str(value))
 
 
-def check(entry, min_sources, today, allow_placeholder=False):
+def _window(entry, ticker_days):
+    start = _day(entry.get("start"))
+    return start, _day(entry.get("end"), start and start + timedelta(days=ticker_days))
+
+
+def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
     """Why this entry may not show, or "" if it may."""
     name = (entry.get("name") or "").strip()
     if not name:
@@ -49,16 +59,19 @@ def check(entry, min_sources, today, allow_placeholder=False):
     if entry.get("placeholder") and not allow_placeholder:
         return "placeholder entry, test site only"
     try:
-        start = _day(entry.get("start"))
-        end = _day(entry.get("end"), start and start + timedelta(days=3))
+        start, end = _window(entry, ticker_days)
     except ValueError:
         return "start/end is not a date"
     if not start or not end:
         return "no start date"
     if not start <= today <= end:
         return f"outside {start} to {end}"
-    if not (entry.get("quote") or "").strip() or not (entry.get("quote_source") or "").strip():
-        return "needs a quote and where it comes from"
+    if not entry.get("born"):
+        return "needs a birth year (born: 1930)"
+    if not (entry.get("tribute") or "").strip():
+        return "needs a tribute line"
+    if (entry.get("quote") or "").strip() and not (entry.get("quote_source") or "").strip():
+        return "a quote needs where it comes from"
     seen = set()
     for src in entry.get("sources") or []:
         host = _host(src.get("url") or "")
@@ -73,28 +86,65 @@ def check(entry, min_sources, today, allow_placeholder=False):
     return ""
 
 
+def _slug(name):
+    return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
+
+
+def _person(entry, today):
+    banner_until = _day(entry.get("banner_until"))
+    return {
+        "slug": _slug(entry["name"]),
+        "name": entry["name"].strip(),
+        "born": str(entry["born"]),
+        "died": str(entry.get("died") or ""),
+        "description": str(entry.get("description") or ""),
+        "tribute": entry["tribute"].strip(),
+        "quote": str(entry.get("quote") or "").strip(),
+        "quote_source": str(entry.get("quote_source") or "").strip(),
+        "placeholder": bool(entry.get("placeholder")),
+        "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
+        "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
+    }
+
+
 def build(today=None, cfg=None, allow_placeholder=None):
     today = today or date.today()
     cfg = load() if cfg is None else cfg
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
     minimum = int(cfg.get("min_sources") or 2)
+    days = int(cfg.get("ticker_days") or 14)
+    people = []
     for entry in cfg.get("entries") or []:
-        why = check(entry, minimum, today, allow_placeholder)
+        why = check(entry, minimum, today, allow_placeholder, days)
         if why:
             if entry.get("active") is True:
-                logger.warning("memorial: %s not shown: %s", entry.get("name"), why)
                 print(f"memorial: {entry.get('name')} not shown: {why}")
             continue
-        return {
-            "active": True,
-            "name": entry["name"].strip(),
-            "years": str(entry.get("years") or ""),
-            "description": str(entry.get("description") or ""),
-            "quote": entry["quote"].strip(),
-            "quote_source": entry["quote_source"].strip(),
-            "photo": str(entry.get("photo") or ""),
-            "placeholder": bool(entry.get("placeholder")),
-            "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
-        }
-    return dict(OFF)
+        people.append(_person(entry, today))
+    if not people:
+        return dict(OFF)
+    banner = next((p for p in people if p["banner"]), None)
+    return {"active": True, "banner": banner, "people": people}
+
+
+def _life(p):
+    return f"born {p['born']}" + (f", died {p['died']}" if p["died"] else "")
+
+
+def render(data, template=None):
+    """The /memorial page: one card per person, every string escaped."""
+    esc = html.escape
+    cards = []
+    for p in data["people"]:
+        quote = (f'<blockquote>“{esc(p["quote"])}”<cite>{esc(p["quote_source"])}</cite></blockquote>'
+                 if p["quote"] else "")
+        links = " · ".join(f'<a href="{esc(s["url"])}" rel="noopener">{esc(s["outlet"])}</a>'
+                           for s in p["sources"])
+        cards.append(
+            f'<article class="card" id="{esc(p["slug"])}"><h2>{esc(p["name"])}</h2>'
+            f'<p class="life">{esc(_life(p))}</p><p class="desc">{esc(p["description"])}</p>'
+            f'<p class="tribute">{esc(p["tribute"])}</p>{quote}'
+            f'<p class="src">Reported by {links}</p></article>')
+    page = pathlib.Path(template or TEMPLATE).read_text(encoding="utf-8")
+    return page.replace("<!--CARDS-->", "\n".join(cards))
