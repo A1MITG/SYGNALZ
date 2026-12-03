@@ -560,6 +560,7 @@ a { color: inherit; }
 /* Shown whole on a blurred copy of itself (img.fill, shared with the Pulse
    rule), so a small portrait is never blown up into a strip of forehead. */
 .move-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+.move-photo .credit { position: absolute; z-index: 2; right: 8px; bottom: 6px; font: 600 9.5px var(--mono); letter-spacing: .06em; color: rgba(255,255,255,.85); background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 3px; }
 .move-photo.none img.fill { display: none; }
 .move-photo.none { display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
 .move-photo.none .mark { display: flex; gap: 6px; }
@@ -965,16 +966,23 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
 @media (max-width: 600px) { .to-top { bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); } .to-bottom { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
 @media print { .to-top, .to-bottom { display: none; } }
 /* In-memoriam banner (config/memorial.yaml). Hidden unless memorial.json says active. */
-.memorial { display: none; background: #111418; color: #e9e6df; border-bottom: 1px solid #2a2f36; padding: 12px 16px; }
-.memorial.on { display: block; }
-.memorial-in { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; position: relative; }
-.memorial svg { width: 44px; height: 44px; flex: none; opacity: .85; }
-.memorial .m-name { font-weight: 600; letter-spacing: .02em; font-size: 15px; }
-.memorial .m-years, .memorial .m-desc { font-size: 12px; color: #a9a59b; }
-.memorial .m-quote { font-style: italic; font-size: 14px; line-height: 1.45; margin-top: 4px; max-width: 640px; }
-.memorial .m-quote cite { font-style: normal; color: #a9a59b; font-size: 12px; }
+.memorial { display: none; background: #111418; color: #e9e6df; border-bottom: 1px solid #2a2f36; padding: 0; position: relative; overflow: hidden; }
+.memorial.on { display: flex; align-items: stretch; }
+.mb-label { flex: none; display: flex; align-items: center; padding: 0 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #cfd6c8; background: #111418; border-right: 1px solid #2a2f36; position: relative; z-index: 2; }
+.mb-view { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; padding: 10px 44px 10px 0; }
+.mb-run { display: inline-block; animation: mb-scroll 70s linear infinite; }
+.memorial:hover .mb-run { animation-play-state: paused; }
+.mb-item { display: inline-flex; align-items: center; gap: 6px; margin-right: 64px; color: inherit; text-decoration: none; font-size: 14px; }
+.mb-item:hover .mb-name { text-decoration: underline; }
+.mb-item svg { width: 34px; height: 34px; flex: none; margin-right: 4px; overflow: visible; }
+.mb-name { font-weight: 600; letter-spacing: .02em; }
+.mb-yrs, .mb-sep, .mb-desc { color: #a9a59b; font-size: 13px; }
+.mb-q { font-style: italic; }
+@keyframes mb-scroll { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+@media (prefers-reduced-motion: reduce) { .mb-run { animation: none; } .mb-view { overflow-x: auto; } }
 .memorial .m-test { display: inline-block; font-size: 10px; letter-spacing: .08em; color: #f5a623; border: 1px solid #f5a623; border-radius: 3px; padding: 0 5px; margin-left: 6px; }
-.memorial .m-x { position: absolute; top: -4px; right: 0; background: none; border: 0; color: #a9a59b; font-size: 18px; cursor: pointer; }
+.memorial .m-x { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); background: #111418; border: 0; color: #a9a59b; font-size: 20px; cursor: pointer; padding: 2px 8px; }
+body.paged #memorial { flex: none; }
 </style>
 <!-- Vercel Web Analytics: anonymous page views (no cookies). Enabled in the
      Vercel project's Analytics tab; the script is served by Vercel itself. -->
@@ -1231,6 +1239,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
             <a class="link" href="/brief">Today's Brief</a>
             <a class="link parked" href="/signals">Signals</a>
             <span class="icon-btn" title="Search (not yet wired up)">&#128269;</span>
+            <a class="link" href="/memorial" id="memLink" hidden>In Memoriam</a>
             <a class="link" href="#manifesto">Manifesto</a>
             <a class="link" href="#founder">About the Builder</a>
         </div>
@@ -2084,20 +2093,40 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
         pick.onchange = () => { if (pick.value) location.href = '/archive?d=' + pick.value; };
     }
 
-    // ---------- In-memoriam banner: memorial.json is written by the build (config/memorial.yaml) ----------
+    // ---------- In memoriam: memorial.json is written by the build (config/memorial.yaml). Nobody active = nothing shows. ----------
     fetch('./memorial.json').then(r => r.ok ? r.json() : null).then(m => {
-        if (!m || !m.active) return;
-        try { if (sessionStorage.getItem('memorial-closed') === m.name) return; } catch (e) {}
+        if (!m || !m.active || !m.people) return;
+        const d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        m.people = m.people.filter(p => !p.until || (p.until.indexOf('T') > 0 ? Date.parse(p.until) >= Date.now() : p.until >= today));   // a name drops off by itself after its week, even between builds
+        if (!m.people.length) return;
         const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-        const el = document.getElementById('memorial');
-        el.innerHTML = '<div class="memorial-in">'
-            + '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>'
-            + '<div><div class="m-name">In memoriam: ' + esc(m.name) + (m.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
-            + '<div class="m-years">' + esc([m.years, m.description].filter(Boolean).join(' · ')) + '</div>'
-            + '<div class="m-quote">“' + esc(m.quote) + '” <cite>' + esc(m.quote_source) + '</cite></div></div>'
-            + '<button class="m-x" aria-label="Dismiss">×</button></div>';
-        el.classList.add('on');
-        el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', m.name); } catch (e) {} };
+        const link = document.getElementById('memLink'); if (link) link.hidden = false;
+        const bl = m.people || [], el = document.getElementById('memorial');
+        const sig = bl.map(x => x.name).join('|');
+        let closed = false;
+        try { closed = sessionStorage.getItem('memorial-closed') === sig; } catch (e) {}
+        if (bl.length && !closed) {
+            const wreath = (() => {
+                let g = '';
+                for (let i = 0; i < 16; i++) { const t = i * 22.5, c = i % 2 ? '#4f7a4a' : '#6d9a5f';
+                    g += '<ellipse cx="32" cy="10" rx="3.2" ry="7" fill="' + c + '" transform="rotate(' + t + ' 32 32) rotate(' + (i % 2 ? 28 : -28) + ' 32 10)"/>'; }
+                const fl = [['#fffdf5', '#e0b84a'], ['#e8c04e', '#fff6d0'], ['#fff3a8', '#d9a62c'], ['#fffdf5', '#e0b84a']];
+                for (let i = 0; i < 8; i++) { const t = i * 45 + 22.5, f = fl[i % 4];
+                    g += '<g transform="rotate(' + t + ' 32 32)"><g transform="translate(32 10.5)">'
+                        + [0, 72, 144, 216, 288].map(r => '<ellipse cx="0" cy="-2.6" rx="1.7" ry="2.6" fill="' + f[0] + '" stroke="#b99a3a" stroke-width=".3" transform="rotate(' + r + ')"/>').join('')
+                        + '<circle r="1.5" fill="' + f[1] + '"/></g></g>'; }
+                return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#3f6a3c" stroke-width="1.4"/>' + g
+                    + '<g fill="#e0b84a" stroke="#b99a3a" stroke-width=".4"><path d="M32 55c-6-5-10 0-7 3s6-1 7-3zM32 55c6-5 10 0 7 3s-6-1-7-3z"/><path d="M31 56l-3 7h3zM33 56l3 7h-3z"/><circle cx="32" cy="55.5" r="1.6"/></g></svg>';
+            })();
+            const one = bl.map(b => '<a class="mb-item" href="/memorial#' + esc(b.slug) + '">' + wreath
+                + '<span class="mb-name">' + esc(b.name) + '</span> <span class="mb-yrs">' + esc(b.born + '\u2013' + b.died) + '</span>'
+                + (b.placeholder ? '<span class="m-test">TEST</span>' : '')
+                + '<span class="mb-sep"> \u00b7 </span><span class="mb-desc">' + esc(b.description) + '</span>'
+                + '<span class="mb-sep"> \u00b7 </span><span class="mb-q">' + (b.quote ? '\u201c' + esc(b.quote) + '\u201d ' + esc(b.quote_source) : esc(b.tribute)) + '</span></a>').join('');
+            el.innerHTML = '<span class="mb-label">In Memoriam</span><div class="mb-view"><div class="mb-run">' + one + one + one + one + '</div></div><button class="m-x" aria-label="Dismiss">\u00d7</button>';
+            el.classList.add('on');
+            el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', sig); } catch (e) {} };
+        }
     }).catch(() => {});
 
     // ---------- Live data load: fetch real classified articles, then build the ticker + tile headlines ----------
@@ -2115,10 +2144,31 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
             // The _-prefixed keys are page furniture, not tiles — keep them
             // out of ENGINE_DATA so nothing iterates over them as an engine.
             const { _meta, _featured, _features, _movers, _pulse, _record, ...engines } = data;
+            // Photos first, photoless last (Amit, 2 Dec 2026): inside each tile and in People Movers a story
+            // with a picture comes before one without. Nothing is dropped and the order inside each group stays.
+            // A story with no picture borrows one from another outlet's story about the SAME event
+            // (3+ shared proper nouns in the headline), and the card credits that outlet.
+            const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+            const GENERIC = new Set(['CEO', 'CFO', 'CHRO', 'AI', 'The', 'Who', 'What', 'How', 'Why', 'India', 'US', 'UK', 'New', 'As', 'In', 'On', 'For', 'To', 'And', 'Of']);
+            const properNouns = t => new Set((String(t).match(/\b[A-Z][\w&.'’-]+/g) || []).filter(w => !GENERIC.has(w)));
+            const borrowPhotos = lists => {
+                const donors = [];
+                lists.forEach(l => l.forEach(x => { if (x.image && !x.borrowed_from) donors.push({ x, n: properNouns(x.title) }); }));
+                lists.forEach(l => l.forEach(x => {
+                    if (x.image) return;
+                    const mine = properNouns(x.title);
+                    const best = donors.filter(d => d.x.url !== x.url && [...mine].filter(w => d.n.has(w)).length >= 3)
+                        .sort((a, b) => [...mine].filter(w => b.n.has(w)).length - [...mine].filter(w => a.n.has(w)).length)[0];
+                    if (best) { x.image = best.x.image; x.borrowed_from = best.x.source || hostName(best.x.url); }
+                }));
+            };
+            const photosFirst = list => list.map((x, i) => [x, i]).sort((a, b) => (!a[0].image - !b[0].image) || (a[1] - b[1])).map(p => p[0]);
+            borrowPhotos([(_movers || []), ...Object.keys(engines).map(k => (engines[k] && engines[k].articles) || [])]);
+            Object.keys(engines).forEach(k => { if (engines[k] && engines[k].articles) engines[k].articles = photosFirst(engines[k].articles); });
             ENGINE_DATA = engines;
             CC_META = _meta || null;
             renderFeatured(_features || (_featured ? [_featured] : []));
-            renderMovers(_movers || []);
+            renderMovers(photosFirst(_movers || []));
             renderPulseCards(_pulse || []);
             renderRecord(_record || { quotes: [], leaders: [] });
             worldTime.setMeta(CC_META);
@@ -2161,7 +2211,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
         row.innerHTML = moves.length ? moves.map(m => `
             <a class="move-card" href="${safeUrl(m.url)}" target="_blank" rel="noopener">
                 ${m.image
-                    ? `<div class="move-photo"><img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.parentNode.className='move-photo none';this.remove()"><img class="fill" src="${esc(m.image)}" alt="" aria-hidden="true" loading="lazy"></div>`
+                    ? `<div class="move-photo"><img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.parentNode.className='move-photo none';this.remove()"><img class="fill" src="${esc(m.image)}" alt="" aria-hidden="true" loading="lazy">${m.borrowed_from ? `<span class="credit">Photo: ${esc(m.borrowed_from)}</span>` : ''}</div>`
                     : `<div class="move-photo none"><span class="mark"><i style="background:#c9971c"></i><i style="background:#2f6fed"></i><i style="background:#c0392b"></i></span><span class="src">${esc(m.source)}</span></div>`}
                 <div class="move-body">
                     <span class="move-type${m.kind === 'exit' ? ' exit' : ''}">${esc(m.type)}</span>
@@ -2329,6 +2379,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
             if (!article.image) return;
             const img = document.createElement('img');
             img.className = 'tile-photo';
+            if (article.borrowed_from) img.title = 'Photo: ' + article.borrowed_from;
             img.alt = '';
             img.dataset.i = i;
             // A dead or hotlink-blocked url must never leave a broken frame:
@@ -2849,7 +2900,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
     }
     window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
     function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
-    // The page's real height (it shrinks with a short window): the
+    // The page's real height (it shrinks with a short window or the memorial banner): the
     // About the Builder page sizes its portrait and text from it so nothing is cut off.
     function measure() { document.documentElement.style.setProperty('--pgh', pager.clientHeight + 'px'); }
     if (window.ResizeObserver) new ResizeObserver(measure).observe(pager);
