@@ -560,6 +560,7 @@ a { color: inherit; }
 /* Shown whole on a blurred copy of itself (img.fill, shared with the Pulse
    rule), so a small portrait is never blown up into a strip of forehead. */
 .move-photo img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+.move-photo .credit { position: absolute; z-index: 2; right: 8px; bottom: 6px; font: 600 9.5px var(--mono); letter-spacing: .06em; color: rgba(255,255,255,.85); background: rgba(0,0,0,.45); padding: 2px 6px; border-radius: 3px; }
 .move-photo.none img.fill { display: none; }
 .move-photo.none { display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
 .move-photo.none .mark { display: flex; gap: 6px; }
@@ -1922,10 +1923,31 @@ body.paged #memorial { flex: none; }
             // The _-prefixed keys are page furniture, not tiles — keep them
             // out of ENGINE_DATA so nothing iterates over them as an engine.
             const { _meta, _featured, _features, _movers, _pulse, _record, ...engines } = data;
+            // Photos first, photoless last (Amit, 2 Dec 2026): inside each tile and in People Movers a story
+            // with a picture comes before one without. Nothing is dropped and the order inside each group stays.
+            // A story with no picture borrows one from another outlet's story about the SAME event
+            // (3+ shared proper nouns in the headline), and the card credits that outlet.
+            const hostName = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+            const GENERIC = new Set(['CEO', 'CFO', 'CHRO', 'AI', 'The', 'Who', 'What', 'How', 'Why', 'India', 'US', 'UK', 'New', 'As', 'In', 'On', 'For', 'To', 'And', 'Of']);
+            const properNouns = t => new Set((String(t).match(/\b[A-Z][\w&.'’-]+/g) || []).filter(w => !GENERIC.has(w)));
+            const borrowPhotos = lists => {
+                const donors = [];
+                lists.forEach(l => l.forEach(x => { if (x.image && !x.borrowed_from) donors.push({ x, n: properNouns(x.title) }); }));
+                lists.forEach(l => l.forEach(x => {
+                    if (x.image) return;
+                    const mine = properNouns(x.title);
+                    const best = donors.filter(d => d.x.url !== x.url && [...mine].filter(w => d.n.has(w)).length >= 3)
+                        .sort((a, b) => [...mine].filter(w => b.n.has(w)).length - [...mine].filter(w => a.n.has(w)).length)[0];
+                    if (best) { x.image = best.x.image; x.borrowed_from = best.x.source || hostName(best.x.url); }
+                }));
+            };
+            const photosFirst = list => list.map((x, i) => [x, i]).sort((a, b) => (!a[0].image - !b[0].image) || (a[1] - b[1])).map(p => p[0]);
+            borrowPhotos([(_movers || []), ...Object.keys(engines).map(k => (engines[k] && engines[k].articles) || [])]);
+            Object.keys(engines).forEach(k => { if (engines[k] && engines[k].articles) engines[k].articles = photosFirst(engines[k].articles); });
             ENGINE_DATA = engines;
             CC_META = _meta || null;
             renderFeatured(_features || (_featured ? [_featured] : []));
-            renderMovers(_movers || []);
+            renderMovers(photosFirst(_movers || []));
             renderPulseCards(_pulse || []);
             renderRecord(_record || { quotes: [], leaders: [] });
             worldTime.setMeta(CC_META);
@@ -1968,7 +1990,7 @@ body.paged #memorial { flex: none; }
         row.innerHTML = moves.length ? moves.map(m => `
             <a class="move-card" href="${safeUrl(m.url)}" target="_blank" rel="noopener">
                 ${m.image
-                    ? `<div class="move-photo"><img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.parentNode.className='move-photo none';this.remove()"><img class="fill" src="${esc(m.image)}" alt="" aria-hidden="true" loading="lazy"></div>`
+                    ? `<div class="move-photo"><img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.parentNode.className='move-photo none';this.remove()"><img class="fill" src="${esc(m.image)}" alt="" aria-hidden="true" loading="lazy">${m.borrowed_from ? `<span class="credit">Photo: ${esc(m.borrowed_from)}</span>` : ''}</div>`
                     : `<div class="move-photo none"><span class="mark"><i style="background:#c9971c"></i><i style="background:#2f6fed"></i><i style="background:#c0392b"></i></span><span class="src">${esc(m.source)}</span></div>`}
                 <div class="move-body">
                     <span class="move-type${m.kind === 'exit' ? ' exit' : ''}">${esc(m.type)}</span>
@@ -2136,6 +2158,7 @@ body.paged #memorial { flex: none; }
             if (!article.image) return;
             const img = document.createElement('img');
             img.className = 'tile-photo';
+            if (article.borrowed_from) img.title = 'Photo: ' + article.borrowed_from;
             img.alt = '';
             img.dataset.i = i;
             // A dead or hotlink-blocked url must never leave a broken frame:
