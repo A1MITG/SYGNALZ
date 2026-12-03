@@ -44,20 +44,15 @@ def _day(value, default=None):
     return value if isinstance(value, date) else date.fromisoformat(str(value))
 
 
-def _saturday_on_or_after(day):
-    return day + timedelta(days=(5 - day.weekday()) % 7)
-
-
 def _window(entry, ticker_days):
-    """start..end. Without an `end`, a name stays until the first Saturday on or
-    after start + ticker_days: the list is refreshed every Saturday, names that
-    have had their week drop off, and with nobody left the section disappears."""
+    """start..end. Without an `end` a name is carried for `ticker_days` day(s)
+    after start (default 1: the day it is reported, kept 24 hours), then drops
+    off; with nobody left the section disappears."""
     start = _day(entry.get("start"))
-    default_end = start and _saturday_on_or_after(start + timedelta(days=ticker_days))
-    return start, _day(entry.get("end"), default_end)
+    return start, _day(entry.get("end"), start and start + timedelta(days=ticker_days))
 
 
-def check(entry, min_sources, today, allow_placeholder=False, ticker_days=14):
+def check(entry, min_sources, today, allow_placeholder=False, ticker_days=1):
     """Why this entry may not show, or "" if it may."""
     name = (entry.get("name") or "").strip()
     if not name:
@@ -98,7 +93,7 @@ def _slug(name):
     return "".join(c if c.isalnum() else "-" for c in name.lower()).strip("-")
 
 
-def _person(entry, today, ticker_days=14):
+def _person(entry, today, ticker_days=1):
     banner_until = _day(entry.get("banner_until"))
     return {
         "slug": _slug(entry["name"]),
@@ -122,7 +117,7 @@ def build(today=None, cfg=None, allow_placeholder=None):
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
     minimum = int(cfg.get("min_sources") or 2)
-    days = int(cfg.get("ticker_days") or 14)
+    days = int(cfg.get("ticker_days") or 1)
     people = []
     for entry in cfg.get("entries") or []:
         why = check(entry, minimum, today, allow_placeholder, days)

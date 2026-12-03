@@ -973,7 +973,7 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
 .memorial:hover .mb-run { animation-play-state: paused; }
 .mb-item { display: inline-flex; align-items: center; gap: 6px; margin-right: 64px; color: inherit; text-decoration: none; font-size: 14px; }
 .mb-item:hover .mb-name { text-decoration: underline; }
-.mb-item svg { width: 26px; height: 26px; flex: none; opacity: .85; margin-right: 4px; }
+.mb-item svg { width: 34px; height: 34px; flex: none; margin-right: 4px; overflow: visible; }
 .mb-name { font-weight: 600; letter-spacing: .02em; }
 .mb-yrs, .mb-sep, .mb-desc { color: #a9a59b; font-size: 13px; }
 .mb-q { font-style: italic; }
@@ -1012,7 +1012,7 @@ body.paged #memorial { flex: none; }
             <a class="link" href="/brief">Today's Brief</a>
             <a class="link parked" href="/signals">Signals</a>
             <span class="icon-btn" title="Search (not yet wired up)">&#128269;</span>
-            <a class="link" href="/memorial" id="memLink" hidden>Remembered</a>
+            <a class="link" href="/memorial" id="memLink" hidden>In Memoriam</a>
             <a class="link" href="#manifesto">Manifesto</a>
             <a class="link" href="#founder">About the Builder</a>
         </div>
@@ -1879,7 +1879,18 @@ body.paged #memorial { flex: none; }
         let closed = false;
         try { closed = sessionStorage.getItem('memorial-closed') === sig; } catch (e) {}
         if (bl.length && !closed) {
-            const wreath = '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/></svg>';
+            const wreath = (() => {
+                let g = '';
+                for (let i = 0; i < 16; i++) { const t = i * 22.5, c = i % 2 ? '#4f7a4a' : '#6d9a5f';
+                    g += '<ellipse cx="32" cy="10" rx="3.2" ry="7" fill="' + c + '" transform="rotate(' + t + ' 32 32) rotate(' + (i % 2 ? 28 : -28) + ' 32 10)"/>'; }
+                const fl = [['#fffdf5', '#e0b84a'], ['#e8c04e', '#fff6d0'], ['#fff3a8', '#d9a62c'], ['#fffdf5', '#e0b84a']];
+                for (let i = 0; i < 8; i++) { const t = i * 45 + 22.5, f = fl[i % 4];
+                    g += '<g transform="rotate(' + t + ' 32 32)"><g transform="translate(32 10.5)">'
+                        + [0, 72, 144, 216, 288].map(r => '<ellipse cx="0" cy="-2.6" rx="1.7" ry="2.6" fill="' + f[0] + '" stroke="#b99a3a" stroke-width=".3" transform="rotate(' + r + ')"/>').join('')
+                        + '<circle r="1.5" fill="' + f[1] + '"/></g></g>'; }
+                return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="#3f6a3c" stroke-width="1.4"/>' + g
+                    + '<g fill="#e0b84a" stroke="#b99a3a" stroke-width=".4"><path d="M32 55c-6-5-10 0-7 3s6-1 7-3zM32 55c6-5 10 0 7 3s-6-1-7-3z"/><path d="M31 56l-3 7h3zM33 56l3 7h-3z"/><circle cx="32" cy="55.5" r="1.6"/></g></svg>';
+            })();
             const one = bl.map(b => '<a class="mb-item" href="/memorial#' + esc(b.slug) + '">' + wreath
                 + '<span class="mb-name">' + esc(b.name) + '</span> <span class="mb-yrs">' + esc(b.born + '\u2013' + b.died) + '</span>'
                 + (b.placeholder ? '<span class="m-test">TEST</span>' : '')
