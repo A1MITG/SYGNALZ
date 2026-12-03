@@ -29,13 +29,13 @@ def test_off_with_no_entries():
 
 def test_shows_when_gate_met():
     out = run(entry())
-    assert out["active"] and out["people"][0]["born"] == "1930" and out["banner"] is None
+    assert out["active"] and out["people"][0]["born"] == "1930" and out["banners"] == []
 
 
 def test_birth_year_is_the_date_and_died_is_optional():
     p = run(entry())["people"][0]
     assert memorial._life(p) == "born 1930"
-    assert memorial._life(run(entry(died=2026))["people"][0]) == "born 1930, died 2026"
+    assert memorial._life(run(entry(died=2026))["people"][0]) == "1930 - 2026"
 
 
 def test_needs_birth_year_and_tribute():
@@ -86,14 +86,14 @@ def test_quote_needs_source_but_is_optional():
     assert run(entry(quote="A line.", quote_source="A book"))["people"][0]["quote"] == "A line."
 
 
-def test_banner_is_one_person_and_expires_sooner():
+def test_banner_turns_through_everyone_and_expires_sooner():
     both = run(entry(name="Sample Person", banner=True, banner_until="2026-12-05"),
                entry(name="Other Person", banner=True, banner_until="2026-12-05",
                      sources=[{"outlet": "A", "url": "https://a.example/x", "headline": "Other Person dies"},
                               {"outlet": "B", "url": "https://b.example/y", "headline": "Other Person obituary"}]))
-    assert len(both["people"]) == 2 and both["banner"]["name"] == "Sample Person"
+    assert len(both["people"]) == 2 and [b["name"] for b in both["banners"]] == ["Sample Person", "Other Person"]
     late = memorial.build(date(2026, 12, 6), {"entries": [entry(banner=True, banner_until="2026-12-05")]})
-    assert late["active"] is True and late["banner"] is None
+    assert late["active"] is True and late["banners"] == []
 
 
 def test_placeholder_only_on_test_site():

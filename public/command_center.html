@@ -970,6 +970,12 @@ body.paged .pg-founder .founder { display: flex; align-items: center; justify-co
 .memorial-in { max-width: 980px; margin: 0 auto; display: flex; gap: 16px; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; position: relative; }
 .memorial svg { width: 44px; height: 44px; flex: none; opacity: .85; }
 .memorial .m-name { font-weight: 600; letter-spacing: .02em; font-size: 15px; }
+.memorial .m-slides { display: grid; }
+.memorial .m-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.memorial .m-slide.cur { opacity: 1; visibility: visible; }
+.memorial .m-dots { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+.memorial .m-dots i { width: 7px; height: 7px; border-radius: 50%; background: #3a4048; cursor: pointer; }
+.memorial .m-dots i.cur { background: #cfd6c8; }
 .memorial .m-years, .memorial .m-desc { font-size: 12px; color: #a9a59b; }
 .memorial .m-quote { font-style: italic; font-size: 14px; line-height: 1.45; margin-top: 4px; max-width: 640px; }
 .memorial .m-quote cite { font-style: normal; color: #a9a59b; font-size: 12px; }
@@ -1879,20 +1885,33 @@ body.paged #memorial, body.paged #memTick { flex: none; }
         if (!m || !m.active || !m.people || !m.people.length) return;
         const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
         const link = document.getElementById('memLink'); if (link) link.hidden = false;
-        const b = m.banner, el = document.getElementById('memorial');
+        const bs = (m.banners || []).filter(Boolean), el = document.getElementById('memorial');
+        const life = p => p.died ? p.born + ' - ' + p.died : 'born ' + p.born;
         let closed = false;
-        try { closed = b && sessionStorage.getItem('memorial-closed') === b.name; } catch (e) {}
-        if (b && !closed) {
+        try { closed = sessionStorage.getItem('memorial-closed') === '1'; } catch (e) {}
+        if (bs.length && !closed) {
+            const slide = b => '<div class="m-slide"><div class="m-name"><a href="/memorial#' + esc(b.slug) + '">In memoriam: ' + esc(b.name) + '</a>' + (b.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
+                + '<div class="m-years">' + esc([life(b), b.description].filter(Boolean).join(' · ')) + '</div>'
+                + (b.quote ? '<div class="m-quote">“' + esc(b.quote) + '” <cite>' + esc(b.quote_source) + '</cite></div>' : '<div class="m-quote">' + esc(b.tribute) + '</div>') + '</div>';
             el.innerHTML = '<div class="memorial-in">'
                 + '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#cfd6c8" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="21"/><path d="M32 11c-6 4-8 10-6 16M32 11c6 4 8 10 6 16M11 32c4-6 10-8 16-6M53 32c-4-6-10-8-16-6M32 53c-6-4-8-10-6-16M32 53c6-4 8-10 6-16" stroke="#7d9a7a"/><path d="M28 58l4-6 4 6" stroke="#a9a59b"/></svg>'
-                + '<div><div class="m-name"><a href="/memorial#' + esc(b.slug) + '">In memoriam: ' + esc(b.name) + '</a>' + (b.placeholder ? '<span class="m-test">TEST</span>' : '') + '</div>'
-                + '<div class="m-years">' + esc(['born ' + b.born, b.description].filter(Boolean).join(' · ')) + '</div>'
-                + (b.quote ? '<div class="m-quote">“' + esc(b.quote) + '” <cite>' + esc(b.quote_source) + '</cite></div>' : '<div class="m-quote">' + esc(b.tribute) + '</div>') + '</div>'
-                + '<button class="m-x" aria-label="Dismiss">×</button></div>';
+                + '<div class="m-slides" aria-live="polite">' + bs.map(slide).join('') + '</div>'
+                + '<button class="m-x" aria-label="Dismiss">×</button></div>'
+                + (bs.length > 1 ? '<div class="m-dots">' + bs.map((_, i) => '<i></i>').join('') + '</div>' : '');
             el.classList.add('on');
-            el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', b.name); } catch (e) {} };
+            const slides = el.querySelectorAll('.m-slide'), dots = el.querySelectorAll('.m-dots i');
+            let at = 0;
+            const show = i => { at = (i + slides.length) % slides.length; slides.forEach((x, k) => x.classList.toggle('cur', k === at)); dots.forEach((x, k) => x.classList.toggle('cur', k === at)); };
+            show(0);
+            if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                let hold = false;
+                el.addEventListener('mouseenter', () => hold = true); el.addEventListener('mouseleave', () => hold = false);
+                setInterval(() => { if (!hold && !document.hidden) show(at + 1); }, 7000);
+            }
+            dots.forEach((d, k) => d.onclick = () => show(k));
+            el.querySelector('.m-x').onclick = () => { el.classList.remove('on'); try { sessionStorage.setItem('memorial-closed', '1'); } catch (e) {} };
         }
-        const items = m.people.map(p => '<a class="m-item" href="/memorial#' + esc(p.slug) + '"><b>' + esc(p.name) + '</b> (born ' + esc(p.born) + '): ' + esc(p.tribute) + '</a>').join('');
+        const items = m.people.map(p => '<a class="m-item" href="/memorial#' + esc(p.slug) + '"><b>' + esc(p.name) + '</b> (' + (p.died ? esc(p.born) + ' - ' + esc(p.died) : 'born ' + esc(p.born)) + '): ' + esc(p.tribute) + '</a>').join('');
         const tick = document.getElementById('memTick');
         tick.innerHTML = '<a class="m-label" href="/memorial">REMEMBERED</a><div class="m-view"><div class="m-run">' + items + items + '</div></div>';
         tick.classList.add('on');

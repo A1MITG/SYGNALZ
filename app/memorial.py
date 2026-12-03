@@ -1,7 +1,7 @@
 """In memoriam (2026-12-03): the banner, the running ticker and the /memorial page.
 
 config/memorial.yaml lists people by hand. build() returns what the page shows
-today: {"active": False}, or {"active": True, "banner": {...}|None, "people": [...]}.
+today: {"active": False}, or {"active": True, "banners": [...], "people": [...]}.
 scripts/build_memorial.py writes it to public/memorial.json and renders
 public/memorial.html; with nobody active there is no page and no file, so the
 whole section disappears. Nothing is picked from the news.
@@ -124,12 +124,11 @@ def build(today=None, cfg=None, allow_placeholder=None):
         people.append(_person(entry, today))
     if not people:
         return dict(OFF)
-    banner = next((p for p in people if p["banner"]), None)
-    return {"active": True, "banner": banner, "people": people}
+    return {"active": True, "banners": [p for p in people if p["banner"]], "people": people}
 
 
 def _life(p):
-    return f"born {p['born']}" + (f", died {p['died']}" if p["died"] else "")
+    return f"{p['born']} - {p['died']}" if p["died"] else f"born {p['born']}"
 
 
 def render(data, template=None):
