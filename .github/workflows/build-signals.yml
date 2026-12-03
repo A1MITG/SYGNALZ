@@ -245,6 +245,7 @@ jobs:
           cp public/manifesto/*.html /tmp/signals-deploy/manifesto/
           # In-memoriam banner data (off unless switched on in config/memorial.yaml).
           [ -f public/memorial.json ] && cp public/memorial.json /tmp/signals-deploy/ || true
+          [ -f public/memorial.html ] && cp public/memorial.html /tmp/signals-deploy/ || true
           mkdir -p /tmp/signals-deploy/snapshots /tmp/signals-deploy/search
           cp -r public/snapshots/. /tmp/signals-deploy/snapshots/
           cp -r public/search/. /tmp/signals-deploy/search/
@@ -295,7 +296,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add index.html command_center_data.json img signals.html signal.css signals.json brief.html archive.html manifesto.html manifesto snapshots search vercel.json api
           git add civils.html civils_data.json 2>/dev/null || true
-          git add memorial.json 2>/dev/null || true
+          git add memorial.json memorial.html 2>/dev/null || git add memorial.json 2>/dev/null || true
           git commit -q -m "Signals rebuild: $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$DEPLOY_BRANCH"
 
