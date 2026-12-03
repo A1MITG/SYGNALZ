@@ -1,0 +1,458 @@
+{
+ "built_at": "2026-12-03T06:37:30.172684+00:00",
+ "freshness_hours": 48,
+ "tiles": [
+  {
+   "id": "polity",
+   "name": "Polity & Governance",
+   "paper": "GS II",
+   "stories": [
+    {
+     "title": "SC refuses urgent hearing on AAP plea on disqualification of rebel Rajya Sabha MPs ahead of Delimitation Bill vote",
+     "url": "https://www.thehindu.com/news/national/sc-refuses-urgent-hearing-on-aap-plea-on-disqualification-of-rebel-rajya-sabha-mps-ahead-of-delimitation-bill-vote/article71772035.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:20:07+05:30",
+     "why": [
+      "rajya sabha",
+      "bill",
+      "delimitation"
+     ],
+     "score": 4,
+     "origin": "feed"
+    },
+    {
+     "title": "A bigger Lok Sabha: What will need to change in Parliament’s functioning?",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOd3ZYMUpNN2U5RThmSGhUdW5pX1o0THU0YjhxWmxHaDJOUEFuNkowWnNjQUhwYlQ2QkJpcV82bTVabC14Y3ZhLTJIS18zN3FFZmdienFubUxmRGRRdUpIaVp6cjVGT3g2WjM4U05Rd0pzR01yNzNSZU1heEtYaExvUHNVb2U2OTFHUVdQNGJHTVl3ZUxHY1BFUE9DcDQ5VlJUUVZWODJqS1JsQS1fdDc4Vmh0RlQ4YUFSNENSLVR1Y1E1RnZUSW1rYkl4ckJheTdxRjlKVHdtV2xfSkXSAeIBQVVfeXFMUGpzRC1SLUtuRkZvdllmaGszc2lMend2QTlFclVLNmlBTzhleUk5RnV4TGhwWE5iZXJNVnRoay1ETzVVSWluTk1RdzRUNzJad3NKbFN2VlJZRjI3OEZleFNmTml5ZVJDM3JOLTZJbS1XdjRsUW5OZEVPazNMN1BnOXVSSkNqbkVMZThXb05ZYzVCZFN1Vm54QU9HN2VtRm9NLTY0ZkdISmNUdFNjVU9zcWZOczY1ZmNkdzlJQzRtRkN2MWlKZFgwTVE0cGRIOHBwbmVrV19rLWhTZFgyRUFaMjQ0UQ?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-03T00:30:35+00:00",
+     "why": [
+      "parliament",
+      "lok sabha"
+     ],
+     "score": 3,
+     "origin": "feed"
+    },
+    {
+     "title": "Delimitation Bills likely to clear Rajya Sabha, but why Upper House stands to lose",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZkFOOGlxNnExMXdHYVdfVy1JallmQk5tUXFuQ1BienRTa0tnNjNDLTdtVnhTaXctUUVPX2EtVjhhUnJGT2dlQUFRLUJxc3JrbV8zRUhyM3RLaXhuLU5KeVBlUlNQdlIwWW5Zc2o2NUtiOXhSUDVVd3d0bDJjS2FncE9wTnlJeVN6OGtMajNaS1ZBME9JQmc0M05mR21XVGo3dGpNU1YxX2hacEFQcVg2V2VBQ2lFdXhVbWfSAcABQVVfeXFMTmFtZ0w3N2FQMEIzMjBnX1VuVUdzUEFRNHBRRFp2cnNWanZYaFBHejhtR0l2cEhTcVlsbXM4cVR6Y1Y3eXJnV3ZXQURKdGFJYThoa3RPMXhvY2JPSThmMXlSY0dZOS1MNGVHSmhYRmdlamZQemtwZm5mYWttY0NCTGZKbmJRSk9CN0dDMmRrR0lfYS10ZVdDN0pDRE8zVDhrdDVYckZvSVV2bnJzRjNzR19xbnM0WTFXSTFXSVE0c0l3?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-02T00:28:26+00:00",
+     "why": [
+      "rajya sabha",
+      "delimitation"
+     ],
+     "score": 3,
+     "origin": "feed"
+    },
+    {
+     "title": "Delimitation: Why Constituent Assembly linked Lok Sabha seats to population",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQSDdFWDctbU0yWExpWXp6NTBrcy1BemZ6NXlRanRJU2d0Z2VZVFJOQ19BNkROSnpUS3VHR3BXZWRnclZaZFg4RmM4al9jUGJBWVAybEd6cFZZMk5EbzFUNGlqbzU5TmphX0lVZFZ3VlVUS0tLaXJRalh4MDYtSHhVWWhRVkQxM05jRGNQNVlQSHloYmdVdFlRT1F6eWN5ZVEzTjZtalA2REZZU0MyME9mWUxBQ3lwb3RMcHYxMUdZU2VYZE5KVzV6M1VHU3jSAdMBQVVfeXFMUERjMWJPMEN5RTFrb1pGQ01oQ1FOZWI4dmFZTFFneHR2SVVKTDJCeVltLVZUakJ2TEpfbFNoM2dMUzE4Q3hfa29FdkRyc1p2VEJPS2dwUjhsZTFva1N0MElabU92XzN5QkZHSUxqS2g3V2tyR0RHVWszQldYSlpZeG11dkpRUUJoVnRjYnJtbzJXbnNUZ0ZzdWdhMWtjdmNjaW5sVEZjZ05hbWlyeWloekxFdW1kQzhOMGlyN3pXM28yc2NUWVh4amp4TmFNMXRoelRvNA?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-01T08:45:00+00:00",
+     "why": [
+      "lok sabha",
+      "delimitation"
+     ],
+     "score": 3,
+     "origin": "feed"
+    },
+    {
+     "title": "Supreme Court permits businessman accused in banking fraud to visit Singapore, Nepal for family functions",
+     "url": "https://www.thehindu.com/news/national/supreme-court-permits-businessman-accused-in-banking-fraud-to-visit-singapore-nepal-for-family-functions/article71771971.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:59:33+05:30",
+     "why": [
+      "supreme court"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "Special Parliament session on delimitation LIVE: Opposition protests Rijiju's remarks on Kapil Sibal; demands apology",
+     "url": "https://www.thehindu.com/news/national/parliament-session-on-delimitation-bill-rajya-sabha-voting-debate-live-updates-december-3-2026/article71771703.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:59:21+05:30",
+     "why": [
+      "parliament",
+      "delimitation"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "Oil & Gas Outlook 2027: New frontiers, rules under review",
+     "url": "https://www.bnamericas.com/en/news/oil--gas-outlook-2027-new-frontiers-rules-under-review",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "rules under"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "Lok Sabha to have 850 members now: What history, data say on MPs’ role, limitations",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOa01RN0NhaU1HbzJjRV81WkQ3RGlVVGcyb0ttN2tfV0xDMmxIdmxzdGJiSUFSaGJySjlVb014dVI3S0FWdkdBSUxwdTY1c2ZRMjJkSEktSHFYZHVDQ2tkUjVSanlheUVLYmJyLVRfNXF3aXM0UFZXWTJUb3haNm42dVJSUmVNb2dIVVRuZTVZSTdkMGt5Z2FVMkViRllUSkc3a3BCVFBHWVA1SUJrY19IUTNKSE9QYi1SbklDSUN0Nk9TZEM0bW5SaXE2NmFoUkHSAdYBQVVfeXFMT0NPRnBPRGxxdWF5WTdFeGUtRDg4WDR1NW5TUEVtWm1fY0YzN1dUSF9jTC1qUHBhXzRPOTBrc2ZFSkxVR0hjd1BVdndQRlpmeFVnOENQRlhKeEtlSWlOMUFGcHJFNmU5MGZSOE04dGpaQ181aVlIV3pwV3NOZ2JxZTRiX0lSUjlGaHg4OWRLWUN5NnUteVZZSjJqN1ZpZ2xOVjlIN05FamdzT3hkdG9ZbThLQ3A3V2M0Y2tkQ2pfMTVmYm1kUnpMWFdyUzRXZ1lWRGFOZ2gxUQ?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-02T05:51:31+00:00",
+     "why": [
+      "lok sabha"
+     ],
+     "score": 2,
+     "origin": "feed"
+    }
+   ]
+  },
+  {
+   "id": "schemes",
+   "name": "Schemes & Policy",
+   "paper": "GS II",
+   "stories": []
+  },
+  {
+   "id": "ir",
+   "name": "International Relations",
+   "paper": "GS II",
+   "stories": [
+    {
+     "title": "Two-horse race? US and China lead global drug development while Europe lags",
+     "url": "https://www.scmp.com/business/china-business/article/3376541/two-horse-race-us-and-china-lead-global-drug-development-while-europe-lags",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "china",
+      "US",
+      "europe"
+     ],
+     "score": 3,
+     "origin": "signal"
+    },
+    {
+     "title": "As Rubio warns Ukraine war could spread, how could NATO be drawn in?",
+     "url": "https://www.aljazeera.com/news/2026/12/3/as-rubio-warns-ukraine-war-could-spread-how-could-nato-be-drawn-in?traffic_source=rss",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "nato",
+      "ukraine"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "The case for a 5-way summit at the G20 in Miami",
+     "url": "https://www.scmp.com/opinion/china-opinion/article/3376375/case-5-way-summit-g20-miami",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "summit",
+      "g20"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "US Congressman says Jensen Huang conceded Nvidia chips went to China; alleges White House guided testimony",
+     "url": "https://economictimes.indiatimes.com/tech/technology/us-congressman-says-jensen-huang-conceded-nvidia-chips-went-to-china-alleges-white-house-guided-testimony/articleshow/136362404.cms",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "china",
+      "US"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "Nvidia showed 'disregard' for national security, endangered US AI lead: US House Select Committee on China",
+     "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/nvidia-showed-pattern-of-disregard-for-national-security-endangered-us-ai-lead-us-house-select-committee-on-china/articleshow/136398975.cms",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "china",
+      "US"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "Official visit of Foreign Secretary to UAE",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE16S2xzclNqM2tLQV9xcVkxUExCREZmb2duVTAzekptdGFTak9pV29YSl9DeUdzUW45Uk83MUh3T1d2NVhKSll6ajQtVmZsVjhoS1k4TmhibXZiRjg?oc=5",
+     "source": "Ministry of External Affairs",
+     "date": "2026-12-02T01:53:21+00:00",
+     "why": [
+      "foreign secretary"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "Iran war live: Houthi missile debris hits Riyadh office tower; four injured",
+     "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?traffic_source=rss",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "iran"
+     ],
+     "score": 1,
+     "origin": "signal"
+    },
+    {
+     "title": "Decades of trips but just 2 state visits: inside the Kim dynasty’s China diplomacy",
+     "url": "https://www.scmp.com/news/china/diplomacy/article/3376515/decades-trips-just-2-state-visits-inside-kim-dynastys-china-diplomacy",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "china"
+     ],
+     "score": 1,
+     "origin": "signal"
+    }
+   ]
+  },
+  {
+   "id": "economy",
+   "name": "Economy",
+   "paper": "GS III",
+   "stories": [
+    {
+     "title": "Can FD interest rates increase after RBI MPC?",
+     "url": "https://economictimes.indiatimes.com/wealth/save/highest-fd-interest-rates-ahead-of-rbi-mpc-repo-meeting-are-good-days-for-fixed-deposit-investors-back-25-50-bps-rise-may-lead-to-higher-rates/articleshow/136372208.cms",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "rbi",
+      "interest rates"
+     ],
+     "score": 3,
+     "origin": "signal"
+    },
+    {
+     "title": "‘Sizzling’ exports gave GDP growth a lift in Sept quarter. Will it hold?",
+     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQdHZBVVQ0UHpJZ0FOd2ZkXzBFSjk4LUJsLXQtMkFfSldKV3hwaVU2T2JncFZEZ1VOZ1ZWbHo2WUVnc1dFeDNncWkyZkMxTDUyazA5QUE2VVI2aFpSbEpPejhDdFFVOWtLc1JacFVmMkhsLTJ0LU9jNDNyVkt0aVkwRkk2Z1gweEFJcjdabEVSeUw0bjRMRllHNEczYmFnaVVjWWhZYmNrYjNzVFZKSVZSX1draFVpSDRKT1dDYmJoZXppMGZkd2EwNzdBaDF5ZkxLa0VUQ0xCRVh6UdIB4AFBVV95cUxQdmtweGthek5oeVBacmswMDdIRVM1TnVWU2phd2l2NjVYU0IwcUg4dWJpS2NOTXV1dkNIbXp4NFVPams3S3RjSkVGOGUxN0gzYy1TVGNqcTBxblQ3bWp2WGVmQ0tFN0g3WmJhS0NXc3lhN25SdG51RHllbnFWdW0zS28zUG1HUHVrTjFsTU56WDllMlNackJBMHV1LUhncTR0NFE2ZkN0Rk96LW9PYTV0OVZQN3F5X281YnZfbjM1WnZhamlWUVJCdHd0TzdkTzYzR2Z6SURlLUx5eWVnYnBMRA?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-01T07:26:53+00:00",
+     "why": [
+      "gdp",
+      "exports"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "Central Banks Concerned About Global Payments Systems Attacks, Study Shows",
+     "url": "https://www.insurancejournal.com/news/international/2026/12/02/894159.htm",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "banks"
+     ],
+     "score": 1,
+     "origin": "signal"
+    },
+    {
+     "title": "Ghana inflation slows slightly in November, staying below central bank target",
+     "url": "https://www.zawya.com/en/economy/africa/ghana-inflation-slows-slightly-in-november-staying-below-central-bank-target-2690278",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "inflation"
+     ],
+     "score": 1,
+     "origin": "signal"
+    },
+    {
+     "title": "Kharif foodgrain production projected to fall 29 million tonnes short of target",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxObnpwdWtCZURtSTBkRXdfUDRwMU9Zc2lCakxCYzJYYzJ0YlFGUDFRendKcm44WWdiWFBXcXJwUXlWX0hEcmloZHpxRjlBVmstYlZKalN1cGtMUDI1MEdseWxERVJaSkdhY3dBM0lvMll5WkFNRVFaaXFkTllCaDFwMFpCdWY3T3JpUmFuSXRFdkJKaEFQOTkxai1LNEZuOXIxWVYtNHVVMkVOVG5zT2J0SllSNV9USkVadHNqdnlyWdIBzAFBVV95cUxOLTlnUERUbzhIeGllV0lVVTlNaFVfOVNKei00elpiellrMlkxenFUSl9BZFB3dlZJaG5fZVFJeWhpREVyUFRsQ2duVV9DR0ZmZGstOEdsTW03NUlPb2N0M3NqczdER3ZXS2JUNGE5aDExa2dfYjl2UGFYWHhPYnpMcHk4RC1OaTVsQXF0UEpCdXpRcVFkU3J5ZVNJdjEwbUVSXzMtMkhXNzJQUmRkR3ViTEJET0NvLUNYdGV1VlVFazNpSG1Pa2RMeDBoUEM?oc=5",
+     "source": "Down To Earth",
+     "date": "2026-12-01T10:00:41+00:00",
+     "why": [
+      "kharif"
+     ],
+     "score": 1,
+     "origin": "feed"
+    }
+   ]
+  },
+  {
+   "id": "environment",
+   "name": "Environment & Ecology",
+   "paper": "GS III",
+   "stories": [
+    {
+     "title": "Analysis: The Net Zero Framework – abandoned, or in abeyance?",
+     "url": "https://theloadstar.com/analysis-the-net-zero-framework-abandoned-or-in-abeyance/",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "net zero"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "Commission for Air Quality Management (CAQM)",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZDBNYWZVZndqV01QQUFhbGhzbXVxTUZqTy1vNUF0dTdubEVQSjYyb2gzT0twY0RLRnBHRHh2SnFnb3ZPeXpBZGZEUzBxUWlmdW5XNHh1Ukl6UGZydXZUUExaamhLZHdzN1gxUkRIYWczUEVUazU0WWhDTUxjamE5MHBrVXdqQQ?oc=5",
+     "source": "Down To Earth",
+     "date": "2026-12-02T05:12:36+00:00",
+     "why": [
+      "air quality"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "Visakhapatnam institute proposes coal use without burning ahead of COP32 climate talks",
+     "url": "https://www.thehindu.com/news/cities/Visakhapatnam/visakhapatnam-institute-proposes-coal-use-without-burning-ahead-of-cop32-climate-talks/article71769300.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:25:22+05:30",
+     "why": [
+      "climate"
+     ],
+     "score": 1,
+     "origin": "feed"
+    },
+    {
+     "title": "Climate Scenario Analysis: A Practical Playbook for Lloyd’s Managing Agents",
+     "url": "https://lmalloyds.com/campaigns/climate-scenario-analysis-a-practical-playbook-for-lloyds-managing-agents/",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "climate"
+     ],
+     "score": 1,
+     "origin": "signal"
+    },
+    {
+     "title": "Simply Put: AQI poor",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBxelh4MENzQTZVSzltdDY0Z2poQ2NQTmJmLXA0aV9uT2VRbVExcU9RX2YyVWcwbmtWSXVpSUc1RDNiQ3pKbUw2V3FGNDNFQVNXVFkxNTZJN1JnUGV1SmFBYjlrYXjSAXJBVV95cUxNaVFfYlZPbWxlX0xYZ01HaXhoUmw3WW83c1ZseEc5WUdSc2JJdGRHcHQzYXdvMFZ3R2tVbEZXTi1ld2hhQi1YaDBVdGFhYndFV3RkMWNGUUd4cXVndmNkX1FLZ1haVzA1dkcyMENjdHRNSkE?oc=5",
+     "source": "Down To Earth",
+     "date": "2026-12-01T07:51:47+00:00",
+     "why": [
+      "aqi"
+     ],
+     "score": 1,
+     "origin": "feed"
+    }
+   ]
+  },
+  {
+   "id": "scitech",
+   "name": "Science & Tech",
+   "paper": "GS III",
+   "stories": [
+    {
+     "title": "ICICI’s CSR arm commits ₹500 cr to IISC’s Cancer care research",
+     "url": "https://www.thehindubusinessline.com/money-and-banking/icicis-csr-arm-commits-500-cr-to-iiscs-cancer-care-research/article71768742.ece",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "iisc",
+      "research"
+     ],
+     "score": 2,
+     "origin": "signal"
+    },
+    {
+     "title": "Kerala HC expresses dissatisfaction over ‘road safety plan’ in collaboration with IIT Madras",
+     "url": "https://www.thehindu.com/news/national/kerala/kerala-hc-expresses-dissatisfaction-over-road-safety-plan-in-collaboration-with-iit-madras/article71770805.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:35:23+05:30",
+     "why": [
+      "iit"
+     ],
+     "score": 1,
+     "origin": "feed"
+    },
+    {
+     "title": "Nvidia to SpaceX, why tech giants want to take data centres into space",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUGxla0ExcFFibmsxVFBjVGw3a2RYNWo5RTd6Z2Vrb1c1akd6bmhwQlZtZ1AwdEFPNHVSYW0yRUlQZWJUTTBxQUk3QnJIMkc1bm1UUUNFM0FKYlZtRXU0MGZZeTVoNXJoQkl5SGVWMUxMYW8zT1hVc1BtMkZmNVJKLXNYSEJvcEdYRG1MSHZSMHdyWWxCWHlFbjZpMGtJSVUtUGdjUGNKRE1rdno00gGzAUFVX3lxTE42eVRzVEpaX2N5M3NDN1RxV3RpeTVHck4wY0t3LVBoeHFGRW5ERG9TRnU4WTVtOWc3elg3VjNrTGdQY1Y5SHhmQjRBRXZVbUpDUjRCMGYzU0xiV0VBdnNPNWZsYzNLeDRveUt6OFlPbDhnSDR5MzY2MkJ1R244anF0LTEyWnh0V2o3d0VuYkpHY2Q3bmpaNkJZejRiUW02ZTdqRzlPR1JoWTVtWkg4Q2RrRWs4?oc=5",
+     "source": "The Indian Express",
+     "date": "2026-12-02T07:09:36+00:00",
+     "why": [
+      "space"
+     ],
+     "score": 1,
+     "origin": "feed"
+    }
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Security",
+   "paper": "GS III",
+   "stories": [
+    {
+     "title": "24 Tamil Nadu, Karaikal fishermen arrested by Sri Lankan Navy",
+     "url": "https://www.thehindu.com/news/national/tamil-nadu/24-tamil-nadu-karaikal-fishermen-arrested-by-sri-lankan-navy/article71772021.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:48:19+05:30",
+     "why": [
+      "navy"
+     ],
+     "score": 1,
+     "origin": "feed"
+    },
+    {
+     "title": "Moment missile hits central Kyiv",
+     "url": "https://www.aljazeera.com/video/newsfeed/2026/12/3/moment-missile-hits-central-kyiv?traffic_source=rss",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "missile"
+     ],
+     "score": 1,
+     "origin": "signal"
+    },
+    {
+     "title": "Trump seeks $1.5 trillion US military budget",
+     "url": "https://economictimes.indiatimes.com/news/defence/trump-seeks-1-5-trillion-us-military-budget-for-fy27-warns-congress-against-cuts/articleshow/136397820.cms",
+     "source": "",
+     "date": "2026-12-03T04:27:23+00:00",
+     "why": [
+      "military"
+     ],
+     "score": 1,
+     "origin": "signal"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social Issues",
+   "paper": "GS I & II",
+   "stories": [
+    {
+     "title": "History of disability question in Indian census | World Disability Day 2026",
+     "url": "https://www.thehindu.com/infographics/2026-12-03/disability-questions-in-indian-census-history-rpwd-act/index.html",
+     "source": "The Hindu",
+     "date": "2026-12-03T11:43:11+05:30",
+     "why": [
+      "disability",
+      "census"
+     ],
+     "score": 2,
+     "origin": "feed"
+    },
+    {
+     "title": "More women level fresh allegations against Keralam YouTuber ‘Shaji Pappan’",
+     "url": "https://www.thehindu.com/news/national/kerala/more-women-level-fresh-allegations-against-keralam-youtuber-shaji-pappan/article71771884.ece",
+     "source": "The Hindu",
+     "date": "2026-12-03T10:40:18+05:30",
+     "why": [
+      "women"
+     ],
+     "score": 1,
+     "origin": "feed"
+    }
+   ]
+  }
+ ],
+ "stats": {
+  "read": 170,
+  "placed": 34,
+  "excluded_or_unmatched": 116,
+  "stale": 3,
+  "duplicate": 1
+ }
+}

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIGNAL — Today's Brief · Thursday, 3 December 2026</title>
+<!-- Rendered by app/analysis/brief.py for both the static build (public/brief.html)
+     and Flask's /brief. Text only by design: no images, no scripts. -->
+<style>
+:root {
+    --navy: #0b1524; --ink: #0a0a0a; --slate: #5a6472; --slate-light: #8a94a2;
+    --rule: #e3e6ea; --link: #1a4fbf; --paper: #ffffff;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: Consolas, "SF Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); }
+.brief { max-width: 720px; margin: 0 auto; padding: 44px 24px 56px; }
+header { border-bottom: 2px solid var(--navy); padding-bottom: 14px; margin-bottom: 8px; }
+.mast { font: 700 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--slate); margin-bottom: 10px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.2; color: var(--navy); }
+.dateline { margin-top: 6px; font-size: 13px; color: var(--slate); }
+section { padding: 22px 0 4px; border-bottom: 1px solid var(--rule); }
+section:last-of-type { border-bottom: 0; }
+h2 { font: 700 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--navy); margin-bottom: 12px; }
+ol { list-style: none; }
+li { margin-bottom: 14px; line-height: 1.45; }
+li a { font-family: var(--serif); font-size: 16.5px; color: var(--link); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.src { font: 10.5px var(--mono); color: var(--slate-light); white-space: nowrap; }
+.sum { font-size: 14px; color: var(--slate); }
+.empty { padding: 28px 0; font-family: var(--serif); font-size: 16px; color: var(--slate); }
+footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--slate); }
+footer a { color: var(--link); }
+@media (max-width: 600px) { .brief { padding: 28px 16px 36px; } h1 { font-size: 25px; } }
+.back-home { position: fixed; left: max(24px, env(safe-area-inset-left)); bottom: max(28px, env(safe-area-inset-bottom)); z-index: 10; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 16px 0 14px; border-radius: 999px; background: var(--navy); color: #fff; font: 600 12px/1 var(--sans); letter-spacing: .02em; text-decoration: none; box-shadow: 0 6px 18px rgba(11,21,36,.22); transition: transform .2s, box-shadow .2s; }
+.back-home:hover, .back-home:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(11,21,36,.3); }
+.back-home:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+/* Always on screen, so the way back is there from the first line. A short entrance on load only. */
+@media (prefers-reduced-motion: no-preference) {
+    .back-home { animation: back-home-in .45s cubic-bezier(.2,.8,.2,1) .15s both; }
+    @keyframes back-home-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+}
+@media (max-width: 1023px) { .back-home { left: max(20px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) { .back-home { left: max(16px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom)); } }
+@media print { .back-home { display: none; } footer a { color: inherit; text-decoration: none; } li a { color: var(--ink); } }
+/* Scroll-to-top: shared by the Command Center and Today's Brief. CSS only:
+   #top scrolls to the start of the page, the scroll timeline fades it in. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+.to-top { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 80; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #0b1524; color: #fff; border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 8px 22px rgba(0,0,0,.3); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
+.to-top svg { width: 20px; height: 20px; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.to-top:hover { background: #14243a; transform: translateY(-3px); box-shadow: 0 14px 30px rgba(11,21,36,.34); }
+.to-top:hover svg { transform: translateY(-2px); }
+.to-top:active { transform: translateY(0) scale(.94); transition-duration: .08s; }
+.to-top:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
+@supports (animation-timeline: scroll()) {
+    .to-top { animation: to-top-in linear both; animation-timeline: scroll(); animation-range: 240px 420px; }
+    @keyframes to-top-in { from { opacity: 0; scale: .6; translate: 0 16px; visibility: hidden; } to { opacity: 1; scale: 1; translate: 0 0; visibility: visible; } }
+}
+@media (max-width: 1023px) { .to-top { right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); } }
+@media (max-width: 600px) { .to-top { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } }
+@media print { .to-top { display: none; } }
+/* Paged layout (2 Dec 2026): on a screen at least 861 x 600 the masthead stays put
+   and each section is one page. The wheel, arrow keys and the round buttons move
+   one page; a section too long for the screen scrolls inside its page. */
+body.paged { height: 100vh; height: 100dvh; overflow: hidden; }
+body.paged .brief { height: 100%; max-width: 860px; display: flex; flex-direction: column; padding-bottom: 0; }
+body.paged header { flex: none; }
+body.paged .pager { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+body.paged .pager-track { height: 100%; transition: transform .55s cubic-bezier(.65,.05,.25,1); }
+body.paged .pg { height: 100%; overflow-y: auto; overflow-x: hidden; padding: 22px 0 56px; border-bottom: 0; scrollbar-width: thin; }
+body.paged .pg h2 { font-size: 13px; margin-bottom: 8px; padding: 8px 0 10px; display: flex; gap: 12px; align-items: baseline; position: sticky; top: -22px; background: var(--paper); z-index: 2; }
+h2 .ic { font-size: 18px; letter-spacing: 0; margin-right: 8px; vertical-align: -2px; }
+body.paged .pg h2 .ic { font-size: 24px; margin-right: 2px; }
+body.paged .pg h2 .n { margin-left: auto; font-weight: 400; color: var(--slate-light); letter-spacing: .08em; }
+body.paged .pg li { margin-bottom: 18px; }
+body.paged .pg li a { font-size: 19px; }
+body.paged .pg footer { margin-top: 28px; }
+body.paged .to-top, body.paged .to-bottom { animation: none; opacity: 1; visibility: visible; translate: none; scale: 1; }
+body.paged .to-top[hidden], body.paged .to-bottom[hidden] { display: none; }
+body.paged .back-home { bottom: max(28px, env(safe-area-inset-bottom)); }
+/* Down arrow below the up arrow, as on the home page. */
+.to-bottom { position: fixed; right: max(24px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 80; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: #0b1524; color: #fff; border: 1.5px solid rgba(255,255,255,.38); box-shadow: 0 8px 22px rgba(0,0,0,.3); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s, background-color .25s; }
+.to-bottom svg { width: 20px; height: 20px; }
+.to-bottom:hover { background: #14243a; transform: translateY(3px); }
+.to-bottom:focus-visible { outline: 2px solid #2f6fed; outline-offset: 3px; }
+.to-top { bottom: max(88px, calc(env(safe-area-inset-bottom) + 64px)); }
+@media (max-width: 600px) { .to-bottom { width: 44px; height: 44px; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); } .to-top { bottom: max(72px, calc(env(safe-area-inset-bottom) + 56px)); } }
+@media (prefers-reduced-motion: no-preference) { .to-bottom { animation: to-top-in linear both; animation-timeline: scroll(); animation-range: 240px 420px; } }
+@media print { .to-bottom, .pg-rail { display: none; } }
+.pg-rail { display: none; }
+body.paged .pg-rail { display: flex; position: fixed; right: 12px; top: 50%; transform: translateY(-50%); flex-direction: column; gap: 2px; z-index: 70; }
+.pg-rail button { position: relative; width: 20px; height: 18px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.pg-rail button::before { content: ''; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--slate-light); transition: transform .2s, background-color .2s; }
+.pg-rail button[aria-current="true"]::before { background: var(--link); border-color: var(--link); transform: scale(1.3); }
+.pg-rail button span { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 11px; background: var(--navy); color: #fff; padding: 4px 9px; border-radius: 4px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.pg-rail button:hover span, .pg-rail button:focus-visible span { opacity: 1; }
+.pg-rail button:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { body.paged .pager-track { transition: none; } }
+</style>
+<!-- Vercel Web Analytics: anonymous page views (no cookies). -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<article class="brief">
+    <header>
+        <p class="mast">SIGNAL · Today's Brief</p>
+        <h1>Thursday, 3 December 2026</h1>
+        <p class="dateline">Updated 09:57 IST · 70 stories across 14 areas · headlines link to the original reporting</p>
+    </header>
+
+<div class="pager" id="pager"><div class="pager-track" id="pagerTrack">
+
+    <section class="pg" data-title="🌍Global Affairs">
+        <h2>🌍Global Affairs<span class="n">1 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.aljazeera.com/news/2026/12/3/as-rubio-warns-ukraine-war-could-spread-how-could-nato-be-drawn-in?traffic_source=rss" target="_blank" rel="noopener">As Rubio warns Ukraine war could spread, how could NATO be drawn in?</a> <span class="src">aljazeera.com</span><br><span class="sum">Poland urges missile interceptions over Ukraine, as Italy warns against escalation beyond NATO&#39;s southern flank.</span></li>
+
+            <li><a href="https://www.aljazeera.com/news/liveblog/2026/12/3/iran-war-live-tehran-threatens-to-hit-regional-energy-hubs-if-attacked?traffic_source=rss" target="_blank" rel="noopener">Iran war live: Houthi missile debris hits Riyadh office tower; four injured</a> <span class="src">aljazeera.com</span><br><span class="sum">Saudi-led coalition says four injured after intercepted Houthi cruise missile debris hits Riyadh office tower.</span></li>
+
+            <li><a href="https://www.scmp.com/news/china/diplomacy/article/3376515/decades-trips-just-2-state-visits-inside-kim-dynastys-china-diplomacy" target="_blank" rel="noopener">Decades of trips but just 2 state visits: inside the Kim dynasty’s China diplomacy</a> <span class="src">scmp.com</span><br><span class="sum">Kim Jong-un arrived in Beijing on Tuesday for what is just the second state visit to neighbouring China by a North Korean leader in 44 years.</span></li>
+
+            <li><a href="https://www.scmp.com/opinion/china-opinion/article/3376375/case-5-way-summit-g20-miami" target="_blank" rel="noopener">The case for a 5-way summit at the G20 in Miami</a> <span class="src">scmp.com</span><br><span class="sum">At the Valdai Discussion Club in Moscow on October 1, I put a proposal directly before Russian President Vladimir Putin: meet President Xi Jinping and US President…</span></li>
+
+            <li><a href="https://www.scmp.com/news/china/diplomacy/article/3376552/kim-jong-uns-beijing-entourage-signals-economy-and-geopolitics-top-pyongyangs-agenda" target="_blank" rel="noopener">Kim Jong-un’s Beijing entourage signals economy and geopolitics top Pyongyang’s agenda</a> <span class="src">scmp.com</span><br><span class="sum">As Kim Jong-un makes the first state visit to Beijing by a North Korean leader in 44 years, his line-up of accompanying officials signals that strategic alignment and…</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="📈Economy, Business &amp; Markets">
+        <h2>📈Economy, Business &amp; Markets<span class="n">2 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.businessinsurance.com/mergers-and-acquisitions-poised-to-pick-up-in-2027-wtw/" target="_blank" rel="noopener">Mergers and acquisitions poised to pick up in 2027: WTW</a> <span class="src">businessinsurance.com</span><br><span class="sum">Higher interest rates, fewer regulatory hurdles, artificial intelligence adoption and active private equity participation are expected to spur mergers and acquisitions…</span></li>
+
+            <li><a href="https://www.business-standard.com/companies/news/cci-clears-itc-infotech-s-acquisition-of-happiest-minds-merger-plan-126120201149_1.html" target="_blank" rel="noopener">CCI clears ITC Infotech&#39;s acquisition of Happiest Minds, merger plan</a> <span class="src">business-standard.com</span><br><span class="sum">The competition watchdog also approved KKR-backed Broadway Asia&#39;s investment in BookMyShow operator Big Tree Entertainment and Koch group&#39;s acquisition of a stake in…</span></li>
+
+            <li><a href="https://www.livemint.com/companies/start-ups/lifelong-online-ipo-rs-6000-crore-valuation-sunil-munjal-11796191005833.html" target="_blank" rel="noopener">Sunil Kant Munjal-backed Lifelong explores IPO at  ₹6,000 crore valuation</a> <span class="src">livemint.com</span><br><span class="sum">The planned offering is expected to comprise an offer for sale alongside a fresh issue of shares.</span></li>
+
+            <li><a href="https://timesofindia.indiatimes.com/business/international-business/us-stocks-trade-mixed-as-nvidia-falls-4-1-dow-rises-301-points/articleshow/136384191.cms" target="_blank" rel="noopener">US stocks trade mixed as Nvidia falls 4.1%, Dow rises 301 points</a> <span class="src">timesofindia.indiatimes.com</span><br><span class="sum">Wall Street experienced mixed trading with the Dow Jones Industrial Average gaining while the S&amp;P 500 and Nasdaq Composite fell.</span></li>
+
+            <li><a href="https://www.reinsurancene.ws/africa-re-delivers-143-4m-net-profit-in-9m26-with-insurance-revenue-rising-9-5/" target="_blank" rel="noopener">Africa Re delivers $143.4m net profit in 9M’26 with insurance revenue rising 9.5%</a> <span class="src">reinsurancene.ws</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🤖AI, Technology &amp; Innovation">
+        <h2>🤖AI, Technology &amp; Innovation<span class="n">3 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://economictimes.indiatimes.com/tech/artificial-intelligence/google-launches-gemini-4-live-live-translate-with-support-for-over-70-languages/articleshow/136397860.cms" target="_blank" rel="noopener">Google launches Gemini 4 Live, Live Translate with support for over 70 languages</a> <span class="src">economictimes.indiatimes.com</span><br><span class="sum">Google has launched two new artificial intelligence models, Gemini 4 Live and Gemini 4 Live Translate, with the voice model responding more than three times faster than…</span></li>
+
+            <li><a href="https://www.freightwaves.com/news/waabi-crusoe-autonomous-cement-data-center" target="_blank" rel="noopener">Waabi autonomous trucks haul cement for Crusoe’s AI data center buildout</a> <span class="src">freightwaves.com</span><br><span class="sum">Waabi and Crusoe said Wednesday that Waabi Driver trucks are hauling bulk cement to a Crusoe AI data center site in West Texas, with Detmar Logistics as carrier.</span></li>
+
+            <li><a href="https://www.scmp.com/business/companies/article/3376524/customers-become-rivals-hong-kong-listed-insilico-pivots-bigger-ai-drug-deals" target="_blank" rel="noopener">As customers become rivals, Hong Kong-listed Insilico pivots to bigger AI drug deals</a> <span class="src">scmp.com</span><br><span class="sum">Insilico Medicine is ending subscriptions to its artificial intelligence-based drug-discovery platform and shifting its focus to licensing and collaboration deals…</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/national/2026/12/02/894237.htm" target="_blank" rel="noopener">Google Sued by Parents Trying to Keep AI Out of Schools</a> <span class="src">insurancejournal.com</span><br><span class="sum">A group of parents sued Google on Tuesday to curb the tech giant’s aggressive push to distribute its artificial intelligence tools to students in K-12 schools.</span></li>
+
+            <li><a href="https://www.hrkatha.com/news/ai-adoption-among-us-workers-is-growing-but-career-optimism-declines-survey/" target="_blank" rel="noopener">AI adoption among US workers is growing but career optimism declines: Survey</a> <span class="src">hrkatha.com</span><br><span class="sum">Artificial intelligence (AI) is becoming a regular part of the working week for American employees, with more than two-thirds using AI tools multiple times a week.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🏢India GCCs &amp; Enterprise Technology">
+        <h2>🏢India GCCs &amp; Enterprise Technology<span class="n">4 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://news.google.com/rss/articles/CBMizgFBVV95cUxNQURpSzlPU1J4NEZjeW40UnJNa0tIT3dJRlFRLVZ5dzRjR1lrMFduQkw5NW1kaTRiOXRuNlZfaFRCZ3dtN2xkbGkwRWpKa0REdjFuSk82dm0yY2kwcnlJZTZuYmZUOUt6Um4tTi10MzVZV1RWWFdNeFJxXzdCOHhFaDd0ZGZRZjFxQ0xfRkZvbkxKVlpLR1RTX2hyNS1YWldSQWNxMWt3akI1V2JjMzNuRUFnWGcybzdiakhub2xyZkd3YlYtWThHYmpBcDdNd9IB0wFBVV95cUxPS3dVWnhEZ3FubVp1aHgzc0stTmtrRWIycTlzaTJvU0liQ3Y2YkpaUXBoTFNqQ1JwRmZISHIxcmRLUEN1S1VHS280akRralJqOTVyeVNmc0dZWEFRX1RRcWhBWXlZXzZMQTlxLXZvNGVDaWU3aUJWUU5zYVNnZTNqVHhjdjkweDl0VmEyTlk2ekJ4STY5SW9ZcjZpM1ZJUjFPaHhXS29DZk92VWViN3NsTDBhSWpWXzBDY0cydUpCZ3lvRWJkWXhJcUhZOUdLLUx5cG1B?oc=5" target="_blank" rel="noopener">India to add 1 million jobs, 800 global capability centres by 2030: Report</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQLTBtbnNyMTZSNUQzWXRid1N1QU9xTGNGeUh6TnU4Um5WSDlzMlhxYXFqTEtadUdHckZJd2JjWkdxV09SQUU4VG12RjltWnNMSnZnQlFhRUJ5MkN2YnlNaEh1QThNQ2wyS3ZMaDE4X1E3VVgzcnhFMTFTNGNZalpuZkVhbk4xQUllWUxFU2o2RDlUYUdMdDN3VmVUdUJiZTZQcGdGazBuR05mVWhhM2tJS3k4dDRJT2xxVHJrd0x3bE1uRjNEanBJ?oc=5" target="_blank" rel="noopener">Deloitte India, BACL sign MoU to boost Global Capability Centre ecosystem</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcWI4ZkQ1OXJabUxab2ZUcWNQYnVGNm9TWjBJQnFWUHUwempnUlBJNE10a0YwR1h2Tks2N0t1NFhWRU5Zb2Frb3dFLXVXb1hWZ01waUdNRHpEOXVvUEczVmo3R1k3MGpwZGFKcENnbXhRejgwX19GZGJrME5mTDktT2c3R2g0ekE5eFNGNzA4MW9XbmZNd3VLZGZwRHdmVGxndXBYTTRIN0lRSno1YXpCZUZnWF9PaTktSVZCUk15OVBrQ0Zabm5kMC0tRHRUSGFZM21xdTNpR1JRd1NVc1dKd3ZhQkFuNTlOUGRTYW5B?oc=5" target="_blank" rel="noopener">Deloitte, Bengaluru Airport City join hands to develop end-to-end solutions for global capability centres</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxOano5Y1JkRW1BZmt3QW5JQ3N0Q2huNVhHZm8zWkU5Y3U4Q041a3FPUHRGNlNiemJEQzhsUlZWUzBBZHRLUTNORmNRN1ZoM0xSaGg1bGsxaVhEZ1dJQ1dJMHN2REpWei1rc1loOE05cWNlVXI4WkJqeUlTcklUZmFNM094NC1ZNmhuYTZBSmYxQk9Xd05ZOW1CeldXNVB5SEhGeHJpOHlyemd4dGhaTHlEdl9kdE10b2NDYXZkWDdOZGRTYzJ3eWxnbS1ldw?oc=5" target="_blank" rel="noopener">India&#39;s GCC boom in 2026: The biggest investments, expansions and leadership moves</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRlBfc3ZBcTVQT0Y2VTRIajd3UGNHQkJRUEJRM2VyNDNnNHNUMUZrenRUWlN5LTZlWXQtY1BJcm1hak5LNVlqdDZsRGhvX2YwZms2TUVWS2c5aHZ0QnRuOXdLTXRqUjZuQTZnNWRXM3NOVXI0SURHSHRQTnNBd0xCbFlrX3RGbUw0MmZPNHplZWtDVzNWN1hHN0xoMnBvTVZuTGhCektHb3kzM1RXRUZILU53Z2U3c0lELTN4SHhETGg5ZjNLWlFuN2pNQlgtTEN4bG92YWtzZnXSAdgBQVVfeXFMT0ZQX3N2QXE1UE9GNlU0SGo3d1BjR0JCUVBCUTNlcjQzZzRzVDFGa3p0VFpTeS02ZVl0LWNQSXJtYWpOSzVZanQ2bERob19mMGZrNk1FVktnOWh2dEJ0bjl3S010alI2bkE2ZzVkVzNzTlVyNElER0h0UE5zQXdMQmxZa190Rm1MNDJmTzR6ZWVrQ1czVjdYRzdMaDJwb01WbkxoQnpLR295MzNUV0VGSC1Od2dlN3NJRC0zeEh4RExoOWYzS1pRbjdqTUJYLUxDeGxvdmFrc2Z1?oc=5" target="_blank" rel="noopener">gatewAI Launches gatewAI ONE : An AI-Powered Platform to Transform How GCCs Build and Scale in India</a> <span class="src">news.google.com</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🛡️Insurance &amp; Financial Services">
+        <h2>🛡️Insurance &amp; Financial Services<span class="n">5 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.businessinsurance.com/buffett-built-investment-empire-on-insurance-foundations/" target="_blank" rel="noopener">Buffett built investment empire on insurance foundations</a> <span class="src">businessinsurance.com</span><br><span class="sum">When Warren Buffett spent $8.6 million in 1967 to acquire an Omaha, Nebraska-based commercial insurer and its sister company, he laid the foundation for one of the…</span></li>
+
+            <li><a href="https://www.reinsurancene.ws/assured-life-re-closes-annuity-reinsurance-transaction-with-oceanview/" target="_blank" rel="noopener">Assured Life Re closes annuity reinsurance transaction with Oceanview</a> <span class="src">reinsurancene.ws</span></li>
+
+            <li><a href="https://www.businessinsurance.com/africa-re-posts-higher-profit-written-premiums/" target="_blank" rel="noopener">Africa Re posts higher profit, written premiums</a> <span class="src">businessinsurance.com</span><br><span class="sum">Nigeria-based African Reinsurance Corporation posted a 10% year-on-year increase in nine-month net profit to $143 million, while its combined ratio improved slightly to…</span></li>
+
+            <li><a href="https://www.reinsurancene.ws/aons-cortina-could-reshape-the-role-of-brokers-in-reinsurance-capital-jefferies/" target="_blank" rel="noopener">Aon’s Cortina could reshape the role of brokers in reinsurance capital: Jefferies</a> <span class="src">reinsurancene.ws</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOUGJjN2V5X1ZxQ3lWUWVjWk50SHFHYnRTbzdvZVJuRHVTb09DVGQwaEk1T2stbFdNdFRWTFgzMWgxbmVjWlBZNS1wRGdpUUxzZWotVlEzYmZiQ0NmYlIyckVMR3FNNDBDeTZuaU52V0M0OWJVdE83b0NGNUpYdUhGajBvUE9QSVZSemFZZk9HQms1SG5ScVYydzRFV0NQUlRWVDZDb1MwWVcwUmtHek9pUkFRSS1EWW1FUkE?oc=5" target="_blank" rel="noopener">Safepoint secures $250m in additional reinsurance protection via Nature Coast Re cat bond</a> <span class="src">news.google.com</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🏦Banking">
+        <h2>🏦Banking<span class="n">6 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.livemint.com/companies/news/sharp-correction-in-yellow-metal-prices-compels-tata-capital-to-opt-for-cautious-approach-on-gold-loan-push-details-11796192211606.html" target="_blank" rel="noopener">Tata Capital to take cautious approach to gold loan business amid falling prices: Report</a> <span class="src">livemint.com</span><br><span class="sum">Tata Capital plans to expand its gold loan business but is adopting a cautious approach amid falling gold prices and tighter regulatory scrutiny.</span></li>
+
+            <li><a href="https://timesofindia.indiatimes.com/business/india-business/71-year-old-retired-bank-manager-repaid-home-loans-but-bank-lost-his-original-property-papers-and-kept-him-waiting-despite-repeated-requests-karnataka-hc-orders-over-rs-50-lakh-compensation-at-rs-5000-a-day/articleshow/136370297.cms" target="_blank" rel="noopener">71-year-old repays home loans, but bank loses papers; court orders over Rs 50 lakh compensation</a> <span class="src">timesofindia.indiatimes.com</span><br><span class="sum">A former chief manager of the bank, had taken a staff housing loan of Rs 7.5 lakh from the erstwhile State Bank of Mysore in 2005 to construct a house on his residential…</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/international/2026/12/02/894071.htm" target="_blank" rel="noopener">UK Watchdog Urges Banks to Prepare for AI-Driven Cryptography Risks</a> <span class="src">insurancejournal.com</span><br><span class="sum">Britain’s financial watchdog warned the banking industry on Tuesday to develop contingency plans to protect encryption systems from rapid advances in artificial…</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/international/2026/12/02/894159.htm" target="_blank" rel="noopener">Central Banks Concerned About Global Payments Systems Attacks, Study Shows</a> <span class="src">insurancejournal.com</span><br><span class="sum">Central banks are increasingly concerned that sophisticated cyber attacks could take down the world’s main payments systems and inflict serious damage to economies, a…</span></li>
+
+            <li><a href="https://www.hrkatha.com/people/movement/vishal-sawant-elevated-to-avp-hr-at-hdfc-bank/" target="_blank" rel="noopener">Vishal Sawant elevated to AVP– HR at HDFC Bank</a> <span class="src">hrkatha.com</span><br><span class="sum">Vishal Sawant has been promoted to assistant vice president – human resources at HDFC Bank, after serving as regional head – talent acquisition at the bank.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🏭Manufacturing">
+        <h2>🏭Manufacturing<span class="n">7 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.thehindubusinessline.com/info-tech/nvidia-expands-us-manufacturing-with-tsmc-foxconn-wistron-targets-over-300000-jobs/article71768411.ece" target="_blank" rel="noopener">Nvidia expands US manufacturing with TSMC, Foxconn, Wistron; targets over 300,000 jobs</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">The expansion includes TSMC, Foxconn, Wistron, Micron, TI, Amkor, Corning, and Lumentum, investing in or expanding US semiconductor and computing infrastructure</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/companies/camerry-ice-cream-to-invest-228-crore-in-andhra-pradesh-manufacturing-plant/article71768607.ece" target="_blank" rel="noopener">Camerry Ice Cream to invest ₹228 crore in Andhra Pradesh manufacturing plant</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">The company has chosen Chittoor district for its strategic location, being nearly equidistant from Chennai and Bengaluru</span></li>
+
+            <li><a href="https://economictimes.indiatimes.com/industry/indl-goods/svs/steel/tata-steel-reworks-apl-apollo-deal-after-shareholder-backlash/articleshow/136388598.cms" target="_blank" rel="noopener">Back &amp; forth: Tata Steel reworks APL Apollo deal</a> <span class="src">economictimes.indiatimes.com</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/companies/lt-bags-5000-10000-crore-order-for-bengaluru-airports-terminal-2-expansion/article71769209.ece" target="_blank" rel="noopener">L&amp;T bags ₹5,000-10,000 crore order for Bengaluru airport’s Terminal-2 expansion</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">The brownfield expansion aims to increase Terminal-2’s passenger-handling capacity to 45 million passengers per annum</span></li>
+
+            <li><a href="https://timesofindia.indiatimes.com/business/india-business/cost-cuts-rd-can-boost-manufacturing-ficci-chief/articleshow/136391000.cms" target="_blank" rel="noopener">Cost cuts, R&amp;D can boost manufacturing: Ficci chief</a> <span class="src">timesofindia.indiatimes.com</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="⚡Energy">
+        <h2>⚡Energy<span class="n">8 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://timesofindia.indiatimes.com/business/international-business/oil-prices-hold-near-95-per-barrel-as-iran-attacks-tankers-threatens-middle-east-supplies/articleshow/136397580.cms" target="_blank" rel="noopener">Oil prices hold near $95 per barrel as Iran attacks tankers, threatens Middle East supplies</a> <span class="src">timesofindia.indiatimes.com</span><br><span class="sum">In a backdrop of escalating geopolitical tensions, Brent and US crude oil prices have experienced three consecutive days of growth.</span></li>
+
+            <li><a href="https://allafrica.com/stories/202612020163.html" target="_blank" rel="noopener">South Africa: The One-Sided Case for 5,200mw of New Nuclear Power</a> <span class="src">allafrica.com</span><br><span class="sum">[Daily Maverick] The electricity and energy minister says South Africa will build 5,200MW of new nuclear power, come what may.</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/companies/bpcls-andhra-pradesh-refinery-project-will-raise-debt-and-weaken-credit-metrics-moodys-ratings/article71768631.ece" target="_blank" rel="noopener">BPCL’s Andhra Pradesh refinery project to raise debt and weaken credit metrics: Moody’s Ratings</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">The pace of spending, final financing terms and investment from potential strategic partners could reduce BPCL’s funding burden, Moody’s added</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPMFpkMkt4SkxweXFjejZDd0otczZHV3NfbHZSdnlkRGZqLXZRMW9OTFhnak1CU1M2eGRhM1hFTjJ2OThQNDhKMG92U3VwSFF5cXFldkR2NWl5XzNxd3lhQ3l4UENjVy1RTnNrcXRYcWh3dk8wT3B3T3lRWWd2ZmFZNW5meHM3NGhCNzYtdEZuZ0laYlBXTThXUUh6bFRrSVVGTjBB?oc=5" target="_blank" rel="noopener">QatarEnergy signs 10-year LNG supply deal with India</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://www.livemint.com/companies/news/ntpc-ties-up-with-south-africas-eskom-holdings-for-energy-cooperation-11796228803921.html" target="_blank" rel="noopener">NTPC ties up with South Africa&#39;s Eskom Holdings for energy cooperation</a> <span class="src">livemint.com</span><br><span class="sum">The agreement gives India&#39;s largest power generator an opening to expand its technical services business in a country heavily dependent on ageing coal-fired plants.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🎖️Defence">
+        <h2>🎖️Defence<span class="n">9 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.scmp.com/news/china/military/article/3376594/new-compact-ballistic-missile-could-give-chinas-export-j-10-jets-major-boost" target="_blank" rel="noopener">New compact ballistic missile could give China’s export J-10 jets a major boost</a> <span class="src">scmp.com</span><br><span class="sum">China is set to unveil what appears to be a fighter-launched ballistic missile for export at next week’s Zhuhai air show, a move analysts say points to Beijing’s push to…</span></li>
+
+            <li><a href="https://www.bbc.co.uk/news/articles/cqzjr0mk9g1do?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">China tested a new space-based weapon, Pentagon says</a> <span class="src">bbc.co.uk</span><br><span class="sum">The US, which has also tested weapons in space, said China is developing weapons that threaten national security interests.</span></li>
+
+            <li><a href="https://www.aljazeera.com/video/newsfeed/2026/12/3/moment-missile-hits-central-kyiv?traffic_source=rss" target="_blank" rel="noopener">Moment missile hits central Kyiv</a> <span class="src">aljazeera.com</span><br><span class="sum">Dashcam footage captures a missile striking central Kyiv during a Russian attack.</span></li>
+
+            <li><a href="https://www.scmp.com/news/china/military/article/3376582/china-teases-new-stealth-loyal-wingman-drone-ahead-zhuhai-air-show" target="_blank" rel="noopener">China teases new stealth ‘loyal wingman’ drone ahead of Zhuhai air show</a> <span class="src">scmp.com</span><br><span class="sum">A new type of stealth drone – which could be a reconnaissance platform or “loyal wingman” – will make its debut at China’s Zhuhai air show next week, according to state…</span></li>
+
+            <li><a href="https://economictimes.indiatimes.com/news/defence/trump-seeks-1-5-trillion-us-military-budget-for-fy27-warns-congress-against-cuts/articleshow/136397820.cms" target="_blank" rel="noopener">Trump seeks $1.5 trillion US military budget</a> <span class="src">economictimes.indiatimes.com</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🔒Cyber Intelligence">
+        <h2>🔒Cyber Intelligence<span class="n">10 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.businessinsurance.com/hackers-get-a-taste-of-their-own-malware/" target="_blank" rel="noopener">Hackers get a taste of their own malware</a> <span class="src">businessinsurance.com</span><br><span class="sum">Apparently, even cybercriminals need to brush up on their cybersecurity.</span></li>
+
+            <li><a href="https://www.scmp.com/business/banking-finance/article/3376605/hong-kong-urges-public-adopt-zero-trust-mindset-after-huge-personal-data-leak" target="_blank" rel="noopener">Hong Kong urges public to adopt ‘zero-trust’ mindset after huge personal data leak</a> <span class="src">scmp.com</span><br><span class="sum">Hong Kong’s major financial regulators have issued a joint statement urging the public to beware of potential scams, after at least seven major insurance firms in the…</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/info-tech/openai-aws-expand-partnership-to-strengthen-cyber-security/article71767817.ece" target="_blank" rel="noopener">OpenAI, AWS expand partnership to strengthen cyber security</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">GPT-6 Cyber launched on Amazon Bedrock; Altman seeks to offer up to $25 million in AWS credits for eligible AWS customers to fix vulnerabilities</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/international/2026/12/02/894207.htm" target="_blank" rel="noopener">Swiss Regulator Warns of Rising Cyberattack Risk for Financial Sector</a> <span class="src">insurancejournal.com</span><br><span class="sum">Cyberattacks and risks linked to the rapid advance of artificial intelligence are among the biggest threats facing Switzerland’s financial industry over the next three…</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPY1RtRnNMdmRxSlJsNDVORHJCN1dOaUpEdDNlY05DS1BKV1hvbEd5WDdvVEVhQ09OQWpjMG9HRWZBZ3U3aWpURld0OHRsV1BQVnM0TkhNaGsxeEUxcDBzVm9FU1Jab1FxM3B6X0FYUFdoQzBrSzlMZkctbmpiYmNUSmEwZjlJdjR1endLTV9TLXY5aU5sZ0dneWFpZW5RVE9nUm5TSmpPUTJMY051YnZBQ1M1T1dtaTRVQmphLXRn?oc=5" target="_blank" rel="noopener">Hong Kong cyber breach wave triggers insurer obligations</a> <span class="src">news.google.com</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🚢Supply Chain">
+        <h2>🚢Supply Chain<span class="n">11 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.freightwaves.com/news/cold-chain-logistics-adds-120000-square-foot-refrigerated-warehouse-at-port-of-wilmington-nc" target="_blank" rel="noopener">Cold chain logistics adds 120,000-square-foot refrigerated warehouse at Port of Wilmington, NC</a> <span class="src">freightwaves.com</span><br><span class="sum">NC Ports has introduced a 120,000-square-foot Cold Chain Center for temperature-sensitive cargo moving through Wilmington.</span></li>
+
+            <li><a href="https://theloadstar.com/back-and-forth-air-and-sea-supply-chain-sentiment/" target="_blank" rel="noopener">Back and forth: air and sea supply chain sentiment</a> <span class="src">theloadstar.com</span><br><span class="sum">Scarce capacity is holding up air and ocean freight rates, and tariffs that reroute trade rather than shrink it are adding to the support – here are all the moving parts…</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxOLXJrWXMzdzJEUFRRUURqTDZhZk0taVZmd1N5dnVqS3JVZUJlWU1aX0FZWE5VdXVBZ2luSVp3YjlXRjhEOHVmYUJiMFBSMWhCNjBENXk1QTNfT1dJYzFJZWsxczhuQl9mZ0syWGpKUDliQXpsR01Xb2NXMkw3VGJWbk94QkJKTDZ4OGs5VVNWT2RXb0VHWnVOWkJxSjVoMllRVWlDcmliQ0tfUQ?oc=5" target="_blank" rel="noopener">Beyond cargo: DP World wants logistics platforms in Peru and Ecuador</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://www.freightwaves.com/news/new-u-s-tariffs-on-china-goods-sets-up-another-trans-pacific-shipping-rush" target="_blank" rel="noopener">New U.S. tariffs on China goods sets up another trans-Pacific shipping rush</a> <span class="src">freightwaves.com</span><br><span class="sum">Proposed U.S. tariffs would largely restore emergency rates struck down by the Supreme Court, and could lift ocean freight rates on the busiest U.S. trade lane.</span></li>
+
+            <li><a href="https://www.freightwaves.com/news/lmi-hits-70-4-warehousing-crisis-is-here" target="_blank" rel="noopener">LMI Hits 70.4: Warehousing Crisis Is Here</a> <span class="src">freightwaves.com</span><br><span class="sum">The latest LMI report came in at 70.4, signaling robust expansion for the sixth straight month.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🩺Healthcare">
+        <h2>🩺Healthcare<span class="n">12 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.scmp.com/business/china-business/article/3376541/two-horse-race-us-and-china-lead-global-drug-development-while-europe-lags" target="_blank" rel="noopener">Two-horse race? US and China lead global drug development while Europe lags</a> <span class="src">scmp.com</span><br><span class="sum">China has nearly tripled its share of global clinical trials since 2018, marking a “monumental geographical shift” in healthcare research and development, according to a…</span></li>
+
+            <li><a href="https://www.livemint.com/companies/news/cocacola-partners-with-mankind-pharma-to-enter-indias-mens-wellness-drinks-market-with-nyte-don-11796218162467.html" target="_blank" rel="noopener">Coca-Cola partners with Mankind Pharma to enter India&#39;s men&#39;s wellness drinks market with Nyte Don</a> <span class="src">livemint.com</span><br><span class="sum">Coca-Cola is partnering with Mankind Pharma to launch men&#39;s wellness and vitality drinks under the Nyte Don brand in India.</span></li>
+
+            <li><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPeC1YVXg3MWVFb09yWlVCRm4yU0N6eExvaEx2Wlp3SHY0MDVTNklFaEFQQ3dkMm5FUjVxWFVGNi1qS1d0MTVNWDM5Z1k3TFdtRW94SnFOSEhreFpUZVVPaGZCUmxwZzV0ajBldVFSWkE1SFBTQ2Z0WWYwbzllNzBHSW9VQWV4LVYxSDBLQUlFYzRnQmx5MVBNNVdTbEt3MGhrWWZpOXNabVdQTlNtUXNLT1ZXSDVVMTdiOTNPQmxUTHU5TWI1NjhyR2ZHNA?oc=5" target="_blank" rel="noopener">UnitedHealthcare CEO Says Insurer Will Speed Payments To Doctors And Hospitals</a> <span class="src">news.google.com</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/money-and-banking/icicis-csr-arm-commits-500-cr-to-iiscs-cancer-care-research/article71768742.ece" target="_blank" rel="noopener">ICICI’s CSR arm commits ₹500 cr to IISC’s Cancer care research</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">Researchers will be equipped with virtual simulation platforms, that can replicate patient-specific environments to evaluate treatment approaches</span></li>
+
+            <li><a href="https://www.livemint.com/companies/news/cronus-pharma-stake-sale-temasek-cvc-capital-11796179827577.html" target="_blank" rel="noopener">CVC, Temasek circle Cronus Pharma in $200-250 mn deal</a> <span class="src">livemint.com</span><br><span class="sum">A successful deal would allow the Cronus Pharma promoter to partially monetize their stake while raising capital to fund the company’s growth plans.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="📡Telecom &amp; Digital Infrastructure">
+        <h2>📡Telecom &amp; Digital Infrastructure<span class="n">13 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://telecom.economictimes.indiatimes.com/news/industry/airtel-jio-drive-indias-wireless-user-additions-in-october-trai/136370300" target="_blank" rel="noopener">Airtel, Jio drive India’s wireless user additions in October: TRAI</a> <span class="src">telecom.economictimes.indiatimes.com</span><br><span class="sum">Jio’s visitor location register (VLR) subscribers – or active subscriber count – stood the highest at 507.89 million, followed by Airtel (489.09 million), Vi (169.08…</span></li>
+
+            <li><a href="https://www.thehindubusinessline.com/info-tech/indian-telecom-subscriber-base-rises-marginally-to-13746-cr-jio-leads-net-addition/article71768814.ece" target="_blank" rel="noopener">Indian telecom subscriber base rises marginally to 137.46 cr, Jio leads net addition</a> <span class="src">thehindubusinessline.com</span><br><span class="sum">Jio added 30.2 lakh subscribers in October, while Airtel added 28.27 lakh; Airtel did not report UBR FWA numbers for the month</span></li>
+
+            <li><a href="https://telecom.economictimes.indiatimes.com/news/policy/indias-telecom-network-at-high-standard-compared-to-several-countries-trai-chairman/136397146" target="_blank" rel="noopener">India&#39;s telecom network at high standard compared to several countries: TRAI chairman</a> <span class="src">telecom.economictimes.indiatimes.com</span><br><span class="sum">Speaking to reporters here on the sidelines of a workshop on &#34;Telecommunication Service Quality&#34; held by the Telecom Regulatory Authority of India (TRAI), in…</span></li>
+
+            <li><a href="https://telecom.economictimes.indiatimes.com/news/industry/5g-ready-sim-cards-court-raps-bsnl-says-vendor-debarment-harsh-disproportionate/136366013" target="_blank" rel="noopener">5G-ready SIM cards: Court raps BSNL, says vendor debarment harsh, disproportionate</a> <span class="src">telecom.economictimes.indiatimes.com</span><br><span class="sum">On November 16, BSNL blacklisted homegrown Colorplast for a period of one year, following alleged misrepresentation of local content in the wake of a request for…</span></li>
+
+            <li><a href="https://www.livemint.com/companies/news/mukesh-ambanis-jio-accenture-launch-480-million-ai-venture-targeting-us-europe-in-telecom-retail-and-energy-11796210867321.html" target="_blank" rel="noopener">Mukesh Ambani&#39;s Jio, Accenture launch $480 million AI venture targeting US, Europe in telecom, retail &amp; energy</a> <span class="src">livemint.com</span><br><span class="sum">Jio Platforms and Accenture will invest $480 million in an AI venture to build autonomous products for businesses across telecom, retail and energy.</span></li>
+
+        </ol>
+
+    </section>
+
+    <section class="pg" data-title="🌱Climate &amp; Sustainability">
+        <h2>🌱Climate &amp; Sustainability<span class="n">14 of 14</span></h2>
+        <ol>
+
+            <li><a href="https://www.insurancejournal.com/news/international/2026/12/02/894223.htm" target="_blank" rel="noopener">Global Warming Reached 2C in November With El Niño Spiking Heat</a> <span class="src">insurancejournal.com</span><br><span class="sum">November was the first month with temperatures 2C hotter than before global warming began — a crucial climate change threshold — according to data published by the…</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/west/2026/12/02/894229.htm" target="_blank" rel="noopener">California Storm Eases After Triggering Deadly Flooding</a> <span class="src">insurancejournal.com</span><br><span class="sum">A powerful storm eased after inundating homes and turning roads into rivers across Southern California on Tuesday, forcing evacuations and leaving one person presumed…</span></li>
+
+            <li><a href="https://theloadstar.com/analysis-the-net-zero-framework-abandoned-or-in-abeyance/" target="_blank" rel="noopener">Analysis: The Net Zero Framework – abandoned, or in abeyance?</a> <span class="src">theloadstar.com</span><br><span class="sum">The vote meant to settle shipping’s carbon price on 4 December will not happen.</span></li>
+
+            <li><a href="https://allafrica.com/stories/202612020198.html" target="_blank" rel="noopener">Africa: African Cotton Farmers are Increasingly Adopting Regenerative Practices to Attract Sustainable Textile Markets</a> <span class="src">allafrica.com</span><br><span class="sum">[Bird Story Agency] African cotton production is increasingly connecting soil restoration, biodiversity protection and more resilient farming livelihoods.</span></li>
+
+            <li><a href="https://www.insurancejournal.com/news/southcentral/2026/12/02/894289.htm" target="_blank" rel="noopener">Texas Environmental Watchdog Says It’s Experiencing an IT Outage</a> <span class="src">insurancejournal.com</span><br><span class="sum">The Texas regulator that monitors pollution from oil refineries and investigates toxic releases is experiencing an information-technology outage.</span></li>
+
+        </ol>
+        <footer>Built from the same scored stories as the Command Center. <a href="/">Back to the Command Center</a></footer>
+
+    </section>
+
+</div></div>
+</article>
+<a class="back-home" href="/" aria-label="Back to the main page">&larr; Main page</a>
+<a class="to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+<a class="to-bottom" href="#page-end" aria-label="Down to the bottom" title="Down to the bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<span id="page-end"></span>
+<script>
+// Pager (2 Dec 2026): on a screen at least 861 x 600 the sections become pages. One wheel notch, arrow key or button press moves one page; a
+// page taller than the screen scrolls inside itself first. Smaller screens
+// are left alone (the normal long page).
+(function () {
+    var pager = document.getElementById('pager'), track = document.getElementById('pagerTrack');
+    if (!pager || !track) return;
+    var pages = [].slice.call(track.children), idx = 0, on = false, lockUntil = 0;
+    var up = document.querySelector('.to-top'), down = document.querySelector('.to-bottom');
+    var rail = document.createElement('nav');
+    rail.className = 'pg-rail'; rail.setAttribute('aria-label', 'Pages');
+    pages.forEach(function (pg, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', pg.dataset.title);
+        b.innerHTML = '<span>' + pg.dataset.title + '</span>';
+        b.addEventListener('click', function () { go(i); });
+        rail.appendChild(b);
+    });
+    document.body.appendChild(rail);
+    var mq = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+
+    function show() {
+        track.style.transform = on ? 'translateY(-' + (idx * 100) + '%)' : '';
+        [].forEach.call(rail.children, function (b, i) { b.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
+        if (on) {
+            if (up) up.hidden = idx === 0;
+            if (down) down.hidden = idx === pages.length - 1;
+            pages.forEach(function (pg, i) { pg.setAttribute('aria-hidden', i === idx ? 'false' : 'true'); if (i === idx) pg.removeAttribute('inert'); else pg.setAttribute('inert', ''); });
+        }
+    }
+    function go(i) {
+        idx = Math.max(0, Math.min(pages.length - 1, i));
+        if (on) pages[idx].scrollTop = 0;
+        show();
+        document.dispatchEvent(new CustomEvent('pagechange', { detail: idx }));
+    }
+    window.signalPager = { go: function (i) { go(i); }, get index() { return idx; }, get paged() { return on; } };
+    function step(d) { lockUntil = Date.now() + 650; go(idx + d); }
+    function sync() {
+        if (mq.matches === on) return;
+        on = mq.matches;
+        document.body.classList.toggle('paged', on);
+        if (!on) {
+            if (up) up.hidden = false;
+            if (down) down.hidden = false;
+            pages.forEach(function (pg) { pg.removeAttribute('aria-hidden'); pg.removeAttribute('inert'); });
+        }
+        show();
+    }
+    function overlayOpen() { return !!document.querySelector('.panel-backdrop.open'); }
+
+    window.addEventListener('wheel', function (e) {
+        if (!on || e.ctrlKey || overlayOpen()) return;
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;      // sideways: the row scrolls itself
+        var pg = pages[idx];
+        if (pg.scrollHeight > pg.clientHeight + 2) {                // a tall page scrolls first
+            var top = pg.scrollTop <= 0, bottom = pg.scrollTop + pg.clientHeight >= pg.scrollHeight - 2;
+            if ((e.deltaY < 0 && !top) || (e.deltaY > 0 && !bottom)) return;
+        }
+        e.preventDefault();
+        var now = Date.now();
+        if (now < lockUntil) { lockUntil = now + 140; return; }      // swallow a trackpad's tail
+        if (Math.abs(e.deltaY) < 4) return;
+        step(e.deltaY > 0 ? 1 : -1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', function (e) {
+        if (!on || e.altKey || e.ctrlKey || e.metaKey || overlayOpen()) return;
+        var t = e.target, tag = t && t.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+        var k = e.key, pg = pages[idx];
+        var scrolls = pg.scrollHeight > pg.clientHeight + 2;
+        if (k === 'ArrowDown' || k === 'PageDown') {
+            if (scrolls && pg.scrollTop + pg.clientHeight < pg.scrollHeight - 2) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(1);
+        } else if (k === 'ArrowUp' || k === 'PageUp') {
+            if (scrolls && pg.scrollTop > 0) return;
+            e.preventDefault(); if (Date.now() >= lockUntil) step(-1);
+        } else if (k === 'Home') { e.preventDefault(); go(0); }
+        else if (k === 'End') { e.preventDefault(); go(pages.length - 1); }
+    });
+
+    if (up) up.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(-1); } });
+    if (down) down.addEventListener('click', function (e) { if (on) { e.preventDefault(); step(1); } });
+
+    // Links to something on a page (#founder, #featured, ...) open that page.
+    function toHash(h) {
+        if (!on || !h || h.length < 2) return false;
+        var el = document.getElementById(decodeURIComponent(h.slice(1)));
+        var pg = el && el.closest('.pg');
+        if (!pg) return false;
+        go(pages.indexOf(pg)); return true;
+    }
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && toHash(a.getAttribute('href'))) e.preventDefault();
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash); });
+
+    if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
+    sync();
+    toHash(location.hash);
+})();
+</script>
+</body>
+</html>
