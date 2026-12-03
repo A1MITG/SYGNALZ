@@ -17,7 +17,29 @@ from app import memorial  # noqa: E402
 PUBLIC = ROOT / "public"
 
 
+def detect():
+    """Look for same-day passings (app/passings.py); never fails the build."""
+    import os
+    import requests
+    from app import passings
+
+    def get(url):
+        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0 (SignalMemorial)"})
+        r.raise_for_status()
+        return r.text
+
+    try:
+        found = passings.detect(get) if os.environ.get("MEMORIAL_DETECT") == "1" else []
+    except Exception as exc:
+        print(f"memorial: detection failed, none added: {exc}")
+        found = []
+    PUBLIC.mkdir(exist_ok=True)
+    (PUBLIC / "memorial_auto.json").write_text(json.dumps(found, ensure_ascii=False), encoding="utf-8")
+    print("memorial: detected", ", ".join(c["name"] for c in found) or "nobody")
+
+
 def main():
+    detect()
     try:
         data = memorial.build()
         page = memorial.render(data) if data["active"] else None

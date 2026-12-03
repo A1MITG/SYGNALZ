@@ -19,6 +19,9 @@
 # `placeholder: true` entries are only shown on the test site's build
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
 min_sources: 2
+# Names the build detected that you have checked and want on the LIVE site (the test site
+# shows detected names without this). Spell as in the ticker, e.g. ["Jane Doe"].
+confirmed: []
 ticker_days: 1
 entries:
   - name: "Warren Buffett"

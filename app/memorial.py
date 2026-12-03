@@ -7,6 +7,7 @@ public/memorial.html; with nobody active there is no page and no file, so the
 whole section disappears. Nothing is picked from the news.
 """
 import html
+import json
 import logging
 import os
 import pathlib
@@ -77,7 +78,7 @@ def check(entry, min_sources, today, allow_placeholder=False, ticker_days=1):
         return "a quote needs where it comes from"
     seen = set()
     for src in entry.get("sources") or []:
-        host = _host(src.get("url") or "")
+        host = _host(src.get("host_url") or src.get("url") or "")
         if not host or not (src.get("outlet") or "").strip():
             continue
         if name.lower().split()[-1] not in (src.get("headline") or "").lower():
@@ -105,21 +106,48 @@ def _person(entry, today, ticker_days=1):
         "quote": str(entry.get("quote") or "").strip(),
         "quote_source": str(entry.get("quote_source") or "").strip(),
         "placeholder": bool(entry.get("placeholder")),
+        "auto": bool(entry.get("auto")),
         "until": _window(entry, ticker_days)[1].isoformat(),
         "banner": bool(entry.get("banner")) and bool(banner_until and today <= banner_until),
         "sources": [{"outlet": s["outlet"], "url": s["url"]} for s in entry["sources"]],
     }
 
 
-def build(today=None, cfg=None, allow_placeholder=None):
+def _same_person(a, b):
+    """"Michael Caine" and "Sir Michael Caine" are one person: same last word, and one
+    first-name list inside the other."""
+    x, y = a.lower().split(), b.lower().split()
+    return bool(x and y) and x[-1] == y[-1] and (set(x) <= set(y) or set(y) <= set(x))
+
+
+def load_auto(path=None):
+    path = pathlib.Path(path or ROOT / "public" / "memorial_auto.json")
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def build(today=None, cfg=None, allow_placeholder=None, auto=None, allow_auto=None):
     today = today or date.today()
     cfg = load() if cfg is None else cfg
     if allow_placeholder is None:
         allow_placeholder = os.environ.get("MEMORIAL_ALLOW_PLACEHOLDER") == "1"
     minimum = int(cfg.get("min_sources") or 2)
     days = int(cfg.get("ticker_days") or 1)
+    if allow_auto is None:
+        allow_auto = os.environ.get("MEMORIAL_ALLOW_AUTO") == "1"
+    confirmed = [str(n) for n in cfg.get("confirmed") or []]
+    entries = list(cfg.get("entries") or [])
+    # Detected names (app/passings.py): shown on the test site; on the live site only once
+    # you list the name under `confirmed:`. A name already listed by hand is not repeated.
+    for cand in (load_auto() if auto is None else auto):
+        if any(_same_person(cand.get("name", ""), str(e.get("name", ""))) for e in entries):
+            continue
+        if allow_auto or any(_same_person(cand.get("name", ""), n) for n in confirmed):
+            entries.append(cand)
     people = []
-    for entry in cfg.get("entries") or []:
+    for entry in entries:
         why = check(entry, minimum, today, allow_placeholder, days)
         if why:
             if entry.get("active") is True:

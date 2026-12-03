@@ -184,6 +184,10 @@ jobs:
         run: python scripts/build_memorial.py
         env:
           MEMORIAL_ALLOW_PLACEHOLDER: ${{ github.ref_name == 'staging' && '1' || '0' }}
+          # Every build looks for same-day passings. They show on the test site; on the
+          # live site only after the name is listed under `confirmed:` in config/memorial.yaml.
+          MEMORIAL_DETECT: '1'
+          MEMORIAL_ALLOW_AUTO: ${{ github.ref_name == 'staging' && '1' || '0' }}
 
       # The test site's build is not committed: `staging` keeps only source
       # changes, so promoting it to `final` never clashes with the live builds.
