@@ -1,26 +1,41 @@
-# In-memoriam banner (2026-12-03). Off by default: with no entry the site shows nothing.
+# In memoriam (2026-12-03): the top banner, the running ticker and the /memorial page.
+# Off by default: with nobody active the whole section disappears (no ticker,
+# banner, menu link or page).
 #
-# An entry shows only when ALL of these hold (app/memorial.py checks them at build):
+# A person shows only when ALL of these hold (app/memorial.py checks them at build):
 #   - you set `active: true` (manual; the build never switches it on),
-#   - today is inside start..end (end defaults to start + 3 days),
+#   - today is inside start..end (without `end` a name is carried for ticker_days
+#     day(s) after `start`: the day it is reported, kept 24 hours, then it drops
+#     off; with nobody left the whole section disappears),
+#   - `born` (birth year; dates are often missing, `died` is optional) and a
+#     one-line `tribute`,
 #   - `sources` lists at least `min_sources` confirming reports, each from a
 #     DIFFERENT outlet (different web host), https links, and each headline
 #     names the person. You judge which outlets count as major; there is no
 #     fixed list.
-# Quote: one sourced line, with where it comes from. Never add a quote you
-# cannot source.
+# `banner: true` + `banner_until` also puts the person in the scrolling top banner
+# (everyone flagged scrolls there together). `born` and `died` are years only. Everyone active is in the ticker and the page.
+# Quote is optional, and needs where it comes from. Never add one you cannot source.
 # `placeholder: true` entries are only shown on the test site's build
 # (MEMORIAL_ALLOW_PLACEHOLDER=1), never on the live site.
 min_sources: 2
+# Names the build detected that you have checked and want on the LIVE site (the test site
+# shows detected names without this). Spell as in the ticker, e.g. ["Jane Doe"].
+confirmed: []
+ticker_days: 1
 entries:
   - name: "Warren Buffett"
-    years: "1930 - 2026"
+    wiki: "https://en.wikipedia.org/wiki/Warren_Buffett"
+    born: 1930
+    died: 2026
     description: "Investor and philanthropist, Chairman Emeritus of Berkshire Hathaway"
+    tribute: "Berkshire Hathaway's chairman emeritus, who showed a generation that patience and discipline build lasting wealth."
     quote: "Rule No. 1: Never lose money. Rule No. 2: Never forget Rule No. 1."
     quote_source: "Warren Buffett"
-    photo: ""
     start: "2026-12-02"
     end: "2026-12-06"   # rest of the week, set by Amit 2026-12-03
+    banner: true
+    banner_until: "2026-12-06"
     active: true
     sources:
       - outlet: "ABC News"
@@ -32,3 +47,25 @@ entries:
       - outlet: "Berkshire Hathaway (Business Wire)"
         url: "https://www.businesswire.com/news/home/20261201817704/en/Berkshire-Hathaway-Announces-the-Passing-of-Warren-E.-Buffett-its-Chairman-Emeritus"
         headline: "Berkshire Hathaway Announces the Passing of Warren E. Buffett, its Chairman Emeritus"
+
+  - name: "Michael Caine"
+    wiki: "https://en.wikipedia.org/wiki/Michael_Caine"
+    born: 1933
+    died: 2026
+    banner: true
+    banner_until: "2026-12-06"
+    description: "Actor"
+    tribute: "Sir Michael Caine, the British actor with two Academy Awards, whose career spanned more than six decades."
+    start: "2026-12-01"
+    end: "2026-12-04"   # kept on the test site for review
+    active: true
+    sources:
+      - outlet: "NPR"
+        url: "https://www.npr.org/2026/12/01/1112030692/michael-caine-dead"
+        headline: "Michael Caine has died at 93. The British star beguiled audiences for decades"
+      - outlet: "CBS News"
+        url: "https://www.cbsnews.com/news/michael-caine-dies-age-93-oscar-actor/"
+        headline: "Michael Caine, 2-time Oscar-winning actor, dies at age 93"
+      - outlet: "Variety"
+        url: "https://variety.com/2026/film/news/michael-caine-dead-dies-1236962103/"
+        headline: "Michael Caine Dead: Christopher Nolan Regular and Oscar Winner Was 93"
