@@ -1936,13 +1936,31 @@ body.paged #memorial { flex: none; }
                     if (best) { x.image = best.x.image; x.borrowed_from = best.x.source || hostName(best.x.url); }
                 }));
             };
+            // One appointment, one card: two outlets reporting the same move (3+ shared proper nouns in
+            // the headline, e.g. Groq / Google / Cloud) become one card. The one with its own picture wins
+            // and the other outlet is named on it ("also reported by").
+            const dedupeMoves = moves => {
+                const kept = [];
+                moves.forEach(m => {
+                    const mine = properNouns(m.title);
+                    const same = kept.find(k => [...mine].filter(w => k.n.has(w)).length >= 3);
+                    if (!same) { kept.push({ m: Object.assign({}, m), n: mine }); return; }
+                    const also = same.m.also || [];
+                    if (!same.m.image && m.image) {
+                        const old = same.m;
+                        same.m = Object.assign({}, m, { also: [old.source].concat(old.also || []).filter(Boolean) });
+                        same.n = mine;
+                    } else if (m.source && m.source !== same.m.source) { same.m.also = also.concat(m.source); }
+                });
+                return kept.map(k => k.m);
+            };
             const photosFirst = list => list.map((x, i) => [x, i]).sort((a, b) => (!a[0].image - !b[0].image) || (a[1] - b[1])).map(p => p[0]);
             borrowPhotos([(_movers || []), ...Object.keys(engines).map(k => (engines[k] && engines[k].articles) || [])]);
             Object.keys(engines).forEach(k => { if (engines[k] && engines[k].articles) engines[k].articles = photosFirst(engines[k].articles); });
             ENGINE_DATA = engines;
             CC_META = _meta || null;
             renderFeatured(_features || (_featured ? [_featured] : []));
-            renderMovers(photosFirst(_movers || []));
+            renderMovers(photosFirst(dedupeMoves(_movers || [])));
             renderPulseCards(_pulse || []);
             renderRecord(_record || { quotes: [], leaders: [] });
             worldTime.setMeta(CC_META);
@@ -1990,7 +2008,7 @@ body.paged #memorial { flex: none; }
                 <div class="move-body">
                     <span class="move-type${m.kind === 'exit' ? ' exit' : ''}">${esc(m.type)}</span>
                     <h4>${esc(m.title)}</h4>
-                    <span class="row-meta">${esc(m.source)}${m.date ? ' &middot; ' + esc(m.date) : ''}${m.pinned ? ' &middot; Pinned' : ''}</span>
+                    <span class="row-meta">${esc(m.source)}${m.date ? ' &middot; ' + esc(m.date) : ''}${m.pinned ? ' &middot; Pinned' : ''}${m.also && m.also.length ? ' &middot; also ' + esc(m.also.join(', ')) : ''}</span>
                 </div>
             </a>`).join('')
             : `<div class="row-empty">No recent appointments or exits.</div>`;
